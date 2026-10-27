@@ -53,4 +53,4 @@ shape = SubResource("CircleShape2D_a02cp")
 position = Vector2(1, -6)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 autoplay = "default"
-frame_progress = 0.60469925
+frame_progress = 0.593273
