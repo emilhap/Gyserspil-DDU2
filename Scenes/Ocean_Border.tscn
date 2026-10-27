@@ -16,3 +16,4 @@ width = 3.0
 default_color = Color(0.19474465, 0.5966128, 0.9545544, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
