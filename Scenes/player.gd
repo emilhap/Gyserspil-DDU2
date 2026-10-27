@@ -7,6 +7,7 @@ const SPEED = 200.0
 const WATER_SPEED = 100.0
 const JUMP_VELOCITY = -200.0
 const DRAG = 0.01
+const SINKINGSPEED = 10
 
 
 func _physics_process(delta: float) -> void:
@@ -24,6 +25,10 @@ func _physics_process(delta: float) -> void:
 	
 	var direction_y := Input.get_axis("Move_Up", "Move_Down")
 	if in_water:
+		if velocity.y > SINKINGSPEED:
+			pass
+		else:
+			velocity.y = SINKINGSPEED
 		if direction_y:
 			velocity.y = direction_y * SPEED
 		if !direction_y:
@@ -44,4 +49,9 @@ func _physics_process(delta: float) -> void:
 	elif direction_x == -1:
 		animated_sprite_2d.flip_h = true
 
+#Super Jump
+	if Input.is_action_just_pressed("SuperJump"):
+		velocity.y = JUMP_VELOCITY * 2
+
 	move_and_slide()
+	
