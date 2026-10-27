@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var in_water = false
 
 const SPEED = 200.0
-const WATER_SPEED = 100.0
+const WATER_SPEED = 150.0
 const JUMP_VELOCITY = -200.0
 const DRAG = 0.01
 const SINKINGSPEED = 10
@@ -24,35 +24,50 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 	
 	var direction_y := Input.get_axis("Move_Up", "Move_Down")
-	if in_water:
-		if velocity.y > SINKINGSPEED:
-			pass
-		else:
-			velocity.y = SINKINGSPEED
-		if direction_y:
-			velocity.y = direction_y*move_toward(velocity.y, SPEED, SPEED*0.1)
-		if !direction_y:
-			velocity.y = move_toward(velocity.y, 0, SPEED*DRAG)
 	
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction_x := Input.get_axis("Move_Left", "Move_Right")
 	
-	if direction_x and in_water:
-		if direction_x == -1:
-			velocity.x = move_toward(velocity.x, -SPEED, SPEED*DRAG*5)
+	var pre_vel_x: float
+	var pre_vel_y: float
+	
+	var leg = 1/sqrt(abs(direction_x)+abs(direction_y))
+	
+	#### print(get_real_velocity(),leg)
+	
+	if in_water:
+		if leg:
+			pre_vel_x = direction_x*WATER_SPEED*leg
+			pre_vel_y = direction_y*WATER_SPEED*leg
 		else:
-			velocity.x = move_toward(velocity.x, SPEED, SPEED*DRAG*5)
+			pre_vel_x = 0
+			pre_vel_y = 0
+		
+		if !direction_x and !direction_y:
+			velocity.y = move_toward(velocity.y, SINKINGSPEED, 20)
+		
+		if !direction_y:
+			velocity.y = move_toward(velocity.y, 0, SPEED*DRAG)
+		# move_toward(velocity.x, pre_vel_x, SPEED*DRAG*5)
+		# move_toward(velocity.y, pre_vel_y, SPEED*DRAG*5)
+		if abs(velocity.x) < abs(pre_vel_x):
+			velocity.x = move_toward(velocity.x,pre_vel_x,20)
+		if abs(velocity.y) < abs(pre_vel_y):
+			velocity.y = move_toward(velocity.y,pre_vel_y,20)
 	
 	elif direction_x:
-		if direction_x == -1:
-			velocity.x = move_toward(velocity.x, -SPEED, SPEED*DRAG*10)
-		else:
-			velocity.x = move_toward(velocity.x, SPEED, SPEED*DRAG*10)
+		velocity.x = move_toward(velocity.x, direction_x*SPEED, SPEED*DRAG*10)
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED*DRAG*0.5)
+	
+	
+	
 	if !direction_x and in_water:
-		velocity.x = move_toward(velocity.x, 0, SPEED*DRAG)
+		velocity.x = move_toward(velocity.x, 0, WATER_SPEED*DRAG*2)
 	elif !direction_x:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		
 	
 	if direction_x == 1:
 		animated_sprite_2d.flip_h = false
