@@ -175,6 +175,10 @@ zoom = Vector2(2, 2)
 texture = ExtResource("2_8j60k")
 texture_scale = 0.8
 
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="CharacterBody2D" unique_id=1732809789]
+editor_only = true
+energy = 0.5
+
 [node name="Ocean_Border" parent="." unique_id=1615640741 instance=ExtResource("3_5a7ea")]
 z_index = -1
 position = Vector2(0, 49)
