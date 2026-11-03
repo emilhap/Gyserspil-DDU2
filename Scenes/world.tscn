@@ -167,8 +167,6 @@ sources/0 = SubResource("TileSetAtlasSource_5a7ea")
 
 [node name="CharacterBody2D" parent="." unique_id=1744528608 instance=ExtResource("1_a02cp")]
 z_index = 1
-position = Vector2(0, -5)
-up_direction = Vector2(0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=203115005]
 zoom = Vector2(2, 2)
