@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bog4exy7kxcdo"]
+
+[ext_resource type="Script" uid="uid://b8hy6pqigj82t" path="res://Scenes/submarine.gd" id="1_74qfh"]
+[ext_resource type="Texture2D" uid="uid://ctg6sl8a0a5wu" path="res://Assets/sprites/Submarine.png" id="1_hyx2r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 280.11426
+
+[node name="Submarine" type="CharacterBody2D" unique_id=1700998944 groups=["player"]]
+script = ExtResource("1_74qfh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1851557649]
+position = Vector2(0, -1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_hyx2r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081497765]
+position = Vector2(0, -1)
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CircleShape2D_g4v7s")
