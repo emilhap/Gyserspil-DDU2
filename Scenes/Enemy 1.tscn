@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://tvv80mb2d0qe"]
+
+[ext_resource type="Texture2D" uid="uid://d0mge1st2pk5u" path="res://Assets/sprites/slime_green.png" id="1_e7dvf"]
+[ext_resource type="Script" uid="uid://bta1wyy0mgd4p" path="res://Assets/sprites/enemy_1.gd" id="1_kc0nt"]
+[ext_resource type="Script" uid="uid://bkw8nf87pug6b" path="res://Assets/sprites/detection_area.gd" id="3_s8bkb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqp2c"]
+atlas = ExtResource("1_e7dvf")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey5tx"]
+atlas = ExtResource("1_e7dvf")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nuqh3"]
+atlas = ExtResource("1_e7dvf")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6wfh"]
+atlas = ExtResource("1_e7dvf")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqp2c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey5tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nuqh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6wfh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0u6y"]
+radius = 75.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3gngh"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1890585363]
+position = Vector2(0, -5)
+script = ExtResource("1_kc0nt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+
+[node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_s8bkb")
+
+[node name="Enemy_Tracking" type="CollisionShape2D" parent="detection_area" unique_id=1526648389]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_d0u6y")
+
+[node name="Damage_Radius" type="CollisionShape2D" parent="." unique_id=1013967793]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_3gngh")
