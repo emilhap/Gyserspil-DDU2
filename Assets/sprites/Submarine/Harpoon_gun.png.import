@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctg6sl8a0a5wu"
-path="res://.godot/imported/Submarine.png-83d562f604940739b56dbca5ae83b01d.ctex"
+uid="uid://bnf7ptpo72cdq"
+path="res://.godot/imported/Harpoon_gun.png-c33d4d2c269262990913bea30d849dc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Submarine.png"
-dest_files=["res://.godot/imported/Submarine.png-83d562f604940739b56dbca5ae83b01d.ctex"]
+source_file="res://Assets/sprites/Submarine/Harpoon_gun.png"
+dest_files=["res://.godot/imported/Harpoon_gun.png-c33d4d2c269262990913bea30d849dc9.ctex"]
 
 [params]
 
