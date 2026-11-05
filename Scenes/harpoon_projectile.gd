@@ -1,3 +1,21 @@
-extends RigidBody2D
+extends Area2D
 
 const SPEED = 500.0
+var velocity: Vector2
+var captured: bool = true
+var seeking = false
+
+func _ready() -> void:
+	pass
+
+func _process(delta: float) -> void:
+	pass
+
+func _physics_process(delta: float) -> void:
+	if !captured:
+		position += velocity/60
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("environment"):
+		seeking = true

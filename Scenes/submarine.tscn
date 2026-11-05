@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8hy6pqigj82t" path="res://Scenes/submarine.gd" id="1_74qfh"]
 [ext_resource type="Texture2D" uid="uid://ctg6sl8a0a5wu" path="res://Assets/sprites/Submarine/Submarine.png" id="1_hyx2r"]
-[ext_resource type="Texture2D" uid="uid://bnf7ptpo72cdq" path="res://Assets/sprites/Submarine/Harpoon_gun.png" id="3_tq48s"]
+[ext_resource type="Texture2D" uid="uid://bcknmnbbsd12e" path="res://Assets/sprites/Harpoon_gun.png" id="3_tq48s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 280.11426
@@ -13,6 +13,7 @@ z_index = 1
 script = ExtResource("1_74qfh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1851557649]
+z_index = 1
 position = Vector2(0, -1)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_hyx2r")
@@ -23,6 +24,8 @@ scale = Vector2(0.1, 0.1)
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="Harpoon" type="Node2D" parent="." unique_id=145540134]
+position = Vector2(0, -1)
+scale = Vector2(1.05, 1.05)
 
 [node name="HarpoonGunSprite" type="Sprite2D" parent="Harpoon" unique_id=640965662]
 position = Vector2(29, -1.1920929e-07)
@@ -30,4 +33,4 @@ scale = Vector2(0.279, 0.279)
 texture = ExtResource("3_tq48s")
 
 [node name="Nozzle" type="Node2D" parent="Harpoon" unique_id=1528635267]
-position = Vector2(80, 0)
+position = Vector2(43.80952, 0.95238096)
