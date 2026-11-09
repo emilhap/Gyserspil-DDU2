@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cwpouv20i8x54"]
+
+[ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="1_cuiqh"]
+
+[node name="SettingsMenu" type="Node2D" unique_id=1415848584]
+
+[node name="Back_Button" parent="." unique_id=1652774901 instance=ExtResource("1_cuiqh")]
+offset_left = 967.0
+offset_top = 534.0
+offset_right = 1123.0
+offset_bottom = 630.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=120896852]
+offset_right = 40.0
+offset_bottom = 40.0

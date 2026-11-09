@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ij6hm1j3xvuv"]
+
+[ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="1_qn3qx"]
+
+[node name="Back_Button" unique_id=1652774901 instance=ExtResource("1_qn3qx")]
+text = "Back"
+scene_path = "res://Scenes/Menus/main_menu.tscn"

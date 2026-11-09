@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bi0be0rc7h0x1"]
+
+[ext_resource type="Script" uid="uid://c4usjk8xvcbfc" path="res://Scenes/Menus/credits_menu.gd" id="1_34gl1"]
+
+[node name="Credits_Menu" type="Node2D" unique_id=370648702]
+script = ExtResource("1_34gl1")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=456911996]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1685416897]
+offset_left = -93.0
+offset_top = -63.0
+offset_right = 69.0
+offset_bottom = 234.0
+text = "Art Direction
+	Christine
+	Jasmin
+
+Programming
+	Emil
+	Noah
+
+Scripting
+	The whole team
+
+Sound design"

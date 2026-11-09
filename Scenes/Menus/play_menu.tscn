@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://di4yari7t2el0"]
+
+[ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="1_40c3s"]
+[ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_ocnmi"]
+
+[node name="Play_Menu" type="Node2D" unique_id=1618580303]
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1554449772]
+offset_left = 193.0
+offset_top = 108.0
+offset_right = 927.0
+offset_bottom = 304.0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="Button10" parent="GridContainer" unique_id=1652774901 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+
+[node name="Button11" parent="GridContainer" unique_id=362939533 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+text = "Scene 2"
+scene_path = "res://Scenes/world_2.tscn"
+
+[node name="Button12" parent="GridContainer" unique_id=985543119 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+text = "Scene 3
+"
+
+[node name="Button13" parent="GridContainer" unique_id=750043037 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+text = "Scene 4
+"
+
+[node name="Button14" parent="GridContainer" unique_id=122083821 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+text = "Scene 5
+"
+
+[node name="Button15" parent="GridContainer" unique_id=997477312 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+text = "Scene 6
+"
+
+[node name="Button16" parent="GridContainer" unique_id=1894805076 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+text = "Scene 7
+"
+
+[node name="Button17" parent="GridContainer" unique_id=1138655351 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+text = "Scene 8
+"
+
+[node name="Button18" parent="GridContainer" unique_id=1095888568 instance=ExtResource("1_40c3s")]
+layout_mode = 2
+text = "Scene 9
+"
+
+[node name="Back_Button" parent="." unique_id=1691536535 instance=ExtResource("2_ocnmi")]
+offset_left = 967.0
+offset_top = 534.0
+offset_right = 1123.0
+offset_bottom = 630.0
