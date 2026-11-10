@@ -5,11 +5,65 @@
 [node name="SettingsMenu" type="Node2D" unique_id=1415848584]
 
 [node name="Back_Button" parent="." unique_id=1652774901 instance=ExtResource("1_cuiqh")]
-offset_left = 967.0
-offset_top = 534.0
-offset_right = 1123.0
-offset_bottom = 630.0
+offset_left = 1745.0
+offset_top = 964.0
+offset_right = 1901.0
+offset_bottom = 1060.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=120896852]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="TabContainer" type="TabContainer" parent="." unique_id=718679308]
+offset_right = 1916.0
+offset_bottom = 937.0
+theme_override_font_sizes/font_size = 64
+current_tab = 0
+
+[node name="Gameplay" type="VBoxContainer" parent="TabContainer" unique_id=1765299532]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="HSplitContainer" type="HSplitContainer" parent="TabContainer/Gameplay" unique_id=1864769164]
+layout_mode = 2
+dragging_enabled = false
+
+[node name="CheckBox" type="CheckBox" parent="TabContainer/Gameplay/HSplitContainer" unique_id=2144844698]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "
+"
+
+[node name="Volume" type="Button" parent="TabContainer/Gameplay/HSplitContainer" unique_id=699619192]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Jumpscares"
+metadata/_tab_index = 1
+
+[node name="Volume2" type="Button" parent="TabContainer/Gameplay" unique_id=2106756745]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Sound"
+metadata/_tab_index = 1
+
+[node name="Volume3" type="Button" parent="TabContainer/Gameplay" unique_id=1067563813]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Sound"
+metadata/_tab_index = 1
+
+[node name="Volume4" type="Button" parent="TabContainer/Gameplay" unique_id=2139971614]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Sound"
+metadata/_tab_index = 1
+
+[node name="Volume" type="Button" parent="TabContainer" unique_id=1219054233]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Sound"
+metadata/_tab_index = 1
+
+[node name="Quality" type="Button" parent="TabContainer" unique_id=1387889614]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Resolution"
+metadata/_tab_index = 2

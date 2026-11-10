@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bog4exy7kxcdo"]
 
-[ext_resource type="Script" uid="uid://b8hy6pqigj82t" path="res://Scenes/submarine.gd" id="1_74qfh"]
+[ext_resource type="Script" uid="uid://b8hy6pqigj82t" path="res://Scenes/Characters/submarine.gd" id="1_74qfh"]
 [ext_resource type="Texture2D" uid="uid://ctg6sl8a0a5wu" path="res://Assets/sprites/Submarine/Submarine.png" id="1_hyx2r"]
 [ext_resource type="Texture2D" uid="uid://bcknmnbbsd12e" path="res://Assets/sprites/Harpoon_gun.png" id="3_tq48s"]
 
@@ -32,5 +32,5 @@ position = Vector2(29, -1.1920929e-07)
 scale = Vector2(0.279, 0.279)
 texture = ExtResource("3_tq48s")
 
-[node name="Nozzle" type="Node2D" parent="Harpoon" unique_id=1528635267]
+[node name="Nozzle" type="Node2D" parent="Harpoon" unique_id=1528635267 groups=["player"]]
 position = Vector2(43.80952, 0.95238096)

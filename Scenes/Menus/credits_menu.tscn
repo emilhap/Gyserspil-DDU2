@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://bi0be0rc7h0x1"]
 
 [ext_resource type="Script" uid="uid://c4usjk8xvcbfc" path="res://Scenes/Menus/credits_menu.gd" id="1_34gl1"]
+[ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_8o61d"]
 
 [node name="Credits_Menu" type="Node2D" unique_id=370648702]
 script = ExtResource("1_34gl1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=456911996]
+
+[node name="Back_Button" parent="Camera2D" unique_id=1652774901 instance=ExtResource("2_8o61d")]
+offset_left = 762.0
+offset_top = 408.0
+offset_right = 918.0
+offset_bottom = 504.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1685416897]
 offset_left = -93.0

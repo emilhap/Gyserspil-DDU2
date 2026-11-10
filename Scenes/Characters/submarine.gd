@@ -44,6 +44,7 @@ func _physics_process(delta: float) -> void:
 	# Tjek, om spilleren har oplåst våbenet. Derefter
 	# køres koden for harpunen
 	if weapon:
+		harpoon.visible = true
 		# Harpunens rotation ændres, så man kan sigte
 		harpoon.rotation = head.rotation
 		if harpoon_ammo == true:
@@ -71,6 +72,8 @@ func _physics_process(delta: float) -> void:
 				harpoon_projectile.rotation = head.rotation
 				harpoon_projectile.velocity = PROJECTILE_SPEED*position.direction_to(get_global_mouse_position())
 				harpoon_ammo = false
+	else:
+		harpoon.visible = false
 	
 	# OBSOLETE | Tilføj tyngdekraften til hastigheden:
 	if not is_on_floor() and not in_water:

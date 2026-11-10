@@ -30,6 +30,7 @@ scene_path = "res://Scenes/Menus/play_menu.tscn"
 [node name="Button2" parent="Control/VBoxContainer" unique_id=833533210 instance=ExtResource("3_penys")]
 layout_mode = 2
 text = "Settings"
+scene_path = "res://Scenes/Menus/Settings_Menu.tscn"
 
 [node name="Button3" parent="Control/VBoxContainer" unique_id=1974457389 instance=ExtResource("3_penys")]
 layout_mode = 2
