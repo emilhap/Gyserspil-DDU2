@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ju2skjuoidqf" path="res://Assets/lighting/Light_Round_Forward.png" id="6_tmly8"]
 [ext_resource type="PackedScene" uid="uid://dk6a3s82bmnfq" path="res://Scenes/Harpoon_Projectile.tscn" id="7_6uuwl"]
 [ext_resource type="Texture2D" uid="uid://cngdlvnhqghch" path="res://Assets/sprites/Simple_Fish.png" id="10_ico85"]
+[ext_resource type="PackedScene" uid="uid://bx5o8mh4adk2l" path="res://Scenes/Enemy 1.tscn" id="11_hpuos"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w60u7"]
 polygon = PackedVector2Array(8, 8, 8, -3.0217996, -3.0165942, -3.0165942, -2.9904852, 8)
@@ -844,3 +845,6 @@ flip_v = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="SimpleFish" unique_id=1117711454]
 libraries/ = SubResource("AnimationLibrary_21kcj")
 autoplay = &"Move"
+
+[node name="enemy 1" parent="." unique_id=1890585363 instance=ExtResource("11_hpuos")]
+position = Vector2(394, 32)

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://7xbxbb1hxuq6"]
+
+[ext_resource type="PackedScene" uid="uid://da7kxfkk12b8t" path="res://Scenes/Interactables/simple_interactable.tscn" id="1_k8elb"]
+[ext_resource type="Texture2D" uid="uid://dsi3ay4s1jx2v" path="res://Assets/sprites/fruit.png" id="2_unwa3"]
+
+[node name="Simple_Interactable" unique_id=423404460 instance=ExtResource("1_k8elb")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=2134157513]
+texture = ExtResource("2_unwa3")
+region_enabled = true
+region_rect = Rect2(2, 50, 11, 13)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ckhdkyv5wgjr0"]
 
-[ext_resource type="Script" uid="uid://d1swcd51e1h5g" path="res://quit_button.gd" id="1_tqs5s"]
+[ext_resource type="Script" uid="uid://d1swcd51e1h5g" path="res://Scenes/Menus/Buttons/quit_button.gd" id="1_tqs5s"]
 
 [node name="Quit_Button" type="Button" unique_id=1940146247]
 offset_right = 8.0
