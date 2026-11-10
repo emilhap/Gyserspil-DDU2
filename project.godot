@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Gyserspil"
-run/main_scene="uid://dp18bafswo0mb"
+run/main_scene="uid://b60s5a5un11o2"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

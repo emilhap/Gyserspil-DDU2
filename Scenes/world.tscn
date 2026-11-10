@@ -1,9 +1,10 @@
-[gd_scene format=4 uid="uid://dp18bafswo0mb"]
+[gd_scene format=4 uid="uid://b60s5a5un11o2"]
 
 [ext_resource type="PackedScene" uid="uid://7g6krp88gnu" path="res://Scenes/player.tscn" id="1_a02cp"]
 [ext_resource type="Texture2D" uid="uid://172gq2el0i10" path="res://Assets/lighting/light_ball_512.png" id="2_8j60k"]
 [ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="2_go701"]
 [ext_resource type="PackedScene" uid="uid://crnq7qr2ofnu7" path="res://Scenes/Ocean_Border.tscn" id="3_5a7ea"]
+[ext_resource type="PackedScene" uid="uid://bx5o8mh4adk2l" path="res://Scenes/Enemy 1.tscn" id="5_uo7di"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5a7ea"]
 texture = ExtResource("2_go701")
@@ -197,3 +198,6 @@ tile_set = SubResource("TileSet_yf5fn")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1605870714]
 color = Color(0.03494913, 0.036858603, 0.038827647, 1)
+
+[node name="enemy 1" parent="." unique_id=1890585363 instance=ExtResource("5_uo7di")]
+position = Vector2(179, -9)
