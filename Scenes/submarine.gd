@@ -14,37 +14,65 @@ extends CharacterBody2D
 @onready var nozzle: Node2D = $Harpoon/Nozzle
 @onready var camera_2d: Camera2D = $Camera2D
 
-@export var in_water = false
+var in_water = false
 
 const WATER_SPEED = 250.0
 const DRAG = 0.01
 const SINKINGSPEED = 10
 
+# En række variable og konstanter opstilles til harpunen:
+@export var weapon: bool = false
+# - Denne fortæller spillet, om spilleren har oplåst harpunen på det givne tidspunkt
 const PROJECTILE_SPEED = 500.0
+# - Projektilets hastighed
 const AIM_DISTANCE = 150
+# - Afstanden, som spilleren kan sigte
 const harpoon_range = 500
+# - Harpunens rækkevidde
 var harpoon_ammo = true
+# - Hvorvidt spilleren kan skyde igen
 
-
+# Disse variable er til ubådens rotation, der ændrer sig, når man bevæger sig
 var rotation_velocity = 0.0
 var max_rotation = 0.2
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	
+	# Spillerens "hovede" roteres til at vende mod musen.
+	# Det er her, lyset er sat fast
 	head.look_at(get_global_mouse_position())
-	harpoon.rotation = head.rotation
-	if harpoon_ammo == true:
-		harpoon_projectile.captured = true
-		harpoon_projectile.global_position = nozzle.global_position
-		harpoon_projectile.rotation = head.rotation
-	if harpoon_projectile.seeking == true:
-		harpoon_projectile.velocity = PROJECTILE_SPEED*1.5*harpoon_projectile.global_position.direction_to(nozzle.global_position)
-		if harpoon_projectile.global_position.distance_to(nozzle.global_position) < 10:
-			harpoon_ammo = true
-			harpoon_projectile.seeking = false
-	elif harpoon_projectile.global_position.distance_to(nozzle.global_position) > harpoon_range:
-		harpoon_projectile.seeking = true	
+	
+	# Tjek, om spilleren har oplåst våbenet. Derefter
+	# køres koden for harpunen
+	if weapon:
+		# Harpunens rotation ændres, så man kan sigte
+		harpoon.rotation = head.rotation
+		if harpoon_ammo == true:
+			harpoon_projectile.captured = true
+			# Projektilets position og rotation opdateres til at matche
+			# harpunen og rotationen
+			harpoon_projectile.global_position = nozzle.global_position
+			harpoon_projectile.rotation = head.rotation
+		if harpoon_projectile.seeking == true:
+			# Projektilet "trækkes" tilbage mod spilleren:
+			harpoon_projectile.velocity = PROJECTILE_SPEED*1.5*harpoon_projectile.global_position.direction_to(nozzle.global_position)
+			# Tjek, om projektilet er inden for en vis radius,
+			# hvor det kan fanges af harpunen
+			if harpoon_projectile.global_position.distance_to(nozzle.global_position) < 10:
+				harpoon_ammo = true
+				harpoon_projectile.seeking = false
+		# Træk projektilet tilbage, når det er uden for rækkevidde:
+		elif harpoon_projectile.global_position.distance_to(nozzle.global_position) > harpoon_range:
+			harpoon_projectile.seeking = true
+		# Skyd projektilet ud, når der klikkes:
+		if Input.is_action_just_pressed("Shoot"):
+			if harpoon_ammo == true:
+				harpoon_projectile.captured = false
+				harpoon_projectile.global_position = nozzle.global_position
+				harpoon_projectile.rotation = head.rotation
+				harpoon_projectile.velocity = PROJECTILE_SPEED*position.direction_to(get_global_mouse_position())
+				harpoon_ammo = false
+	
+	# OBSOLETE | Tilføj tyngdekraften til hastigheden:
 	if not is_on_floor() and not in_water:
 		velocity += get_gravity() * delta
 	
@@ -64,13 +92,7 @@ func _physics_process(delta: float) -> void:
 	var pre_vel_y: float
 	
 	var leg = 1/sqrt(abs(direction_x)+abs(direction_y))
-	if Input.is_action_just_pressed("Shoot"):
-		if harpoon_ammo == true:
-			harpoon_projectile.captured = false
-			harpoon_projectile.global_position = nozzle.global_position
-			harpoon_projectile.rotation = head.rotation
-			harpoon_projectile.velocity = PROJECTILE_SPEED*position.direction_to(get_global_mouse_position())
-			harpoon_ammo = false
+	
 	
 	if Input.is_action_pressed("Aim"):
 		camera_2d.global_position = position + AIM_DISTANCE*position.direction_to(get_global_mouse_position())

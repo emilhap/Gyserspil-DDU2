@@ -7,28 +7,38 @@
 [node name="Main Menu" type="Node2D" unique_id=94709701]
 script = ExtResource("1_pha2q")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=662551476]
-offset_left = 417.0
-offset_top = 106.0
-offset_right = 659.0
-offset_bottom = 402.0
+[node name="Control" type="Control" parent="." unique_id=1457060538]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=662551476]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 864.0
+offset_top = 290.0
+offset_right = 1120.0
+offset_bottom = 608.0
 theme_override_constants/separation = 15
 
-[node name="Button" parent="VBoxContainer" unique_id=1652774901 instance=ExtResource("3_penys")]
+[node name="Button" parent="Control/VBoxContainer" unique_id=1652774901 instance=ExtResource("3_penys")]
 layout_mode = 2
 text = "Play"
 scene_path = "res://Scenes/Menus/play_menu.tscn"
 
-[node name="Button2" parent="VBoxContainer" unique_id=833533210 instance=ExtResource("3_penys")]
+[node name="Button2" parent="Control/VBoxContainer" unique_id=833533210 instance=ExtResource("3_penys")]
 layout_mode = 2
 text = "Settings"
 
-[node name="Button3" parent="VBoxContainer" unique_id=1974457389 instance=ExtResource("3_penys")]
+[node name="Button3" parent="Control/VBoxContainer" unique_id=1974457389 instance=ExtResource("3_penys")]
 layout_mode = 2
 text = "Credits"
+scene_path = "res://Scenes/Menus/credits_menu.tscn"
 
-[node name="Quit_Button" parent="." unique_id=1940146247 instance=ExtResource("3_aur2u")]
-offset_left = 989.0
-offset_top = 532.0
-offset_right = 1131.0
-offset_bottom = 628.0
+[node name="Quit_Button" parent="Control" unique_id=1940146247 instance=ExtResource("3_aur2u")]
+layout_mode = 0
+offset_left = 1736.0
+offset_top = 935.0
+offset_right = 1878.0
+offset_bottom = 1031.0
