@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dwxn2ki5pu61q"]
+
+[ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_6q4xg"]
+[ext_resource type="PackedScene" uid="uid://7xbxbb1hxuq6" path="res://Scenes/Interactables/Apple.tscn" id="2_60mnk"]
+
+[node name="World_1" unique_id=1945608389 instance=ExtResource("1_6q4xg")]
+
+[node name="Simple_Interactable" parent="." index="4" unique_id=423404460 instance=ExtResource("2_60mnk")]
+position = Vector2(104, -27)

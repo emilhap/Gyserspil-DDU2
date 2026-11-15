@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dk6a3s82bmnfq"]
 
 [ext_resource type="Texture2D" uid="uid://60brauf7s8oo" path="res://Assets/sprites/Submarine/Harpoon_Shot.png" id="1_bv3ta"]
-[ext_resource type="Script" uid="uid://dewq0xrrj06oi" path="res://Scenes/harpoon_projectile.gd" id="1_uhd0u"]
+[ext_resource type="Script" uid="uid://dewq0xrrj06oi" path="res://Scenes/Weapon/harpoon_projectile.gd" id="1_uhd0u"]
+
 
 [node name="Harpoon_Projectile" type="Area2D" unique_id=2121368899]
 script = ExtResource("1_uhd0u")

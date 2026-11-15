@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://bx5o8mh4adk2l"]
 
-[ext_resource type="Texture2D" uid="uid://d0mge1st2pk5u" path="res://Assets/sprites/slime_green.png" id="1_e7dvf"]
-[ext_resource type="Script" uid="uid://b20o3lxr270fb" path="res://Scenes/enemy_1.gd" id="1_kc0nt"]
+[ext_resource type="Script" uid="uid://b20o3lxr270fb" path="res://Scenes/Enemies/Enemy_Template.gd" id="1_yfkpv"]
+[ext_resource type="Texture2D" uid="uid://d0mge1st2pk5u" path="res://Assets/sprites/slime_green.png" id="2_uh7wf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iqp2c"]
-atlas = ExtResource("1_e7dvf")
+atlas = ExtResource("2_uh7wf")
 region = Rect2(0, 24, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ey5tx"]
-atlas = ExtResource("1_e7dvf")
+atlas = ExtResource("2_uh7wf")
 region = Rect2(24, 24, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nuqh3"]
-atlas = ExtResource("1_e7dvf")
+atlas = ExtResource("2_uh7wf")
 region = Rect2(48, 24, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g6wfh"]
-atlas = ExtResource("1_e7dvf")
+atlas = ExtResource("2_uh7wf")
 region = Rect2(72, 24, 24, 24)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
@@ -46,7 +46,7 @@ radius = 150.0
 
 [node name="enemy 1" type="CharacterBody2D" unique_id=1890585363]
 position = Vector2(0, -5)
-script = ExtResource("1_kc0nt")
+script = ExtResource("1_yfkpv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
 sprite_frames = SubResource("SpriteFrames_yf5fn")

@@ -7,7 +7,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 280.11426
 
-[node name="Submarine" type="CharacterBody2D" unique_id=1700998944 groups=["player"]]
+[node name="Submarine" type="CharacterBody2D" unique_id=1700998944 groups=["1", "player"]]
 light_mask = 2
 z_index = 1
 script = ExtResource("1_74qfh")
@@ -32,5 +32,5 @@ position = Vector2(29, -1.1920929e-07)
 scale = Vector2(0.279, 0.279)
 texture = ExtResource("3_tq48s")
 
-[node name="Nozzle" type="Node2D" parent="Harpoon" unique_id=1528635267 groups=["player"]]
+[node name="Nozzle" type="Node2D" parent="Harpoon" unique_id=1528635267]
 position = Vector2(43.80952, 0.95238096)

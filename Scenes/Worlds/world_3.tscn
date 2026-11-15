@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bnpnbq7ableod"]
+
+[ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_yd4ve"]
+
+[node name="World_3" unique_id=1945608389 instance=ExtResource("1_yd4ve")]
