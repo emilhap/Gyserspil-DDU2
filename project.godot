@@ -28,6 +28,7 @@ window/stretch/aspect="expand"
 Enemy=""
 player=""
 environment=""
+enemy_1="The first enemy type, deals 50 damage"
 
 [input]
 
