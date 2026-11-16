@@ -1,44 +1,50 @@
 [gd_scene format=3 uid="uid://bog4exy7kxcdo"]
 
 [ext_resource type="Script" uid="uid://b8hy6pqigj82t" path="res://Scenes/Characters/submarine.gd" id="1_74qfh"]
-[ext_resource type="Texture2D" uid="uid://ctg6sl8a0a5wu" path="res://Assets/sprites/Submarine/Submarine.png" id="1_hyx2r"]
+[ext_resource type="Texture2D" uid="uid://x3cgpcq5224f" path="res://Assets/sprites/Submarine/Submarine.PNG" id="2_3h5xc"]
 [ext_resource type="Texture2D" uid="uid://bcknmnbbsd12e" path="res://Assets/sprites/Harpoon_gun.png" id="3_tq48s"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 280.11426
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nnf75"]
+radius = 109.99999
+height = 659.99994
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 56.718605
 
 [node name="Submarine" type="CharacterBody2D" unique_id=1700998944 groups=["1", "player"]]
 light_mask = 2
-z_index = 1
+z_index = 2
 script = ExtResource("1_74qfh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1851557649]
 z_index = 1
-position = Vector2(0, -1)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("1_hyx2r")
+scale = Vector2(0.07199963, 0.07199963)
+texture = ExtResource("2_3h5xc")
+
+[node name="Joint" type="Node2D" parent="Sprite2D" unique_id=1561510332]
+position = Vector2(250, 391.025)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081497765]
-position = Vector2(0, -1)
-scale = Vector2(0.1, 0.1)
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Harpoon" type="Node2D" parent="." unique_id=145540134]
-position = Vector2(0, -1)
-scale = Vector2(1.05, 1.05)
-
-[node name="HarpoonGunSprite" type="Sprite2D" parent="Harpoon" unique_id=640965662]
-position = Vector2(29, -1.1920929e-07)
-scale = Vector2(0.279, 0.279)
-texture = ExtResource("3_tq48s")
-
-[node name="Nozzle" type="Node2D" parent="Harpoon" unique_id=1528635267]
-position = Vector2(43.80952, 0.95238096)
+position = Vector2(-6, 3)
+rotation = 1.5707964
+scale = Vector2(0.17999908, 0.17999908)
+shape = SubResource("CapsuleShape2D_nnf75")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1304891081 groups=["player"]]
+scale = Vector2(1.4399996, 1.4399996)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1591969123]
 shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="Harpoon" type="Node2D" parent="." unique_id=145540134]
+position = Vector2(18, 28.15)
+scale = Vector2(1.05, 1.05)
+
+[node name="HarpoonGunSprite" type="Sprite2D" parent="Harpoon" unique_id=640965662]
+position = Vector2(9.694, -0.235)
+scale = Vector2(0.20639017, 0.20639017)
+texture = ExtResource("3_tq48s")
+
+[node name="Nozzle" type="Node2D" parent="Harpoon" unique_id=1528635267]
+position = Vector2(16.19048, 1.66893e-06)
+scale = Vector2(0.4666655, 0.4666655)

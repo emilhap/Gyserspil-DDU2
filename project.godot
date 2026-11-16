@@ -25,7 +25,6 @@ window/stretch/aspect="expand"
 
 [global_group]
 
-Enemy=""
 environment=""
 enemy_1="The first enemy type, deals 50 damage"
 

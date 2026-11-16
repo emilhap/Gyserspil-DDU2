@@ -45,7 +45,7 @@ texture_scale = 1.9
 
 [node name="Round Light" type="PointLight2D" parent="Submarine/Head" unique_id=614404079]
 light_mask = 2
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.32000062, 0.32000062)
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 0.22352941)
 shadow_filter = 2
@@ -55,7 +55,7 @@ texture_scale = 0.32
 
 [node name="Forward Light" type="PointLight2D" parent="Submarine/Head" unique_id=1985435798]
 light_mask = 2
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.32000062, 0.32000062)
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 0.22352941)
 shadow_filter = 2

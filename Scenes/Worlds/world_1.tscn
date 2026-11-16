@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_6q4xg"]
 [ext_resource type="PackedScene" uid="uid://7xbxbb1hxuq6" path="res://Scenes/Interactables/Apple.tscn" id="2_60mnk"]
 [ext_resource type="PackedScene" uid="uid://da7kxfkk12b8t" path="res://Scenes/Interactables/simple_interactable.tscn" id="3_kbfw0"]
+[ext_resource type="PackedScene" uid="uid://bx5o8mh4adk2l" path="res://Scenes/Enemies/Enemy_Template.tscn" id="4_nnf75"]
 
 [node name="World_1" unique_id=1945608389 instance=ExtResource("1_6q4xg")]
 
@@ -23,3 +24,7 @@ position = Vector2(1294, -286)
 
 [node name="Simple_Interactable" parent="." index="7" unique_id=209760797 instance=ExtResource("3_kbfw0")]
 position = Vector2(1151, -297)
+
+[node name="enemy 1" parent="." index="8" unique_id=1890585363 instance=ExtResource("4_nnf75")]
+position = Vector2(801, -378)
+health = 13.0

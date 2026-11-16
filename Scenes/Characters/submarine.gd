@@ -6,6 +6,7 @@ extends CharacterBody2D
 @onready var spotlight: PointLight2D = $Head/Spotlight
 @onready var round_light: PointLight2D = $"Head/Round Light"
 @onready var forward_light: PointLight2D = $"Head/Forward Light"
+@onready var joint: Node2D = $Sprite2D/Joint
 
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
 
@@ -36,23 +37,36 @@ var harpoon_ammo = true
 var rotation_velocity = 0.0
 var max_rotation = 0.2
 
+func _process(delta: float) -> void:
+	harpoon.global_position = joint.global_position
+	if sprite_2d.flip_h:
+		joint.position.x = -abs(joint.position.x)
+		harpoon.z_index = 0
+		harpoon_projectile.z_index = 0
+	else:
+		joint.position.x = abs(joint.position.x)
+		harpoon.z_index = 3
+		harpoon_projectile.z_index = 3
+		
+	
+
 func _physics_process(delta: float) -> void:
 	# Spillerens "hovede" roteres til at vende mod musen.
 	# Det er her, lyset er sat fast
 	head.look_at(get_global_mouse_position())
+	harpoon.look_at(get_global_mouse_position())
 	
 	# Tjek, om spilleren har oplåst våbenet. Derefter
 	# køres koden for harpunen
 	if weapon:
 		harpoon.visible = true
 		# Harpunens rotation ændres, så man kan sigte
-		harpoon.rotation = head.rotation
 		if harpoon_ammo == true:
 			harpoon_projectile.captured = true
 			# Projektilets position og rotation opdateres til at matche
 			# harpunen og rotationen
 			harpoon_projectile.global_position = nozzle.global_position
-			harpoon_projectile.rotation = head.rotation
+			harpoon_projectile.rotation = harpoon.rotation
 		if harpoon_projectile.seeking == true:
 			# Projektilet "trækkes" tilbage mod spilleren:
 			harpoon_projectile.velocity = PROJECTILE_SPEED*1.5*harpoon_projectile.global_position.direction_to(nozzle.global_position)
@@ -69,11 +83,12 @@ func _physics_process(delta: float) -> void:
 			if harpoon_ammo == true:
 				harpoon_projectile.captured = false
 				harpoon_projectile.global_position = nozzle.global_position
-				harpoon_projectile.rotation = head.rotation
-				harpoon_projectile.velocity = PROJECTILE_SPEED*position.direction_to(get_global_mouse_position())
+				harpoon_projectile.rotation = harpoon.rotation
+				harpoon_projectile.velocity = PROJECTILE_SPEED*joint.global_position.direction_to(get_global_mouse_position())
 				harpoon_ammo = false
 	else:
 		harpoon.visible = false
+	
 	
 	# OBSOLETE | Tilføj tyngdekraften til hastigheden:
 	if not is_on_floor() and not in_water:
@@ -105,6 +120,12 @@ func _physics_process(delta: float) -> void:
 		camera_2d.global_position = position
 		spotlight.visible = false
 		forward_light.visible = true
+	
+	if direction_x < 0:
+		sprite_2d.flip_h = true
+	if direction_x > 0:
+		sprite_2d.flip_h = false
+	
 	if in_water:
 		sprite_2d.rotate(rotation_velocity)
 		if leg:
