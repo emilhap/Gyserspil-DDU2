@@ -2,8 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_6q4xg"]
 [ext_resource type="PackedScene" uid="uid://7xbxbb1hxuq6" path="res://Scenes/Interactables/Apple.tscn" id="2_60mnk"]
+[ext_resource type="PackedScene" uid="uid://da7kxfkk12b8t" path="res://Scenes/Interactables/simple_interactable.tscn" id="3_kbfw0"]
 
 [node name="World_1" unique_id=1945608389 instance=ExtResource("1_6q4xg")]
 
 [node name="Simple_Interactable" parent="." index="4" unique_id=423404460 instance=ExtResource("2_60mnk")]
 position = Vector2(104, -27)
+
+[node name="Simple_Interactable2" parent="." index="5" unique_id=2147100813 instance=ExtResource("3_kbfw0")]
+position = Vector2(108, 84)
