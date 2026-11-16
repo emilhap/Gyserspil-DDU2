@@ -10,23 +10,24 @@ var in_proximity = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("Apple")
+	label.visible = false
 
+func interact():
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if in_proximity:
+		label.visible = true
+		if Input.is_action_just_pressed("Interact"):
+			interact()
+	else:
+		label.visible = false
 
+func _on_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player"):
+		in_proximity = true
 
-func _on_body_entered(body: Node2D) -> void:
-	print("Entered 1")
-
-
-
-func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	pass
-	#print("Entered 2")
-
-
-func _on_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
-	print("Entered 3")
+func _on_area_exited(area: Area2D) -> void:
+	if area.is_in_group("player"):
+		in_proximity = false

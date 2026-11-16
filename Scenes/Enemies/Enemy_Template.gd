@@ -3,6 +3,8 @@ extends CharacterBody2D
 @export var speed: float = 75
 var target: CharacterBody2D = null
 
+@export var stunnable = true
+
 func _physics_process(delta: float) -> void:
 	if target != null:
 		var direction := global_position.direction_to(target.global_position)
