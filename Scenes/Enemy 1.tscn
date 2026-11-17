@@ -1,7 +1,14 @@
+<<<<<<< Updated upstream
 [gd_scene format=3 uid="uid://bx5o8mh4adk2l"]
 
 [ext_resource type="Texture2D" uid="uid://d0mge1st2pk5u" path="res://Assets/sprites/slime_green.png" id="1_e7dvf"]
 [ext_resource type="Script" uid="uid://b20o3lxr270fb" path="res://Scenes/enemy_1.gd" id="1_kc0nt"]
+=======
+[gd_scene format=3 uid="uid://i0myyrk5785x"]
+
+[ext_resource type="Texture2D" uid="uid://d0mge1st2pk5u" path="res://Assets/sprites/slime_green.png" id="1_e7dvf"]
+[ext_resource type="Script" path="res://Scenes/enemy_1.gd" id="1_kc0nt"]
+>>>>>>> Stashed changes
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iqp2c"]
 atlas = ExtResource("1_e7dvf")

@@ -142,6 +142,12 @@ func _physics_process(delta: float) -> void:
 	
 	if !direction_x and in_water:
 		velocity.x = move_toward(velocity.x, 0, WATER_SPEED*DRAG*2)
-
+	
+	if Input.is_action_just_pressed("Brightness equals 1.000.000.000%"):
+		if round_light.scale == Vector2(0.2, 0.2):
+			round_light.scale = Vector2(5, 5)
+		else:
+			round_light.scale = Vector2(0.2, 0.2)
+		
 	move_and_slide()
 	
