@@ -40,31 +40,25 @@ scene_path = "res://Scenes/Worlds/world_3.tscn"
 layout_mode = 2
 text = "Scene 4
 "
+scene_path = "res://Scenes/Worlds/World 4.tscn"
 
 [node name="Button14" parent="Control/GridContainer" unique_id=122083821 instance=ExtResource("1_40c3s")]
 layout_mode = 2
 text = "Scene 5
 "
+scene_path = "res://Scenes/Worlds/World 5.tscn"
 
 [node name="Button15" parent="Control/GridContainer" unique_id=997477312 instance=ExtResource("1_40c3s")]
 layout_mode = 2
 text = "Scene 6
 "
+scene_path = "res://Scenes/Worlds/World 6.tscn"
 
 [node name="Button16" parent="Control/GridContainer" unique_id=1894805076 instance=ExtResource("1_40c3s")]
 layout_mode = 2
 text = "Scene 7
 "
-
-[node name="Button17" parent="Control/GridContainer" unique_id=1138655351 instance=ExtResource("1_40c3s")]
-layout_mode = 2
-text = "Scene 8
-"
-
-[node name="Button18" parent="Control/GridContainer" unique_id=1095888568 instance=ExtResource("1_40c3s")]
-layout_mode = 2
-text = "Scene 9
-"
+scene_path = "res://Scenes/Worlds/World 7.tscn"
 
 [node name="Back_Button" parent="Control" unique_id=1691536535 instance=ExtResource("2_ocnmi")]
 layout_mode = 0

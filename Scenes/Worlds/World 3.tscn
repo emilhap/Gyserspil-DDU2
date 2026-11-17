@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dilk5r84aa1kd"]
 
-[ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="1_kr1tb"]
+[ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="1_axhvw"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w60u7"]
 polygon = PackedVector2Array(8, 8, 8, -3.0217996, -3.0165942, -3.0165942, -2.9904852, 8)
@@ -144,7 +144,7 @@ polygon = PackedVector2Array(1.9571247, -1.9258101, 8, -1.9571238, 8, 2.0021896,
 polygon = PackedVector2Array(1.9258101, 1.9571247, 1.9571238, 8, -2.0021896, 8, -1.9693494, 1.9693494, -8, 2.0248241, -8, -8, 1.9693499, -8, 1.9424744, -1.9424753, 8, -1.9424744, 8, 1.9884386)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qy14q"]
-texture = ExtResource("1_kr1tb")
+texture = ExtResource("1_axhvw")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -821,7 +821,7 @@ polygon = PackedVector2Array(1.9571247, -1.9258101, 8, -1.9571238, 8, 2.0021896,
 polygon = PackedVector2Array(1.9258101, 1.9571247, 1.9571238, 8, -2.0021896, 8, -1.9693494, 1.9693494, -8, 2.0248241, -8, -8, 1.9693499, -8, 1.9424744, -1.9424753, 8, -1.9424744, 8, 1.9884386)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_quq7h"]
-texture = ExtResource("1_kr1tb")
+texture = ExtResource("1_axhvw")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
