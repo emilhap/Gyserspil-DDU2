@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bde5y2pawcxg" path="res://Scenes/Menus/main_menu.gd" id="1_pha2q"]
 [ext_resource type="PackedScene" uid="uid://ckhdkyv5wgjr0" path="res://Scenes/Menus/Buttons/Quit_Button.tscn" id="3_aur2u"]
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="3_penys"]
+[ext_resource type="Texture2D" uid="uid://c642rputb0s3d" path="res://Assets/sprites/Backgrounds/1292d233-1ea1-4a53-a7b2-a056a671f67c.webp" id="4_aur2u"]
 
 [node name="Main Menu" type="Node2D" unique_id=94709701]
 script = ExtResource("1_pha2q")
@@ -43,3 +44,9 @@ offset_left = 1736.0
 offset_top = 935.0
 offset_right = 1878.0
 offset_bottom = 1031.0
+
+[node name="1292d2331Ea14a53A7b2A056a671f67c" type="Sprite2D" parent="." unique_id=1863644462]
+z_index = -1
+scale = Vector2(2.405, 2.405)
+texture = ExtResource("4_aur2u")
+offset = Vector2(400, 225)
