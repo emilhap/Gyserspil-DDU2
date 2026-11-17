@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bog4exy7kxcdo"]
 
 [ext_resource type="Script" uid="uid://b8hy6pqigj82t" path="res://Scenes/Characters/submarine.gd" id="1_74qfh"]
-[ext_resource type="Texture2D" uid="uid://x3cgpcq5224f" path="res://Assets/sprites/Submarine/Submarine.PNG" id="2_3h5xc"]
+[ext_resource type="Texture2D" uid="uid://b0qucbjox5fyl" path="res://Assets/sprites/Submarine/Submarine.PNG" id="2_3h5xc"]
 [ext_resource type="Texture2D" uid="uid://bcknmnbbsd12e" path="res://Assets/sprites/Harpoon_gun.png" id="3_tq48s"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nnf75"]
@@ -23,10 +23,10 @@ texture = ExtResource("2_3h5xc")
 offset = Vector2(0, -32.98628)
 
 [node name="Joint" type="Node2D" parent="Sprite2D" unique_id=1561510332]
-position = Vector2(250, 391.025)
+position = Vector2(249.331, 357.798)
 
 [node name="Light_joint" type="Node2D" parent="Sprite2D/Joint" unique_id=120048933]
-position = Vector2(467.566, -245.546)
+position = Vector2(467.48, -211.542)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081497765]
 rotation = 1.5707964
@@ -40,7 +40,7 @@ scale = Vector2(1.4399996, 1.4399996)
 shape = SubResource("CircleShape2D_yf5fn")
 
 [node name="Harpoon" type="Node2D" parent="." unique_id=145540134]
-position = Vector2(18, 28.15)
+position = Vector2(17.945, 25.76)
 scale = Vector2(1.05, 1.05)
 
 [node name="HarpoonGunSprite" type="Sprite2D" parent="Harpoon" unique_id=640965662]

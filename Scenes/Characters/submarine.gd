@@ -5,7 +5,6 @@ extends CharacterBody2D
 
 @onready var head: Node2D = $Head
 @onready var spotlight: PointLight2D = $Head/Spotlight
-@onready var round_light: PointLight2D = $"Head/Round Light"
 @onready var forward_light: PointLight2D = $"Head/Forward Light"
 @onready var joint: Node2D = $Sprite2D/Joint
 @onready var light_joint: Node2D = $Sprite2D/Joint/Light_joint

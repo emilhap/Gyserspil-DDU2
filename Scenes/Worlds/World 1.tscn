@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dpnpr17pju67v"]
+[gd_scene format=4 uid="uid://b66ow8v2vldo2"]
 
 [ext_resource type="Script" uid="uid://dgb7ph3mgnqmc" path="res://Scenes/world_2.gd" id="1_21kcj"]
 [ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="1_wdtk5"]
