@@ -1,12 +1,14 @@
 extends CharacterBody2D
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 @onready var head: Node2D = $Head
 @onready var spotlight: PointLight2D = $Head/Spotlight
 @onready var round_light: PointLight2D = $"Head/Round Light"
 @onready var forward_light: PointLight2D = $"Head/Forward Light"
 @onready var joint: Node2D = $Sprite2D/Joint
+@onready var light_joint: Node2D = $Sprite2D/Joint/Light_joint
 
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
 
@@ -41,10 +43,12 @@ func _process(delta: float) -> void:
 	harpoon.global_position = joint.global_position
 	if sprite_2d.flip_h:
 		joint.position.x = -abs(joint.position.x)
+		light_joint.position.x = -abs(light_joint.position.x)
 		harpoon.z_index = 0
 		harpoon_projectile.z_index = 0
 	else:
 		joint.position.x = abs(joint.position.x)
+		light_joint.position.x = abs(light_joint.position.x)
 		harpoon.z_index = 3
 		harpoon_projectile.z_index = 3
 		
@@ -53,6 +57,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	# Spillerens "hovede" roteres til at vende mod musen.
 	# Det er her, lyset er sat fast
+	head.global_position = light_joint.global_position
 	head.look_at(get_global_mouse_position())
 	harpoon.look_at(get_global_mouse_position())
 	
@@ -115,15 +120,27 @@ func _physics_process(delta: float) -> void:
 	
 	
 	sprite_2d.rotate(rotation_velocity)
+	collision_shape_2d.rotation = sprite_2d.rotation + PI*0.5
 	
-	if (direction.x > 0) and (direction.y > 0):
-		rotation_velocity = deg_to_rad(0.5)
-	elif (direction.x < 0) and (direction.y > 0):
-		rotation_velocity = -deg_to_rad(0.5)
-	elif (direction.x > 0) and (direction.y < 0):
-		rotation_velocity = -deg_to_rad(0.5)
-	elif (direction.x < 0) and (direction.y < 0):
-		rotation_velocity = deg_to_rad(0.5)
+	if direction.y < 0:
+		print(direction.y)
+		if sprite_2d.flip_h == true:
+			rotation_velocity = deg_to_rad(0.5)
+		if sprite_2d.flip_h == false:
+			rotation_velocity = -deg_to_rad(0.5)
+	elif direction.y > 0:
+		if !sprite_2d.flip_h:
+			rotation_velocity = deg_to_rad(0.5)
+		else:
+			rotation_velocity = -deg_to_rad(0.5)
+	
+	#if (direction.x > 0) and (direction.y > 0):
+	#	rotation_velocity = deg_to_rad(0.5)
+	#elif (direction.x < 0) and (direction.y > 0):
+	#	rotation_velocity = -deg_to_rad(0.5)
+	#elif (direction.x > 0) and (direction.y < 0):
+	#	rotation_velocity = -deg_to_rad(0.5)
+	#elif (direction.x < 0) and (direction.y < 0):
 	else:
 		sprite_2d.rotation = move_toward(sprite_2d.rotation, 0, deg_to_rad(1))
 		

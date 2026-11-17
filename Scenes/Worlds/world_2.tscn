@@ -3,3 +3,4 @@
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_p2q1k"]
 
 [node name="World_2" unique_id=1945608389 instance=ExtResource("1_p2q1k")]
+weapon = false

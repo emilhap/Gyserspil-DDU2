@@ -6,7 +6,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nnf75"]
 radius = 109.99999
-height = 659.99994
+height = 588.8919
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 56.718605
@@ -20,12 +20,15 @@ script = ExtResource("1_74qfh")
 z_index = 1
 scale = Vector2(0.07199963, 0.07199963)
 texture = ExtResource("2_3h5xc")
+offset = Vector2(0, -32.98628)
 
 [node name="Joint" type="Node2D" parent="Sprite2D" unique_id=1561510332]
 position = Vector2(250, 391.025)
 
+[node name="Light_joint" type="Node2D" parent="Sprite2D/Joint" unique_id=120048933]
+position = Vector2(467.566, -245.546)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081497765]
-position = Vector2(-6, 3)
 rotation = 1.5707964
 scale = Vector2(0.17999908, 0.17999908)
 shape = SubResource("CapsuleShape2D_nnf75")
