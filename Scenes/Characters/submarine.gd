@@ -17,8 +17,8 @@ extends CharacterBody2D
 
 var in_water = false
 
-const WATER_SPEED = 250.0
-const DRAG = 0.01
+const WATER_SPEED = 170.0
+const DRAG = 0.015
 const SINKINGSPEED = 10
 
 # En række variable og konstanter opstilles til harpunen:
@@ -89,28 +89,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		harpoon.visible = false
 	
-	
-	# OBSOLETE | Tilføj tyngdekraften til hastigheden:
-	if not is_on_floor() and not in_water:
-		velocity += get_gravity() * delta
-	
-	if in_water:
-		velocity.y *= 0.9
-		velocity.x *= 0.9
-	
-	
-	
 	var direction_y := Input.get_axis("Move_Up", "Move_Down")
-	
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction_x := Input.get_axis("Move_Left", "Move_Right")
+	var direction = Vector2(direction_x,direction_y)
 	
-	var pre_vel_x: float
-	var pre_vel_y: float
 	
-	var leg = 1/sqrt(abs(direction_x)+abs(direction_y))
-	
+	if direction:
+		velocity = velocity.move_toward(direction*WATER_SPEED, DRAG*WATER_SPEED)
+	else:
+		velocity = velocity.move_toward(direction*WATER_SPEED, DRAG*1.5*WATER_SPEED)
 	
 	if Input.is_action_pressed("Aim"):
 		camera_2d.global_position = position + AIM_DISTANCE*position.direction_to(get_global_mouse_position())
@@ -126,46 +113,21 @@ func _physics_process(delta: float) -> void:
 	if direction_x > 0:
 		sprite_2d.flip_h = false
 	
-	if in_water:
-		sprite_2d.rotate(rotation_velocity)
-		if leg:
-			pre_vel_x = direction_x*WATER_SPEED*leg
-			pre_vel_y = direction_y*WATER_SPEED*leg
-			
-			if direction_x > 0 and sprite_2d.rotation < max_rotation:
-				rotation_velocity = deg_to_rad(0.5)
-			elif direction_x < 0 and sprite_2d.rotation > -max_rotation:
-				rotation_velocity = deg_to_rad(-0.5)
-			else:
-				if sprite_2d.rotation < 0:
-					rotation_velocity = deg_to_rad(0.5)
-				if sprite_2d.rotation > 0:
-					rotation_velocity = deg_to_rad(-0.5)
-				if sprite_2d.rotation == 0:
-					rotation_velocity = 0
-		else:
-			pre_vel_x = 0
-			pre_vel_y = 0
-		
-		if !direction_x and !direction_y:
-			velocity.y = move_toward(velocity.y, SINKINGSPEED, 20)
-		
-		if !direction_y:
-			velocity.y = move_toward(velocity.y, 0, WATER_SPEED*DRAG)
-		
-		if abs(velocity.x) < abs(pre_vel_x):
-			velocity.x += WATER_SPEED*direction_x*DRAG*5
-		elif abs(velocity.x) > abs(pre_vel_x):
-			velocity.x -= WATER_SPEED*direction_x*DRAG*5
-		if abs(velocity.y) < abs(pre_vel_y):
-			velocity.y += WATER_SPEED*direction_y*DRAG*5
-		elif abs(velocity.y) > abs(pre_vel_y):
-			velocity.y -= WATER_SPEED*direction_y*DRAG*5
 	
+	sprite_2d.rotate(rotation_velocity)
 	
-	
-	if !direction_x and in_water:
-		velocity.x = move_toward(velocity.x, 0, WATER_SPEED*DRAG*2)
+	if (direction.x > 0) and (direction.y > 0):
+		rotation_velocity = deg_to_rad(0.5)
+	elif (direction.x < 0) and (direction.y > 0):
+		rotation_velocity = -deg_to_rad(0.5)
+	elif (direction.x > 0) and (direction.y < 0):
+		rotation_velocity = -deg_to_rad(0.5)
+	elif (direction.x < 0) and (direction.y < 0):
+		rotation_velocity = deg_to_rad(0.5)
+	else:
+		sprite_2d.rotation = move_toward(sprite_2d.rotation, 0, deg_to_rad(1))
+		
+	sprite_2d.rotation = clamp(sprite_2d.rotation, -max_rotation, max_rotation)
 
 	move_and_slide()
 	
