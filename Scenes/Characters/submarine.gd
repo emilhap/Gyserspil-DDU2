@@ -122,7 +122,6 @@ func _physics_process(delta: float) -> void:
 	collision_shape_2d.rotation = sprite_2d.rotation + PI*0.5
 	
 	if direction.y < 0:
-		print(direction.y)
 		if sprite_2d.flip_h == true:
 			rotation_velocity = deg_to_rad(0.5)
 		if sprite_2d.flip_h == false:

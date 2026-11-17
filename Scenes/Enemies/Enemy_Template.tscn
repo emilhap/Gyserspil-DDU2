@@ -46,7 +46,10 @@ radius = 150.0
 
 [node name="Enemy_Template" type="CharacterBody2D" unique_id=1890585363 groups=["enemy"]]
 script = ExtResource("1_yfkpv")
-max_health = 1.0
+speed = null
+stunnable = null
+health = null
+trackable = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
 sprite_frames = SubResource("SpriteFrames_yf5fn")

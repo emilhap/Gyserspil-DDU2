@@ -45,8 +45,9 @@ offset_top = 935.0
 offset_right = 1878.0
 offset_bottom = 1031.0
 
-[node name="1292d2331Ea14a53A7b2A056a671f67c" type="Sprite2D" parent="." unique_id=1863644462]
+[node name="Background" type="Sprite2D" parent="." unique_id=1863644462]
 z_index = -1
-scale = Vector2(2.405, 2.405)
+position = Vector2(967, 532)
+scale = Vector2(3.085, 3.085)
 texture = ExtResource("4_aur2u")
-offset = Vector2(400, 225)
+offset = Vector2(20.79004, -0.77963257)

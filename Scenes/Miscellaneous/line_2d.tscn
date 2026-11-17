@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cogjjogow6ir4"]
+
+[ext_resource type="Texture2D" uid="uid://calwiv0r5s1lg" path="res://icon.svg" id="1_m8t55"]
+
+[node name="Line2D" type="Line2D" unique_id=646145857]
+position = Vector2(143, 655)
+scale = Vector2(5.469922, 5.469922)
+points = PackedVector2Array(0, 0, 242, -65)
+texture = ExtResource("1_m8t55")
+texture_mode = 1

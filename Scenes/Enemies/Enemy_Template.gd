@@ -2,11 +2,15 @@ extends CharacterBody2D
 
 @onready var immunity_timer: Timer = $Immunity_Timer
 
-@export var speed: float = 75
+
 var target: CharacterBody2D = null
 
+@export var speed: float = 75
 @export var stunnable = true
 @export var health:float = 10
+@export var trackable = true
+
+
 var immune = false
 
 func _ready() -> void:
