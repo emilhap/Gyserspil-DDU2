@@ -6,6 +6,8 @@ var captured: bool = true
 var seeking = false
 var damage = 5
 
+@onready var point: Node2D = $Point
+
 func _ready() -> void:
 	pass
 
@@ -22,4 +24,4 @@ func _on_body_entered(body: Node2D) -> void:
 		seeking = true
 	if body.is_in_group("enemy") and !(captured or seeking):
 			seeking = true
-			body.on_attack(damage)
+			body.on_hurt(damage, point.global_position)

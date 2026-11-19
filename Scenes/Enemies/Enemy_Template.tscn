@@ -44,14 +44,28 @@ radius = 150.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3gngh"]
 
+[sub_resource type="Gradient" id="Gradient_3gngh"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.44698203, 0, 0.052582324, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d0u6y"]
+gradient = SubResource("Gradient_3gngh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yfkpv"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.049999997
+scale_max = 0.099999994
+
 [node name="Enemy_Template" type="CharacterBody2D" unique_id=1890585363 groups=["enemy"]]
 script = ExtResource("1_yfkpv")
-speed = null
-stunnable = null
-health = null
-trackable = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
+position = Vector2(0, -40)
+scale = Vector2(7.3543525, 7.3543525)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 
 [node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
@@ -65,10 +79,19 @@ shape = SubResource("CircleShape2D_d0u6y")
 
 [node name="damage_radius" type="CollisionShape2D" parent="." unique_id=1013967793]
 position = Vector2(0, 5)
+scale = Vector2(5.180608, 5.180608)
 shape = SubResource("CircleShape2D_3gngh")
 
 [node name="Immunity_Timer" type="Timer" parent="." unique_id=1082827285]
 wait_time = 0.5
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=979389189]
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_d0u6y")
+one_shot = true
+speed_scale = 5.0
+process_material = SubResource("ParticleProcessMaterial_yfkpv")
 
 [connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]

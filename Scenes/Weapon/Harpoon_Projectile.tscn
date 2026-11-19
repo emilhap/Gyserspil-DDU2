@@ -17,4 +17,7 @@ position = Vector2(23.605, 0.175)
 scale = Vector2(0.505, 0.505)
 polygon = PackedVector2Array(-46, 1, -46, -2, 37, -2, 26, -15, 46, 0, 26, 14, 37, 1)
 
+[node name="Point" type="Node2D" parent="." unique_id=952116553]
+position = Vector2(47.058727, 0)
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -15,6 +15,7 @@ extends CharacterBody2D
 @onready var harpoon: Node2D = $Harpoon
 @onready var nozzle: Node2D = $Harpoon/Nozzle
 @onready var camera_2d: Camera2D = $Camera2D
+@onready var gpu_particles_2d: GPUParticles2D = $Sprite2D/GPUParticles2D
 
 var in_water = false
 
@@ -45,12 +46,15 @@ func _process(delta: float) -> void:
 		light_joint.position.x = -abs(light_joint.position.x)
 		harpoon.z_index = 0
 		harpoon_projectile.z_index = 0
+		gpu_particles_2d.position.x = abs(gpu_particles_2d.position.x)
+		gpu_particles_2d.scale.x = -1
 	else:
 		joint.position.x = abs(joint.position.x)
 		light_joint.position.x = abs(light_joint.position.x)
 		harpoon.z_index = 3
 		harpoon_projectile.z_index = 3
-		
+		gpu_particles_2d.position.x = -abs(gpu_particles_2d.position.x)
+		gpu_particles_2d.scale.x = 1
 	
 
 func _physics_process(delta: float) -> void:
@@ -97,11 +101,18 @@ func _physics_process(delta: float) -> void:
 	var direction_x := Input.get_axis("Move_Left", "Move_Right")
 	var direction = Vector2(direction_x,direction_y)
 	
+	if direction.x < 0 and velocity.x < 0:
+		gpu_particles_2d.emitting = true
+	elif direction.x > 0 and velocity.x > 0:
+		gpu_particles_2d.emitting = true
+	else:
+		gpu_particles_2d.emitting = false
 	
 	if direction:
 		velocity = velocity.move_toward(direction*WATER_SPEED, DRAG*WATER_SPEED)
 	else:
 		velocity = velocity.move_toward(direction*WATER_SPEED, DRAG*1.5*WATER_SPEED)
+	
 	
 	if Input.is_action_pressed("Aim"):
 		camera_2d.global_position = position + AIM_DISTANCE*position.direction_to(get_global_mouse_position())
@@ -112,9 +123,9 @@ func _physics_process(delta: float) -> void:
 		spotlight.visible = false
 		forward_light.visible = true
 	
-	if direction_x < 0:
+	if velocity.x < 0:
 		sprite_2d.flip_h = true
-	if direction_x > 0:
+	if velocity.x > 0:
 		sprite_2d.flip_h = false
 	
 	
