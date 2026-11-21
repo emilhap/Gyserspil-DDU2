@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b20o3lxr270fb" path="res://Scenes/Enemies/Enemy_Template.gd" id="1_yfkpv"]
 [ext_resource type="Texture2D" uid="uid://d0mge1st2pk5u" path="res://Assets/sprites/slime_green.png" id="2_uh7wf"]
+[ext_resource type="PackedScene" uid="uid://c0owvwyak4b0m" path="res://Scenes/Enemies/hurtbox.tscn" id="3_uh7wf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iqp2c"]
 atlas = ExtResource("2_uh7wf")
@@ -67,6 +68,14 @@ script = ExtResource("1_yfkpv")
 position = Vector2(0, -40)
 scale = Vector2(7.3543525, 7.3543525)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
+frame = 1
+frame_progress = 0.17265318
+
+[node name="Hurtbox" parent="AnimatedSprite2D" unique_id=1966696644 instance=ExtResource("3_uh7wf")]
+position = Vector2(0, 5.4389553)
+scale = Vector2(1.3665376, 1.3665376)
+collision_layer = 3
+collision_mask = 3
 
 [node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
 disable_mode = 2
@@ -93,6 +102,7 @@ one_shot = true
 speed_scale = 5.0
 process_material = SubResource("ParticleProcessMaterial_yfkpv")
 
+[connection signal="body_entered" from="AnimatedSprite2D/Hurtbox" to="." method="_on_hurtbox_body_entered"]
 [connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
 [connection signal="timeout" from="Immunity_Timer" to="." method="_on_immunity_timer_timeout"]

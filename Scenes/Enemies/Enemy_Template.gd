@@ -8,9 +8,12 @@ extends CharacterBody2D
 var target: CharacterBody2D = null
 
 @export var speed: float = 75
+@export var acceleration: float = 4
+@export var push_velocity = 200
 @export var stunnable = true
 @export var health:float = 10
 @export var trackable = true
+@export var damage = 1
 
 
 var immune = false
@@ -36,9 +39,9 @@ func on_hurt(damage, point: Vector2):
 func _physics_process(delta: float) -> void:
 	if target != null:
 		var direction := global_position.direction_to(target.global_position)
-		velocity = direction * speed
+		velocity = velocity.move_toward(direction * speed, acceleration)
 	else:
-		velocity = Vector2.ZERO
+		velocity = velocity.move_toward(Vector2(0,0), acceleration)
 	
 	move_and_slide()
 
@@ -55,3 +58,9 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 func _on_immunity_timer_timeout() -> void:
 	immune = false
 	animated_sprite_2d.self_modulate = Color(1, 1, 1)
+
+
+func _on_hurtbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.hurt(damage)
+		velocity -= global_position.direction_to(body.global_position).normalized()*push_velocity

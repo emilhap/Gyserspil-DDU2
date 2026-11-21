@@ -3,25 +3,36 @@ extends CharacterBody2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
-@onready var head: Node2D = $Head
-@onready var spotlight: PointLight2D = $Head/Spotlight
-@onready var forward_light: PointLight2D = $"Head/Forward Light"
-@onready var joint: Node2D = $Sprite2D/Joint
-@onready var light_joint: Node2D = $Sprite2D/Joint/Light_joint
+@onready var light_joint: Node2D = $Sprite2D/Light_Joint
+
+@onready var round_light: PointLight2D = $"Round Light"
+@onready var spotlight: PointLight2D = $Sprite2D/Light_Joint/Spotlight
+@onready var forward_light: PointLight2D = $"Sprite2D/Light_Joint/Forward Light"
+
 
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
 
 
-@onready var harpoon: Node2D = $Harpoon
-@onready var nozzle: Node2D = $Harpoon/Nozzle
+@onready var harpoon: Node2D = $Sprite2D/Harpoon
+@onready var nozzle: Node2D = $Sprite2D/Harpoon/Nozzle
+
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var gpu_particles_2d: GPUParticles2D = $Sprite2D/GPUParticles2D
+
+@onready var death_scene: Control = $Camera2D/Death_Scene
+
+@onready var ui: ColorRect = $Camera2D/UI
+@onready var depth_view: SubViewportContainer = $Camera2D/UI/PanelContainer/Depth_View
+
 
 var in_water = false
 
 const WATER_SPEED = 170.0
 const DRAG = 0.015
 const SINKINGSPEED = 10
+
+@export var health = 4
+var dead = true
 
 # En række variable og konstanter opstilles til harpunen:
 @export var weapon: bool = false
@@ -39,31 +50,33 @@ var harpoon_ammo = true
 var rotation_velocity = 0.0
 var max_rotation = 0.2
 
+func die():
+	dead = true
+	death_scene.visible = true
+	round_light.visible = false
+	spotlight.visible = false
+	forward_light.visible = false
+	ui.visible = false
+	
+func hurt(damage):
+	health -= 1
+	if health <= 0:
+		die()
+
 func _process(delta: float) -> void:
-	harpoon.global_position = joint.global_position
 	if sprite_2d.flip_h:
-		joint.position.x = -abs(joint.position.x)
-		light_joint.position.x = -abs(light_joint.position.x)
-		harpoon.z_index = 0
-		harpoon_projectile.z_index = 0
+		harpoon.z_index = -1
+		harpoon_projectile.z_index = -1
 		gpu_particles_2d.position.x = abs(gpu_particles_2d.position.x)
 		gpu_particles_2d.scale.x = -1
 	else:
-		joint.position.x = abs(joint.position.x)
-		light_joint.position.x = abs(light_joint.position.x)
-		harpoon.z_index = 3
-		harpoon_projectile.z_index = 3
+		harpoon.z_index = 1
+		harpoon_projectile.z_index = 1
 		gpu_particles_2d.position.x = -abs(gpu_particles_2d.position.x)
 		gpu_particles_2d.scale.x = 1
 	
 
 func _physics_process(delta: float) -> void:
-	# Spillerens "hovede" roteres til at vende mod musen.
-	# Det er her, lyset er sat fast
-	head.global_position = light_joint.global_position
-	head.look_at(get_global_mouse_position())
-	harpoon.look_at(get_global_mouse_position())
-	
 	# Tjek, om spilleren har oplåst våbenet. Derefter
 	# køres koden for harpunen
 	if weapon:
@@ -74,7 +87,7 @@ func _physics_process(delta: float) -> void:
 			# Projektilets position og rotation opdateres til at matche
 			# harpunen og rotationen
 			harpoon_projectile.global_position = nozzle.global_position
-			harpoon_projectile.rotation = harpoon.rotation
+			harpoon_projectile.global_rotation = harpoon.global_rotation
 		if harpoon_projectile.seeking == true:
 			# Projektilet "trækkes" tilbage mod spilleren:
 			harpoon_projectile.velocity = PROJECTILE_SPEED*1.5*harpoon_projectile.global_position.direction_to(nozzle.global_position)
@@ -91,8 +104,8 @@ func _physics_process(delta: float) -> void:
 			if harpoon_ammo == true:
 				harpoon_projectile.captured = false
 				harpoon_projectile.global_position = nozzle.global_position
-				harpoon_projectile.rotation = harpoon.rotation
-				harpoon_projectile.velocity = PROJECTILE_SPEED*joint.global_position.direction_to(get_global_mouse_position())
+				harpoon_projectile.global_rotation = harpoon.global_rotation
+				harpoon_projectile.velocity = PROJECTILE_SPEED*harpoon.global_position.direction_to(get_global_mouse_position())
 				harpoon_ammo = false
 	else:
 		harpoon.visible = false
@@ -111,17 +124,19 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity = velocity.move_toward(direction*WATER_SPEED, DRAG*WATER_SPEED)
 	else:
-		velocity = velocity.move_toward(direction*WATER_SPEED, DRAG*1.5*WATER_SPEED)
+		velocity = velocity.move_toward((direction+Vector2(0,0.05))*WATER_SPEED, DRAG*1.5*WATER_SPEED)
 	
 	
 	if Input.is_action_pressed("Aim"):
 		camera_2d.global_position = position + AIM_DISTANCE*position.direction_to(get_global_mouse_position())
-		spotlight.visible = true
-		forward_light.visible = false
+		if !dead:
+			spotlight.visible = true
+			forward_light.visible = false
 	if Input.is_action_just_released("Aim"):
 		camera_2d.global_position = position
-		spotlight.visible = false
-		forward_light.visible = true
+		if !dead:
+			spotlight.visible = false
+			forward_light.visible = true
 	
 	if velocity.x < 0:
 		sprite_2d.flip_h = true
@@ -154,6 +169,7 @@ func _physics_process(delta: float) -> void:
 		sprite_2d.rotation = move_toward(sprite_2d.rotation, 0, deg_to_rad(1))
 		
 	sprite_2d.rotation = clamp(sprite_2d.rotation, -max_rotation, max_rotation)
-
+	
+	
 	move_and_slide()
 	

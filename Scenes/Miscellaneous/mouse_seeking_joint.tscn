@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://o01annccn0te"]
+
+[ext_resource type="Script" uid="uid://d2ofj0nklyyap" path="res://Scenes/Miscellaneous/mouse_seeking_joint.gd" id="1_pwvql"]
+
+[node name="Mouse_Seeking_Joint" type="Node2D" unique_id=905248598]
+script = ExtResource("1_pwvql")

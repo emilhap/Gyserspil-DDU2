@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b0qucbjox5fyl" path="res://Assets/sprites/Submarine/Submarine.png" id="2_3h5xc"]
 [ext_resource type="Texture2D" uid="uid://bcknmnbbsd12e" path="res://Assets/sprites/Harpoon_gun.png" id="3_tq48s"]
 [ext_resource type="Texture2D" uid="uid://36ee05854pht" path="res://Assets/sprites/Particles/Bubble_Particle.png" id="4_hpqeg"]
+[ext_resource type="PackedScene" uid="uid://o01annccn0te" path="res://Scenes/Miscellaneous/mouse_seeking_joint.tscn" id="4_j34yb"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j34yb"]
 particle_flag_disable_z = true
@@ -32,11 +33,20 @@ scale = Vector2(0.07199963, 0.07199963)
 texture = ExtResource("2_3h5xc")
 offset = Vector2(0, -32.98628)
 
-[node name="Joint" type="Node2D" parent="Sprite2D" unique_id=1561510332]
-position = Vector2(249.331, 357.798)
+[node name="Harpoon" parent="Sprite2D" unique_id=905248598 instance=ExtResource("4_j34yb")]
+position = Vector2(249.44571, 357.7796)
+scale = Vector2(13.88896, 13.88896)
 
-[node name="Light_joint" type="Node2D" parent="Sprite2D/Joint" unique_id=120048933]
-position = Vector2(467.48, -211.542)
+[node name="HarpoonGunSprite" type="Sprite2D" parent="Sprite2D/Harpoon" unique_id=640965662]
+z_index = 1
+position = Vector2(10.242, -0.163)
+scale = Vector2(0.21670967, 0.21670967)
+texture = ExtResource("3_tq48s")
+
+[node name="Nozzle" type="Node2D" parent="Sprite2D/Harpoon" unique_id=1528635267]
+z_index = 1
+position = Vector2(10.242, -0.163)
+scale = Vector2(0.48999876, 0.48999876)
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Sprite2D" unique_id=177610856]
 z_index = -1
@@ -56,16 +66,3 @@ scale = Vector2(1.4399996, 1.4399996)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1591969123]
 shape = SubResource("CircleShape2D_yf5fn")
-
-[node name="Harpoon" type="Node2D" parent="." unique_id=145540134]
-position = Vector2(17.945, 25.76)
-scale = Vector2(1.05, 1.05)
-
-[node name="HarpoonGunSprite" type="Sprite2D" parent="Harpoon" unique_id=640965662]
-position = Vector2(9.694, -0.235)
-scale = Vector2(0.20639017, 0.20639017)
-texture = ExtResource("3_tq48s")
-
-[node name="Nozzle" type="Node2D" parent="Harpoon" unique_id=1528635267]
-position = Vector2(16.19048, 1.66893e-06)
-scale = Vector2(0.4666655, 0.4666655)
