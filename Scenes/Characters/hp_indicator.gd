@@ -1,11 +1,5 @@
-extends Node2D
+extends PointLight2D
 
-@onready var try_again_button: Button = $"Try Again Button"
-
-var original_scene = ""
-
-func initiate(original_scene):
-	try_again_button.scene_file_path = original_scene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,4 +8,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if get_parent().flip_h:
+		scale.x = -abs(scale.x)
+	else:
+		scale.x = abs(scale.x)

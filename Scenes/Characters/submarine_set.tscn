@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dk6a3s82bmnfq" path="res://Scenes/Weapon/Harpoon_Projectile.tscn" id="7_72st3"]
 [ext_resource type="Texture2D" uid="uid://cmb6qyflavepg" path="res://Assets/lighting/Indicator_Light.png" id="7_238ym"]
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="8_hngje"]
+[ext_resource type="Script" uid="uid://bspkxipfbok3k" path="res://Scenes/Characters/hp_indicator.gd" id="8_qs6ja"]
 [ext_resource type="Script" uid="uid://ck8vha54vl6wv" path="res://Scenes/Characters/Try_Again_Button.gd" id="9_k02ev"]
 [ext_resource type="PackedScene" uid="uid://o01annccn0te" path="res://Scenes/Miscellaneous/mouse_seeking_joint.tscn" id="10_k02ev"]
 
@@ -81,10 +82,11 @@ shadow_filter = 2
 shadow_filter_smooth = 2.5
 texture = ExtResource("6_ls85b")
 
-[node name="PointLight2D" type="PointLight2D" parent="Submarine/Sprite2D" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="3" unique_id=1229998765]
+[node name="HP_Indicator" type="PointLight2D" parent="Submarine/Sprite2D" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="3" unique_id=1229998765]
 position = Vector2(0, -41.666878)
-energy = 0.5
+color = Color(0.32941177, 0.5294118, 0, 1)
 texture = ExtResource("7_238ym")
+script = ExtResource("8_qs6ja")
 
 [node name="Round Light" type="PointLight2D" parent="Submarine" unique_id=614404079]
 light_mask = 2

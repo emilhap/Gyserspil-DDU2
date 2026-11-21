@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var round_light: PointLight2D = $"Round Light"
 @onready var spotlight: PointLight2D = $Sprite2D/Light_Joint/Spotlight
 @onready var forward_light: PointLight2D = $"Sprite2D/Light_Joint/Forward Light"
+@onready var hp_indicator: PointLight2D = $Sprite2D/HP_Indicator
 
 
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
@@ -60,6 +61,15 @@ func die():
 	
 func hurt(damage):
 	health -= 1
+	if health < 2:
+		hp_indicator.color = "b92100"
+	elif health < 3:
+		hp_indicator.color = "bc5200"
+	elif health < 4:
+		hp_indicator.color = "8a7500"
+	elif health == 4:
+		hp_indicator.color = "548700"
+	
 	if health <= 0:
 		die()
 

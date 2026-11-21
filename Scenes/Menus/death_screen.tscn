@@ -1,15 +1,33 @@
 [gd_scene format=3 uid="uid://b4ep2h8sh6itd"]
 
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="1_6wbu4"]
-[ext_resource type="Script" uid="uid://cg74qol6lre4k" path="res://Scenes/Menus/death_screen.gd" id="1_awtwc"]
+
+[sub_resource type="GDScript" id="GDScript_6wbu4"]
+script/source = "extends Node2D
+
+@onready var try_again_button: Button = $\"Try Again Button\"
+
+var original_scene = \"\"
+
+func initiate(original_scene):
+	try_again_button.scene_file_path = original_scene
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g4v7s"]
 blend_mode = 1
 light_mode = 1
 
 [node name="Death Screen" type="Node2D" unique_id=1441783883]
-position = Vector2(555, 262)
-script = ExtResource("1_awtwc")
+script = SubResource("GDScript_6wbu4")
 
 [node name="Label" type="Label" parent="." unique_id=1461144702]
 material = SubResource("CanvasItemMaterial_g4v7s")
