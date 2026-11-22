@@ -6,6 +6,13 @@ extends CharacterBody2D
 @onready var spotlight: PointLight2D = $Head/Spotlight
 @onready var round_light: PointLight2D = $"Head/Round Light"
 @onready var forward_light: PointLight2D = $"Head/Forward Light"
+<<<<<<< Updated upstream:Scenes/submarine.gd
+=======
+@onready var joint: Node2D = $Sprite2D/Joint
+@onready var light_joint: Node2D = $Sprite2D/Joint/Light_joint
+@onready var round_light: PointLight2D = $"Round Light"
+
+>>>>>>> Stashed changes:Scenes/Characters/submarine.gd
 
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
 
@@ -14,10 +21,22 @@ extends CharacterBody2D
 @onready var nozzle: Node2D = $Harpoon/Nozzle
 @onready var camera_2d: Camera2D = $Camera2D
 
+var high_brightness = 0
+
 var in_water = false
 
+<<<<<<< Updated upstream:Scenes/submarine.gd
 const WATER_SPEED = 250.0
 const DRAG = 0.01
+=======
+#Mængden af "Boost" som spilleren har tilbage
+var boosting = true
+var amount_of_boost = 600
+var boost_effectivity = 3
+
+var WATER_SPEED = 170.0
+const DRAG = 0.015
+>>>>>>> Stashed changes:Scenes/Characters/submarine.gd
 const SINKINGSPEED = 10
 
 # En række variable og konstanter opstilles til harpunen:
@@ -36,6 +55,35 @@ var harpoon_ammo = true
 var rotation_velocity = 0.0
 var max_rotation = 0.2
 
+<<<<<<< Updated upstream:Scenes/submarine.gd
+=======
+func _process(delta: float) -> void:
+	harpoon.global_position = joint.global_position
+	if sprite_2d.flip_h:
+		joint.position.x = -abs(joint.position.x)
+		light_joint.position.x = -abs(light_joint.position.x)
+		harpoon.z_index = 0
+		harpoon_projectile.z_index = 0
+	else:
+		joint.position.x = abs(joint.position.x)
+		light_joint.position.x = abs(light_joint.position.x)
+		harpoon.z_index = 3
+		harpoon_projectile.z_index = 3
+		
+	if Input.is_action_just_pressed("Brightness go up"):
+		if high_brightness == 0:
+			round_light.scale = Vector2(5, 5)
+			high_brightness += 1
+		elif high_brightness == 1:
+			round_light.shadow_enabled = false
+			high_brightness += 1
+		elif high_brightness == 2:
+			round_light.scale = Vector2(0.32, 0.32)
+			round_light.shadow_enabled = true
+			high_brightness = 0
+	
+
+>>>>>>> Stashed changes:Scenes/Characters/submarine.gd
 func _physics_process(delta: float) -> void:
 	# Spillerens "hovede" roteres til at vende mod musen.
 	# Det er her, lyset er sat fast
@@ -88,10 +136,26 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction_x := Input.get_axis("Move_Left", "Move_Right")
 	
+<<<<<<< Updated upstream:Scenes/submarine.gd
 	var pre_vel_x: float
 	var pre_vel_y: float
 	
 	var leg = 1/sqrt(abs(direction_x)+abs(direction_y))
+=======
+	if Input.is_action_just_pressed("Boost") and amount_of_boost > 0:
+		boosting = true
+	if amount_of_boost < 0:
+		boosting = false
+	if Input.is_action_just_released("Boost"):
+		boosting = false
+	if boosting == true:
+		WATER_SPEED = 420
+		amount_of_boost -= 10
+	else:
+		WATER_SPEED = 170
+		if amount_of_boost < 1000:
+			amount_of_boost += 2
+>>>>>>> Stashed changes:Scenes/Characters/submarine.gd
 	
 	
 	if Input.is_action_pressed("Aim"):
