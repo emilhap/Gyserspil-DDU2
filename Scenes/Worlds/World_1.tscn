@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://dwxn2ki5pu61q"]
 
-[ext_resource type="Script" uid="uid://dgb7ph3mgnqmc" path="res://Scenes/Worlds/World_Template.gd" id="1_21kcj"]
-[ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="1_wdtk5"]
-[ext_resource type="PackedScene" uid="uid://crnq7qr2ofnu7" path="res://Scenes/Ocean_Border.tscn" id="3_w60u7"]
+[ext_resource type="Script" uid="uid://dgb7ph3mgnqmc" path="res://Scenes/Worlds/World_Template.gd" id="1_gdnug"]
+[ext_resource type="PackedScene" uid="uid://crnq7qr2ofnu7" path="res://Scenes/Ocean_Border.tscn" id="2_mefe3"]
+[ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="3_x68xy"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w60u7"]
 polygon = PackedVector2Array(8, 8, 8, -3.0217996, -3.0165942, -3.0165942, -2.9904852, 8)
@@ -146,7 +146,7 @@ polygon = PackedVector2Array(1.9571247, -1.9258101, 8, -1.9571238, 8, 2.0021896,
 polygon = PackedVector2Array(1.9258101, 1.9571247, 1.9571238, 8, -2.0021896, 8, -1.9693494, 1.9693494, -8, 2.0248241, -8, -8, 1.9693499, -8, 1.9424744, -1.9424753, 8, -1.9424744, 8, 1.9884386)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dyk4i"]
-texture = ExtResource("1_wdtk5")
+texture = ExtResource("3_x68xy")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -823,7 +823,7 @@ polygon = PackedVector2Array(1.9571247, -1.9258101, 8, -1.9571238, 8, 2.0021896,
 polygon = PackedVector2Array(1.9258101, 1.9571247, 1.9571238, 8, -2.0021896, 8, -1.9693494, 1.9693494, -8, 2.0248241, -8, -8, 1.9693499, -8, 1.9424744, -1.9424753, 8, -1.9424744, 8, 1.9884386)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5sqdt"]
-texture = ExtResource("1_wdtk5")
+texture = ExtResource("3_x68xy")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -1360,7 +1360,7 @@ sources/0 = SubResource("TileSetAtlasSource_5sqdt")
 
 [node name="world_2" type="Node2D" unique_id=1945608389]
 position = Vector2(0, -1)
-script = ExtResource("1_21kcj")
+script = ExtResource("1_gdnug")
 weapon = true
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=394503654]
@@ -1373,7 +1373,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="Environment" type="Node2D" parent="." unique_id=2138771638]
 
-[node name="Ocean_Border" parent="Environment" unique_id=1615640741 instance=ExtResource("3_w60u7")]
+[node name="Ocean_Border" parent="Environment" unique_id=1615640741 instance=ExtResource("2_mefe3")]
 z_index = -1
 position = Vector2(13, -679)
 collision_layer = 3
