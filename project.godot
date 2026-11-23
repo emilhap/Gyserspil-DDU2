@@ -13,7 +13,12 @@ config_version=5
 config/name="Gyserspil"
 run/main_scene="uid://dy6prbevtdhqt"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.017993838, 0.2316438, 0.18846312, 1)
+boot_splash/stretch_mode=0
+boot_splash/use_filter=false
+boot_splash/image="uid://dfbrstm5kq5kw"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=3000
 
 [display]
 
