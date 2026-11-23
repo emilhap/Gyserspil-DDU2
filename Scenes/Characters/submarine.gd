@@ -53,7 +53,8 @@ var rotation_velocity = 0.0
 var max_rotation = 0.2
 
 func die():
-	jumpscare.play()
+	if jumpscare:
+		jumpscare.play()
 	dead = true
 	death_scene.visible = true
 	round_light.visible = false
