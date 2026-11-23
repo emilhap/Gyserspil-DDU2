@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bn2rrtbui63y6"]
 
 [ext_resource type="Script" uid="uid://b60noem2lhgc7" path="res://Scenes/Enemies/Jumpscares/jumpscare_template.gd" id="1_5gfkt"]
-[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Noah Jumpscare.ogv" id="1_w7k5x"]
+[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="1_w7k5x"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kc4rv"]
 blend_mode = 1
