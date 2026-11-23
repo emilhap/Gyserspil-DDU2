@@ -161,7 +161,8 @@ func _physics_process(delta: float) -> void:
 	if velocity.x > 0:
 		sprite_2d.flip_h = false
 	
-	if Input.is_action_just_pressed("Boost") and amount_of_boost > 0:
+	if Input.is_action_just_pressed("Boost") and amount_of_boost > 400:
+		print("BOOOOOSST!")
 		boosting = true
 	if amount_of_boost < 0:
 		boosting = false
