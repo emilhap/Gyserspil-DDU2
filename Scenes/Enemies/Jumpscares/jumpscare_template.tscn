@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bn2rrtbui63y6"]
+
+[ext_resource type="Script" uid="uid://b60noem2lhgc7" path="res://Scenes/Enemies/Jumpscares/jumpscare_template.gd" id="1_5gfkt"]
+[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Noah Jumpscare.ogv" id="1_w7k5x"]
+
+[node name="Jumpscare" type="Control" unique_id=976764376]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1928.0
+offset_bottom = 1088.0
+script = ExtResource("1_5gfkt")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1507978766]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+stream = ExtResource("1_w7k5x")
