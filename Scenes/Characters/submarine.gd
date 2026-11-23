@@ -3,16 +3,15 @@ extends CharacterBody2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
+# Lys
 @onready var light_joint: Node2D = $Sprite2D/Light_Joint
-
 @onready var round_light: PointLight2D = $"Round Light"
 @onready var spotlight: PointLight2D = $Sprite2D/Light_Joint/Spotlight
 @onready var forward_light: PointLight2D = $"Sprite2D/Light_Joint/Forward Light"
 @onready var hp_indicator: PointLight2D = $Sprite2D/HP_Indicator
 
-
+# Harpun
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
-
 
 @onready var harpoon: Node2D = $Sprite2D/Harpoon
 @onready var nozzle: Node2D = $Sprite2D/Harpoon/Nozzle
@@ -24,8 +23,7 @@ extends CharacterBody2D
 @onready var jumpscare: Control = $Camera2D/Death_Scene/Jumpscare
 
 @onready var ui: ColorRect = $Camera2D/UI
-@onready var depth_view: SubViewportContainer = $Camera2D/UI/PanelContainer/Depth_View
-
+@onready var death_ui: Control = $Camera2D/Death_Scene/Death_UI
 
 var in_water = false
 
@@ -34,7 +32,7 @@ const DRAG = 0.015
 const SINKINGSPEED = 10
 
 @export var health = 4
-var dead = true
+var dead = false
 
 # En række variable og konstanter opstilles til harpunen:
 @export var weapon: bool = false
@@ -60,31 +58,24 @@ func die():
 	round_light.visible = false
 	spotlight.visible = false
 	forward_light.visible = false
+	hp_indicator.visible = false
 	ui.visible = false
 	
 func hurt(damage):
 	health -= 1
-	if health < 2:
-		hp_indicator.color = "b92100"
-	elif health < 3:
-		hp_indicator.color = "bc5200"
-	elif health < 4:
-		hp_indicator.color = "8a7500"
-	elif health == 4:
-		hp_indicator.color = "548700"
-	
+	sprite_2d.update_sprite()
 	if health <= 0:
 		die()
 
 func _process(delta: float) -> void:
 	if sprite_2d.flip_h:
-		harpoon.z_index = -1
+		harpoon.z_index = -2
 		harpoon_projectile.z_index = -1
 		gpu_particles_2d.position.x = abs(gpu_particles_2d.position.x)
 		gpu_particles_2d.scale.x = -1
 	else:
 		harpoon.z_index = 1
-		harpoon_projectile.z_index = 1
+		harpoon_projectile.z_index = 4
 		gpu_particles_2d.position.x = -abs(gpu_particles_2d.position.x)
 		gpu_particles_2d.scale.x = 1
 	
@@ -141,8 +132,8 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if Input.is_action_pressed("Aim"):
-		camera_2d.global_position = position + AIM_DISTANCE*position.direction_to(get_global_mouse_position())
 		if !dead:
+			camera_2d.global_position = position + AIM_DISTANCE*position.direction_to(get_global_mouse_position())
 			spotlight.visible = true
 			forward_light.visible = false
 	if Input.is_action_just_released("Aim"):

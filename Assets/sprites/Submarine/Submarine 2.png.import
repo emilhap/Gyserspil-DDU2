@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0qucbjox5fyl"
-path="res://.godot/imported/Submarine.png-680e2d77b4267f71e68ad2a75162a4ec.ctex"
+uid="uid://0270d83rykdj"
+path="res://.godot/imported/Submarine 2.png-9927b936488fa51175c58db2d487bcca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Submarine/Submarine.png"
-dest_files=["res://.godot/imported/Submarine.png-680e2d77b4267f71e68ad2a75162a4ec.ctex"]
+source_file="res://Assets/sprites/Submarine/Submarine 2.png"
+dest_files=["res://.godot/imported/Submarine 2.png-9927b936488fa51175c58db2d487bcca.ctex"]
 
 [params]
 
