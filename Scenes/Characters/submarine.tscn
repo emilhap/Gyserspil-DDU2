@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bog4exy7kxcdo"]
 
 [ext_resource type="Script" uid="uid://b8hy6pqigj82t" path="res://Scenes/Characters/submarine.gd" id="1_74qfh"]
-[ext_resource type="Texture2D" uid="uid://b0qucbjox5fyl" path="res://Assets/sprites/Submarine/Submarine.png" id="2_3h5xc"]
+[ext_resource type="Texture2D" uid="uid://b0qucbjox5fyl" path="res://Assets/sprites/Submarine/Submarine_1.png" id="2_3h5xc"]
+[ext_resource type="Script" uid="uid://bxpjw2jwcb0lv" path="res://Scenes/Characters/sprite_2d.gd" id="3_tfclw"]
 [ext_resource type="Texture2D" uid="uid://bcknmnbbsd12e" path="res://Assets/sprites/Harpoon_gun.png" id="3_tq48s"]
 [ext_resource type="Texture2D" uid="uid://36ee05854pht" path="res://Assets/sprites/Particles/Bubble_Particle.png" id="4_hpqeg"]
 [ext_resource type="PackedScene" uid="uid://o01annccn0te" path="res://Scenes/Miscellaneous/mouse_seeking_joint.tscn" id="4_j34yb"]
@@ -32,6 +33,7 @@ z_index = 1
 scale = Vector2(0.07199963, 0.07199963)
 texture = ExtResource("2_3h5xc")
 offset = Vector2(0, -32.98628)
+script = ExtResource("3_tfclw")
 
 [node name="Harpoon" parent="Sprite2D" unique_id=905248598 instance=ExtResource("4_j34yb")]
 position = Vector2(249.44571, 357.7796)

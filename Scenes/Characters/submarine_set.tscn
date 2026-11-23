@@ -61,8 +61,8 @@ light_mask = 2
 z_index = 100
 z_as_relative = false
 position = Vector2(0.005001068, 9.536743e-07)
-scale = Vector2(0.2, 0.2)
-energy = 0.4
+scale = Vector2(0.287, 0.287)
+energy = 0.6
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 0.22352941)
 shadow_filter = 2
@@ -130,7 +130,13 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="ColorRect" type="ColorRect" parent="Submarine/Camera2D/Death_Scene" unique_id=118980168]
+[node name="Death_UI" type="Control" parent="Submarine/Camera2D/Death_Scene" unique_id=1426233114]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=118980168]
 layout_mode = 0
 offset_left = -511.0
 offset_top = -292.0
@@ -138,7 +144,7 @@ offset_right = 533.0
 offset_bottom = 294.0
 color = Color(0, 0, 0, 1)
 
-[node name="Label" type="Label" parent="Submarine/Camera2D/Death_Scene" unique_id=2114390832]
+[node name="Label" type="Label" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=2114390832]
 z_index = 1
 material = SubResource("CanvasItemMaterial_k02ev")
 layout_mode = 0
@@ -151,24 +157,24 @@ theme_override_colors/font_color = Color(0.89178187, 0.00018087536, 0.21893308, 
 theme_override_font_sizes/font_size = 128
 text = "YOU DIED"
 
-[node name="Main_Menu_Button" parent="Submarine/Camera2D/Death_Scene" unique_id=1652774901 instance=ExtResource("8_hngje")]
+[node name="Main_Menu_Button" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=1652774901 instance=ExtResource("8_hngje")]
 z_index = 1
 material = SubResource("CanvasItemMaterial_238ym")
 layout_mode = 0
 offset_left = -391.0
 offset_top = 151.0
-offset_right = -149.0
+offset_right = -34.0
 offset_bottom = 247.0
 text = "Main Menu"
 scene_path = "res://Scenes/Menus/main_menu.tscn"
 
-[node name="Try_Again_Button" parent="Submarine/Camera2D/Death_Scene" unique_id=916719728 instance=ExtResource("8_hngje")]
+[node name="Try_Again_Button" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=916719728 instance=ExtResource("8_hngje")]
 z_index = 1
 material = SubResource("CanvasItemMaterial_238ym")
 layout_mode = 0
 offset_left = 150.0
 offset_top = 146.0
-offset_right = 392.0
+offset_right = 475.0
 offset_bottom = 242.0
 text = "Try Again?"
 script = ExtResource("9_k02ev")
