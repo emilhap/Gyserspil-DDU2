@@ -29,7 +29,7 @@ extends CharacterBody2D
 
 var in_water = false
 
-const WATER_SPEED = 170.0
+var WATER_SPEED = 170.0
 const DRAG = 0.015
 const SINKINGSPEED = 10
 
@@ -48,6 +48,10 @@ const harpoon_range = 500
 var harpoon_ammo = true
 # - Hvorvidt spilleren kan skyde igen
 
+@export var amount_of_boost = 600
+@export var boosting = false
+@export var boost_effectivity = 3
+
 # Disse variable er til ubådens rotation, der ændrer sig, når man bevæger sig
 var rotation_velocity = 0.0
 var max_rotation = 0.2
@@ -63,7 +67,8 @@ func die():
 	ui.visible = false
 	
 func hurt(damage):
-	health -= 1
+	print("fwjiioafd")
+	health -= damage
 	if health < 2:
 		hp_indicator.color = "b92100"
 	elif health < 3:
@@ -156,6 +161,19 @@ func _physics_process(delta: float) -> void:
 	if velocity.x > 0:
 		sprite_2d.flip_h = false
 	
+	if Input.is_action_just_pressed("Boost") and amount_of_boost > 0:
+		boosting = true
+	if amount_of_boost < 0:
+		boosting = false
+	if Input.is_action_just_released("Boost"):
+		boosting = false
+	if boosting == true:
+		WATER_SPEED = 420
+		amount_of_boost -= 10
+	else:
+		WATER_SPEED = 170
+	if amount_of_boost < 1000:
+		amount_of_boost += 2
 	
 	sprite_2d.rotate(rotation_velocity)
 	collision_shape_2d.rotation = sprite_2d.rotation + PI*0.5
