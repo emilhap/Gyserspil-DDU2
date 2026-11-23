@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bspkxipfbok3k" path="res://Scenes/Characters/hp_indicator.gd" id="8_qs6ja"]
 [ext_resource type="Script" uid="uid://ck8vha54vl6wv" path="res://Scenes/Characters/Try_Again_Button.gd" id="9_k02ev"]
 [ext_resource type="PackedScene" uid="uid://o01annccn0te" path="res://Scenes/Miscellaneous/mouse_seeking_joint.tscn" id="10_k02ev"]
+[ext_resource type="PackedScene" uid="uid://bn2rrtbui63y6" path="res://Scenes/Enemies/Jumpscares/jumpscare_template.tscn" id="11_kc4rv"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hngje"]
 light_mode = 1
@@ -121,7 +122,6 @@ scale = Vector2(0.106635116, 0.10535549)
 layout_mode = 2
 
 [node name="Death_Scene" type="Control" parent="Submarine/Camera2D" unique_id=1675042145]
-visible = false
 z_index = 100
 z_as_relative = false
 material = SubResource("CanvasItemMaterial_vwiy0")
@@ -130,7 +130,16 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="Jumpscare" parent="Submarine/Camera2D/Death_Scene" unique_id=976764376 instance=ExtResource("11_kc4rv")]
+z_index = 1
+layout_mode = 0
+offset_left = -502.0
+offset_top = -285.0
+offset_right = 503.0
+offset_bottom = 285.0
+
 [node name="ColorRect" type="ColorRect" parent="Submarine/Camera2D/Death_Scene" unique_id=118980168]
+visible = false
 layout_mode = 0
 offset_left = -511.0
 offset_top = -292.0
@@ -139,6 +148,7 @@ offset_bottom = 294.0
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="Submarine/Camera2D/Death_Scene" unique_id=2114390832]
+visible = false
 z_index = 1000
 material = SubResource("CanvasItemMaterial_k02ev")
 layout_mode = 0
@@ -152,6 +162,7 @@ theme_override_font_sizes/font_size = 128
 text = "YOU DIED"
 
 [node name="Main_Menu_Button" parent="Submarine/Camera2D/Death_Scene" unique_id=1652774901 instance=ExtResource("8_hngje")]
+visible = false
 z_index = 1000
 material = SubResource("CanvasItemMaterial_238ym")
 layout_mode = 0
@@ -163,6 +174,7 @@ text = "Main Menu"
 scene_path = "res://Scenes/Menus/main_menu.tscn"
 
 [node name="Try_Again_Button" parent="Submarine/Camera2D/Death_Scene" unique_id=916719728 instance=ExtResource("8_hngje")]
+visible = false
 z_index = 1000
 material = SubResource("CanvasItemMaterial_238ym")
 layout_mode = 0
@@ -174,6 +186,7 @@ text = "Try Again?"
 script = ExtResource("9_k02ev")
 
 [node name="Harpoon_Projectile" parent="." unique_id=2121368899 instance=ExtResource("7_72st3")]
+visible = false
 position = Vector2(68, 28)
 
 [editable path="Submarine"]

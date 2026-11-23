@@ -21,6 +21,7 @@ extends CharacterBody2D
 @onready var gpu_particles_2d: GPUParticles2D = $Sprite2D/GPUParticles2D
 
 @onready var death_scene: Control = $Camera2D/Death_Scene
+@onready var jumpscare: Control = $Camera2D/Death_Scene/Jumpscare
 
 @onready var ui: ColorRect = $Camera2D/UI
 @onready var depth_view: SubViewportContainer = $Camera2D/UI/PanelContainer/Depth_View
@@ -52,6 +53,7 @@ var rotation_velocity = 0.0
 var max_rotation = 0.2
 
 func die():
+	jumpscare.play()
 	dead = true
 	death_scene.visible = true
 	round_light.visible = false
