@@ -27,9 +27,14 @@ extends CharacterBody2D
 
 var in_water = false
 
+
+
 var WATER_SPEED = 170.0
-const DRAG = 0.015
-const SINKINGSPEED = 10
+var DRAG = 0.015
+const SINKINGSPEED = 20
+
+var pre_boost_speed = WATER_SPEED
+var pre_boost_acceleration = DRAG
 
 @export var health = 4
 var dead = false
@@ -46,9 +51,11 @@ const harpoon_range = 500
 var harpoon_ammo = true
 # - Hvorvidt spilleren kan skyde igen
 
-@export var amount_of_boost = 600
-@export var boosting = false
-@export var boost_effectivity = 3
+@export var maximum_boost = 1200
+var amount_of_boost = maximum_boost
+var boosting = false
+@export var boost_effectivity = 2
+@export var boost_regen_rate = 3.5
 
 # Disse variable er til ubådens rotation, der ændrer sig, når man bevæger sig
 var rotation_velocity = 0.0
@@ -81,6 +88,7 @@ func hurt(damage):
 	if health <= 0:
 		die()
 
+
 func _process(delta: float) -> void:
 	if sprite_2d.flip_h:
 		harpoon.z_index = -2
@@ -95,6 +103,7 @@ func _process(delta: float) -> void:
 	
 
 func _physics_process(delta: float) -> void:
+#region harpoon
 	# Tjek, om spilleren har oplåst våbenet. Derefter
 	# køres koden for harpunen
 	if weapon:
@@ -142,12 +151,13 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity = velocity.move_toward(direction*WATER_SPEED, DRAG*WATER_SPEED)
 	else:
-		velocity = velocity.move_toward((direction+Vector2(0,0.05))*WATER_SPEED, DRAG*1.5*WATER_SPEED)
+		velocity = velocity.move_toward(Vector2(0,SINKINGSPEED), DRAG*WATER_SPEED*1.5)
 	
-	
+#region aim
 	if Input.is_action_pressed("Aim"):
 		if !dead:
-			camera_2d.global_position = position + AIM_DISTANCE*position.direction_to(get_global_mouse_position())
+			camera_2d.global_position = (global_position+get_global_mouse_position())/2
+			print("Position:", global_position, " Camera:", camera_2d.global_position)
 			spotlight.visible = true
 			forward_light.visible = false
 	if Input.is_action_just_released("Aim"):
@@ -156,21 +166,28 @@ func _physics_process(delta: float) -> void:
 			spotlight.visible = false
 			forward_light.visible = true
 	
-	sprite_2d.flip_h = velocity.x < 0
+	if velocity.x < 0:
+		sprite_2d.flip_h = true
+	elif velocity.x > 0:
+		sprite_2d.flip_h = false
 	
-	if Input.is_action_just_pressed("Boost") and amount_of_boost > 400:
+	if amount_of_boost < 0 or Input.is_action_just_released("Boost"):
+		boosting = false
+	elif Input.is_action_just_pressed("Boost") and amount_of_boost > 400:
 		boosting = true
-	if amount_of_boost < 0:
-		boosting = false
-	if Input.is_action_just_released("Boost"):
-		boosting = false
-	if boosting == true:
-		WATER_SPEED = 420
+	if boosting == true and amount_of_boost > 0:
+		WATER_SPEED = pre_boost_speed*boost_effectivity
+		DRAG = pre_boost_acceleration*boost_effectivity
+		gpu_particles_2d.amount_ratio = 2*boost_effectivity
 		amount_of_boost -= 10
 	else:
-		WATER_SPEED = 170
-	if amount_of_boost < 1000:
-		amount_of_boost += 2
+		WATER_SPEED = pre_boost_speed
+		DRAG = pre_boost_acceleration
+		velocity = velocity.clamp(-Vector2(WATER_SPEED,WATER_SPEED),Vector2(WATER_SPEED,WATER_SPEED))
+		amount_of_boost += boost_regen_rate
+		gpu_particles_2d.amount_ratio = 2
+	
+	amount_of_boost = clamp(amount_of_boost,-10,maximum_boost)
 	
 	sprite_2d.rotate(rotation_velocity)
 	collision_shape_2d.rotation = sprite_2d.rotation + PI*0.5
@@ -185,14 +202,6 @@ func _physics_process(delta: float) -> void:
 			rotation_velocity = deg_to_rad(0.5)
 		else:
 			rotation_velocity = -deg_to_rad(0.5)
-	
-	#if (direction.x > 0) and (direction.y > 0):
-	#	rotation_velocity = deg_to_rad(0.5)
-	#elif (direction.x < 0) and (direction.y > 0):
-	#	rotation_velocity = -deg_to_rad(0.5)
-	#elif (direction.x > 0) and (direction.y < 0):
-	#	rotation_velocity = -deg_to_rad(0.5)
-	#elif (direction.x < 0) and (direction.y < 0):
 	else:
 		sprite_2d.rotation = move_toward(sprite_2d.rotation, 0, deg_to_rad(1))
 		
