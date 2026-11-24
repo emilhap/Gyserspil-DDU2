@@ -521,6 +521,11 @@ animations = [{
 "loop": 1,
 "name": &"Chase",
 "speed": 10.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Movement",
+"speed": 5.0
 }]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_uysq0"]
@@ -568,7 +573,6 @@ position = Vector2(-92.14261, 9.150454)
 shape = SubResource("ConvexPolygonShape2D_uysq0")
 
 [node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
-visible = false
 scale = Vector2(7.5, 7.5)
 disable_mode = 2
 collision_layer = 3

@@ -5,9 +5,7 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player: CharacterBody2D
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
- 
-var direction_y := Input.get_axis("Move_Up", "Move_Down")
-var direction_x := Input.get_axis("Move_Left", "Move_Right")
+
 const just_hurt_start_speed = 15
  
 @export var speed: float = 75

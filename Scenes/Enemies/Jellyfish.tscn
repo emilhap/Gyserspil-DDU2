@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://8dmhrau7ig2y"]
+
+[ext_resource type="Script" uid="uid://b5dpe5kxqal1m" path="res://Scenes/Enemies/Evil Jellyfish.gd" id="1_rke7u"]
+[ext_resource type="Texture2D" uid="uid://0unojgxj70m7" path="res://Assets/sprites/Enemies/Jellyfish 1.0 copy.png" id="2_724dr"]
+[ext_resource type="PackedScene" uid="uid://c0owvwyak4b0m" path="res://Scenes/Enemies/hurtbox.tscn" id="3_n6vec"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_724dr")
+}],
+"loop": 1,
+"name": &"Chase",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Movement",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j4bo2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0u6y"]
+radius = 150.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tum66"]
+radius = 5.3999996
+
+[sub_resource type="Gradient" id="Gradient_3gngh"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.44698203, 0, 0.052582324, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d0u6y"]
+gradient = SubResource("Gradient_3gngh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yfkpv"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.049999997
+scale_max = 0.099999994
+
+[node name="Evil Jellyfish" type="CharacterBody2D" unique_id=1890585363 groups=["enemy"]]
+script = ExtResource("1_rke7u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
+rotation = 4.712389
+scale = Vector2(0.02, 0.02)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"Chase"
+flip_v = true
+
+[node name="Hurtbox" parent="AnimatedSprite2D" unique_id=1966696644 instance=ExtResource("3_n6vec")]
+position = Vector2(0, 5.4389553)
+scale = Vector2(1.3665376, 1.3665376)
+collision_layer = 3
+collision_mask = 3
+
+[node name="Hurtbox_collision_shape" parent="AnimatedSprite2D/Hurtbox" index="0" unique_id=1039967377]
+scale = Vector2(50, 50)
+shape = SubResource("CapsuleShape2D_j4bo2")
+
+[node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
+scale = Vector2(7.5, 7.5)
+disable_mode = 2
+collision_layer = 3
+collision_mask = 3
+
+[node name="enemy_tracking" type="CollisionShape2D" parent="detection_area" unique_id=1526648389]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_d0u6y")
+
+[node name="damage_radius" type="CollisionShape2D" parent="." unique_id=1013967793]
+visible = false
+position = Vector2(0, 2)
+rotation = 1.5707964
+scale = Vector2(4.9, 4.9)
+shape = SubResource("CapsuleShape2D_tum66")
+
+[node name="Immunity_Timer" type="Timer" parent="." unique_id=1082827285]
+wait_time = 0.5
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=979389189]
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_d0u6y")
+one_shot = true
+speed_scale = 5.0
+process_material = SubResource("ParticleProcessMaterial_yfkpv")
+
+[connection signal="body_entered" from="AnimatedSprite2D/Hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
+[connection signal="timeout" from="Immunity_Timer" to="." method="_on_immunity_timer_timeout"]
+
+[editable path="AnimatedSprite2D/Hurtbox"]
