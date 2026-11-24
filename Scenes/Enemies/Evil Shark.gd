@@ -5,9 +5,7 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player: CharacterBody2D
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
- 
-var direction_y := Input.get_axis("Move_Up", "Move_Down")
-var direction_x := Input.get_axis("Move_Left", "Move_Right")
+
 const just_hurt_start_speed = 15
  
 @export var speed: float = 75
@@ -56,6 +54,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = Vector2.ZERO
 		
+	#This is the rotation part
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	if is_instance_valid(player):
@@ -68,7 +67,7 @@ func _physics_process(delta: float) -> void:
 	if just_hurt > 0:
 		var direction := global_position.direction_to(target.global_position)
 		velocity = -direction * speed * just_hurt_speed
-		just_hurt_speed / 15
+		just_hurt_speed = move_toward(just_hurt_speed, 2.0, 10 * delta)
 		just_hurt -= 1
 	move_and_slide()
  
@@ -83,7 +82,15 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 	if body == target:
 		tracking_area.scale = Vector2(1, 1)
 		target = null
- 
+
+#These two functions are for changing the sprite
+func _on_chase_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		sprite.play("chase")
+
+func _on_chase_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		sprite.play("movement")
  
 func _on_immunity_timer_timeout() -> void:
 	immune = false

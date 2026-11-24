@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dgb7ph3mgnqmc" path="res://Scenes/Worlds/World_Template.gd" id="1_sujv2"]
 [ext_resource type="PackedScene" uid="uid://crnq7qr2ofnu7" path="res://Scenes/Ocean_Border.tscn" id="2_vyab8"]
 [ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="3_j1oo8"]
-[ext_resource type="PackedScene" uid="uid://bel1fhhl1dfbk" path="res://Scenes/Enemies/Evil Shark.tscn" id="4_vyab8"]
+[ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="4_v5d7v"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w60u7"]
 polygon = PackedVector2Array(8, 8, 8, -3.0217996, -3.0165942, -3.0165942, -2.9904852, 8)
@@ -1369,6 +1369,7 @@ editor_only = true
 energy = 0.5
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1636543883]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Environment" type="Node2D" parent="." unique_id=2138771638]
@@ -1395,5 +1396,5 @@ tile_set = SubResource("TileSet_y1jc7")
 [node name="Player_Spawn_Point" type="Node2D" parent="." unique_id=1792379894]
 position = Vector2(-1131, 693)
 
-[node name="Evil Shark" parent="." unique_id=1890585363 instance=ExtResource("4_vyab8")]
-position = Vector2(-507, 676)
+[node name="Evil Jellyfish" parent="." unique_id=1890585363 instance=ExtResource("4_v5d7v")]
+position = Vector2(-510, 698)
