@@ -156,10 +156,7 @@ func _physics_process(delta: float) -> void:
 			spotlight.visible = false
 			forward_light.visible = true
 	
-	if velocity.x < 0:
-		sprite_2d.flip_h = true
-	if velocity.x > 0:
-		sprite_2d.flip_h = false
+	sprite_2d.flip_h = velocity.x < 0
 	
 	if Input.is_action_just_pressed("Boost") and amount_of_boost > 400:
 		boosting = true
