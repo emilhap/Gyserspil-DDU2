@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b01h73xeanv3" path="res://Scenes/Enemies/Evil Shark.gd" id="1_g1tlc"]
 [ext_resource type="Texture2D" uid="uid://b38j2m4ixp5ol" path="res://Assets/sprites/Enemies/spritesheet fjende 1 transparent.png" id="2_81sq5"]
-[ext_resource type="Texture2D" uid="uid://cy1tjt6w3ta5a" path="res://Assets/sprites/Enemies/Evil_Shark_Movement.png" id="3_2s0pb"]
+[ext_resource type="Texture2D" uid="uid://bat4b4efmche6" path="res://Assets/sprites/Enemies/IMG_4874.png" id="3_2s0pb"]
 [ext_resource type="PackedScene" uid="uid://c0owvwyak4b0m" path="res://Scenes/Enemies/hurtbox.tscn" id="3_uh7wf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g1tlc"]
@@ -299,115 +299,115 @@ region = Rect2(0, 7740, 764, 430)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_54mom"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(0, 0, 1167, 647)
+region = Rect2(0, 0, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qoray"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(1167, 0, 1167, 647)
+region = Rect2(1146, 0, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v1wbh"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(2334, 0, 1167, 647)
+region = Rect2(2292, 0, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kht4f"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(3501, 0, 1167, 647)
+region = Rect2(3438, 0, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lx3eg"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(0, 647, 1167, 647)
+region = Rect2(0, 644, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1k828"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(1167, 647, 1167, 647)
+region = Rect2(1146, 644, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kjvbf"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(2334, 647, 1167, 647)
+region = Rect2(2292, 644, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkjv8"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(3501, 647, 1167, 647)
+region = Rect2(3438, 644, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eo1s7"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(0, 1294, 1167, 647)
+region = Rect2(0, 1288, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1fmwe"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(1167, 1294, 1167, 647)
+region = Rect2(1146, 1288, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8pqgj"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(2334, 1294, 1167, 647)
+region = Rect2(2292, 1288, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e0g3u"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(3501, 1294, 1167, 647)
+region = Rect2(3438, 1288, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bi3bk"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(0, 1941, 1167, 647)
+region = Rect2(0, 1932, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mprt4"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(1167, 1941, 1167, 647)
+region = Rect2(1146, 1932, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7ywlv"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(2334, 1941, 1167, 647)
+region = Rect2(2292, 1932, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7xdlp"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(3501, 1941, 1167, 647)
+region = Rect2(3438, 1932, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4uuvg"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(0, 2588, 1167, 647)
+region = Rect2(0, 2576, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5eme5"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(1167, 2588, 1167, 647)
+region = Rect2(1146, 2576, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7m1k7"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(2334, 2588, 1167, 647)
+region = Rect2(2292, 2576, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ia8lx"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(3501, 2588, 1167, 647)
+region = Rect2(3438, 2576, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ki15k"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(0, 3235, 1167, 647)
+region = Rect2(0, 3220, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sdnqs"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(1167, 3235, 1167, 647)
+region = Rect2(1146, 3220, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mg7pw"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(2334, 3235, 1167, 647)
+region = Rect2(2292, 3220, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jlr4d"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(3501, 3235, 1167, 647)
+region = Rect2(3438, 3220, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x8bnx"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(0, 3882, 1167, 647)
+region = Rect2(0, 3864, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ey1mw"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(1167, 3882, 1167, 647)
+region = Rect2(1146, 3864, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f3njm"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(2334, 3882, 1167, 647)
+region = Rect2(2292, 3864, 1146, 644)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o507e"]
 atlas = ExtResource("3_2s0pb")
-region = Rect2(3501, 3882, 1167, 647)
+region = Rect2(3438, 3864, 1146, 644)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
 animations = [{
@@ -731,6 +731,8 @@ points = PackedVector2Array(40.918262, -68.01378, 48.236027, -97.284836, -6.6472
 [sub_resource type="CircleShape2D" id="CircleShape2D_d0u6y"]
 radius = 150.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tum66"]
 radius = 5.3999996
 
@@ -755,10 +757,10 @@ script = ExtResource("1_g1tlc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
 position = Vector2(0.99999994, 0)
-scale = Vector2(-0.2, 0.2)
+scale = Vector2(-0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"movement"
-frame_progress = 0.72547036
+frame_progress = 0.5724898
 
 [node name="Hurtbox" parent="AnimatedSprite2D" unique_id=1966696644 instance=ExtResource("3_uh7wf")]
 visible = false
@@ -772,8 +774,7 @@ position = Vector2(-92.14261, 9.150454)
 shape = SubResource("ConvexPolygonShape2D_uysq0")
 
 [node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
-visible = false
-scale = Vector2(7.5, 7.5)
+scale = Vector2(2.5, 2.5)
 disable_mode = 2
 collision_layer = 3
 collision_mask = 3
@@ -781,6 +782,15 @@ collision_mask = 3
 [node name="enemy_tracking" type="CollisionShape2D" parent="detection_area" unique_id=1526648389]
 position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_d0u6y")
+
+[node name="chase_area" type="Area2D" parent="." unique_id=1642619523]
+scale = Vector2(20, 20)
+disable_mode = 2
+collision_layer = 3
+collision_mask = 3
+
+[node name="chase_box" type="CollisionShape2D" parent="chase_area" unique_id=1942869122]
+shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="damage_radius" type="CollisionShape2D" parent="." unique_id=1013967793]
 visible = false
@@ -803,6 +813,8 @@ process_material = SubResource("ParticleProcessMaterial_yfkpv")
 [connection signal="body_entered" from="AnimatedSprite2D/Hurtbox" to="." method="_on_hurtbox_body_entered"]
 [connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="chase_area" to="." method="_on_chase_area_body_entered"]
+[connection signal="body_exited" from="chase_area" to="." method="_on_chase_area_body_exited"]
 [connection signal="timeout" from="Immunity_Timer" to="." method="_on_immunity_timer_timeout"]
 
 [editable path="AnimatedSprite2D/Hurtbox"]

@@ -1369,6 +1369,7 @@ editor_only = true
 energy = 0.5
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1636543883]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Environment" type="Node2D" parent="." unique_id=2138771638]
@@ -1396,4 +1397,4 @@ tile_set = SubResource("TileSet_y1jc7")
 position = Vector2(-1131, 693)
 
 [node name="Evil Jellyfish" parent="." unique_id=1890585363 instance=ExtResource("4_v5d7v")]
-position = Vector2(-567, 686)
+position = Vector2(-510, 698)

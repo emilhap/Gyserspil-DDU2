@@ -6,9 +6,12 @@ extends CharacterBody2D
 @onready var player: CharacterBody2D
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
 
-const just_hurt_start_speed = 15
+const just_hurt_start_speed = 10
  
-@export var speed: float = 75
+@export var start_speed: float = 350
+var speed = 225
+@export var deacceleration: float = 100
+
 var target: CharacterBody2D = null
  
 @export var stunnable = true
@@ -50,10 +53,14 @@ func on_attack(damage):
 func _physics_process(delta: float) -> void:
 	if target != null:
 		var direction := global_position.direction_to(target.global_position)
+		speed = move_toward(speed, 5.0, deacceleration * delta)
 		velocity = direction * speed
 	else:
 		velocity = Vector2.ZERO
+	if speed < 15:
+		speed = start_speed
 		
+	#This is the rotation part
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	if is_instance_valid(player):
@@ -64,9 +71,10 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = cos(global_rotation) < 0
 		
 	if just_hurt > 0:
-		var direction := global_position.direction_to(target.global_position)
-		velocity = -direction * speed * just_hurt_speed
-		just_hurt_speed / 15
+		if is_instance_valid(target):
+			var direction := global_position.direction_to(target.global_position)
+			velocity = -direction * start_speed * just_hurt_speed
+		just_hurt_speed = move_toward(just_hurt_speed, 2.0, 100 * delta)
 		just_hurt -= 1
 	move_and_slide()
  
