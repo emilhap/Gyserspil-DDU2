@@ -1358,7 +1358,7 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.53333336, 0.078431375, 0.79607844, 1)
 sources/0 = SubResource("TileSetAtlasSource_5sqdt")
 
-[node name="World_Template" type="Node2D" unique_id=1945608389]
+[node name="World_6" type="Node2D" unique_id=1945608389]
 script = ExtResource("1_1ivrp")
 weapon = true
 strong = true
