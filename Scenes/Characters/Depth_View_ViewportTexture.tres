@@ -1,4 +1,0 @@
-[gd_resource type="ViewportTexture" format=3 uid="uid://5hnyrj80t61q"]
-
-[resource]
-viewport_path = NodePath("Depth_View_Viewport")
