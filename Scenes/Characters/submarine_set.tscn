@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bf52bn1g0lj7j" path="res://Assets/sprites/UI/Battery.png" id="12_505g8"]
 [ext_resource type="Shader" uid="uid://euk0onkhlxr" path="res://Scenes/Characters/UI/depth_meter_shader.gdshader" id="12_xupfp"]
 [ext_resource type="Texture2D" uid="uid://opg7ktkecvey" path="res://Assets/sprites/UI/Depth_Marker.png" id="13_dgq0v"]
+[ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="13_t8sgv"]
 [ext_resource type="Script" uid="uid://dup0w26awdeoy" path="res://Scenes/Characters/UI/depth_view_viewport.gd" id="18_505g8"]
 [ext_resource type="Texture2D" uid="uid://bmq4pk1f5dal2" path="res://Assets/sprites/UI/Depth_Scale.png" id="19_t8sgv"]
 
@@ -206,8 +207,8 @@ offset_bottom = 40.0
 layout_mode = 0
 offset_left = -511.0
 offset_top = -292.0
-offset_right = 533.0
-offset_bottom = 294.0
+offset_right = 498.0
+offset_bottom = 277.0
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=2114390832]
@@ -227,10 +228,11 @@ text = "YOU DIED"
 z_index = 1
 material = SubResource("CanvasItemMaterial_238ym")
 layout_mode = 0
-offset_left = -391.0
-offset_top = 151.0
-offset_right = -34.0
-offset_bottom = 247.0
+offset_left = -459.0
+offset_top = 86.0
+offset_right = -74.0
+offset_bottom = 210.0
+theme = ExtResource("13_t8sgv")
 text = "Main Menu"
 scene_path = "res://Scenes/Menus/main_menu.tscn"
 
@@ -238,10 +240,11 @@ scene_path = "res://Scenes/Menus/main_menu.tscn"
 z_index = 1
 material = SubResource("CanvasItemMaterial_238ym")
 layout_mode = 0
-offset_left = 150.0
-offset_top = 146.0
-offset_right = 475.0
-offset_bottom = 242.0
+offset_left = 82.0
+offset_top = 86.0
+offset_right = 435.0
+offset_bottom = 210.0
+theme = ExtResource("13_t8sgv")
 text = "Try Again?"
 script = ExtResource("9_k02ev")
 

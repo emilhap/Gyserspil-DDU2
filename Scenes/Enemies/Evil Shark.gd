@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player: CharacterBody2D
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
+@onready var damage_radius: CollisionShape2D = $damage_radius
 
 const just_hurt_start_speed = 15
  
