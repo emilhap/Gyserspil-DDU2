@@ -37,7 +37,9 @@ const SINKINGSPEED = 10
 var pre_boost_speed = WATER_SPEED
 var pre_boost_acceleration = DRAG
 
-@export var health = 4
+@export var max_health: float
+var health = max_health
+
 var dead = false
 
 # En række variable og konstanter opstilles til harpunen:
@@ -68,6 +70,9 @@ var boosting = false
 var rotation_velocity = 0.0
 var max_rotation = 0.2
 
+func _ready() -> void:
+	health = max_health
+
 func die():
 	if jumpscare:
 		jumpscare.play()
@@ -81,17 +86,9 @@ func die():
 	
 func hurt(damage):
 	health -= damage
+	sprite_2d.update_sprite()
 	if health <= 0:
 		die()
-	if health < 2:
-		hp_indicator.color = "b92100"
-	elif health < 3:
-		hp_indicator.color = "bc5200"
-	elif health < 4:
-		hp_indicator.color = "8a7500"
-	elif health == 4:
-		hp_indicator.color = "548700"
-	sprite_2d.update_sprite()
 
 
 func _process(delta: float) -> void:
