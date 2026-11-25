@@ -1,0 +1,306 @@
+[gd_scene format=3 uid="uid://cp8rbg7iwcmd8"]
+
+[ext_resource type="Texture2D" uid="uid://ccevp6xo8cm3y" path="res://Assets/sprites/Rope.png" id="1_ckc8q"]
+[ext_resource type="Script" uid="uid://by3k7n46ti0k8" path="res://Scenes/Weapon/line_2d.gd" id="2_0cs6t"]
+[ext_resource type="PackedScene" uid="uid://bog4exy7kxcdo" path="res://Scenes/Characters/submarine.tscn" id="3_lp0qx"]
+[ext_resource type="Texture2D" uid="uid://c2phx5jr4fnai" path="res://Assets/lighting/Spotlight.png" id="4_yxvpf"]
+[ext_resource type="Texture2D" uid="uid://bbxjdpl87f55e" path="res://Assets/lighting/Light_Round.png" id="5_ovpen"]
+[ext_resource type="Texture2D" uid="uid://ju2skjuoidqf" path="res://Assets/lighting/Light_Round_Forward.png" id="6_ls85b"]
+[ext_resource type="PackedScene" uid="uid://dk6a3s82bmnfq" path="res://Scenes/Weapon/Harpoon_Projectile.tscn" id="7_72st3"]
+[ext_resource type="Texture2D" uid="uid://cmb6qyflavepg" path="res://Assets/lighting/Indicator_Light.png" id="7_238ym"]
+[ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="8_hngje"]
+[ext_resource type="Script" uid="uid://bspkxipfbok3k" path="res://Scenes/Characters/hp_indicator.gd" id="8_qs6ja"]
+[ext_resource type="Script" uid="uid://ck8vha54vl6wv" path="res://Scenes/Characters/Try_Again_Button.gd" id="9_k02ev"]
+[ext_resource type="PackedScene" uid="uid://o01annccn0te" path="res://Scenes/Miscellaneous/mouse_seeking_joint.tscn" id="10_k02ev"]
+[ext_resource type="Texture2D" uid="uid://c4rynyt2dn4ym" path="res://Assets/sprites/UI/Depth_Meter_Mask.png" id="11_dgq0v"]
+[ext_resource type="PackedScene" uid="uid://bn2rrtbui63y6" path="res://Scenes/Enemies/Jumpscares/jumpscare_template.tscn" id="11_kc4rv"]
+[ext_resource type="Script" uid="uid://bhiydjgksyr2j" path="res://Scenes/Characters/progress_bar.gd" id="11_kppc8"]
+[ext_resource type="Texture2D" uid="uid://bf52bn1g0lj7j" path="res://Assets/sprites/UI/Battery.png" id="12_505g8"]
+[ext_resource type="Shader" uid="uid://euk0onkhlxr" path="res://Scenes/Characters/submarine_set.gdshader" id="12_xupfp"]
+[ext_resource type="Texture2D" uid="uid://opg7ktkecvey" path="res://Assets/sprites/UI/Depth_Marker.png" id="13_dgq0v"]
+[ext_resource type="Script" uid="uid://dup0w26awdeoy" path="res://Scenes/Characters/depth_view_viewport.gd" id="18_505g8"]
+[ext_resource type="Texture2D" uid="uid://bmq4pk1f5dal2" path="res://Assets/sprites/UI/Depth_Scale.png" id="19_t8sgv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kppc8"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hngje"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_505g8"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("12_xupfp")
+shader_parameter/mask_texture = ExtResource("11_dgq0v")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g4v7s"]
+viewport_path = NodePath("Depth_View_Viewport")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t8sgv"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wbh2o"]
+light_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xupfp"]
+bg_color = Color(0.18826297, 0.37797034, 0.37792173, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbh2o"]
+bg_color = Color(0.6249356, 0.6277682, 0, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vwiy0"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_k02ev"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_238ym"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_dgq0v"]
+light_mode = 1
+
+[node name="Submarine_Set" type="Node" unique_id=268592551]
+
+[node name="Submarine" parent="." unique_id=1700998944 instance=ExtResource("3_lp0qx")]
+unique_name_in_owner = true
+visibility_layer = 3
+material = SubResource("CanvasItemMaterial_kppc8")
+position = Vector2(1, 2)
+collision_layer = 2
+collision_mask = 2
+weapon = true
+
+[node name="Nozzle" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="1" unique_id=1528635267]
+position = Vector2(23.04, 0.23999988)
+
+[node name="Line2D" type="Line2D" parent="Submarine/Sprite/Harpoon/Nozzle" index="0" unique_id=1675944772]
+z_index = -1
+position = Vector2(1.6285763, 0.82245255)
+scale = Vector2(2.0408216, 2.0408216)
+points = PackedVector2Array(-0.68, -0.365, 22.202, -0.40299988)
+width = 2.0
+texture = ExtResource("1_ckc8q")
+script = ExtResource("2_0cs6t")
+
+[node name="Light_Joint" parent="Submarine/Sprite" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="2" unique_id=905248598 instance=ExtResource("10_k02ev")]
+position = Vector2(716.462, 147.08408)
+scale = Vector2(13.88896, 13.88896)
+
+[node name="Spotlight" type="PointLight2D" parent="Submarine/Sprite/Light_Joint" unique_id=1351810808]
+visible = false
+light_mask = 2
+z_index = 100
+z_as_relative = false
+position = Vector2(0.005001068, 9.536743e-07)
+scale = Vector2(0.287, 0.287)
+energy = 0.6
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_filter = 2
+shadow_filter_smooth = 2.5
+texture = ExtResource("4_yxvpf")
+texture_scale = 1.9
+
+[node name="Forward Light" type="PointLight2D" parent="Submarine/Sprite/Light_Joint" unique_id=1985435798]
+light_mask = 2
+z_index = 100
+z_as_relative = false
+position = Vector2(0.005001068, 9.536743e-07)
+scale = Vector2(0.32000062, 0.32000062)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_filter = 2
+shadow_filter_smooth = 2.5
+texture = ExtResource("6_ls85b")
+
+[node name="HP_Indicator" type="PointLight2D" parent="Submarine/Sprite" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="3" unique_id=1229998765]
+position = Vector2(0, -41.666878)
+color = Color(0.32941177, 0.5294118, 0, 1)
+texture = ExtResource("7_238ym")
+script = ExtResource("8_qs6ja")
+
+[node name="Round Light" type="PointLight2D" parent="Submarine" unique_id=614404079]
+light_mask = 2
+scale = Vector2(0.32000062, 0.32000062)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.22352941)
+shadow_filter = 2
+shadow_filter_smooth = 2.5
+texture = ExtResource("5_ovpen")
+texture_scale = 0.32
+
+[node name="Camera2D" type="Camera2D" parent="Submarine" unique_id=657549647]
+zoom = Vector2(1.93, 1.93)
+
+[node name="UI" type="ColorRect" parent="Submarine/Camera2D" unique_id=1320679938]
+material = SubResource("CanvasItemMaterial_hngje")
+offset_left = -492.0
+offset_top = 152.0
+offset_right = -387.0
+offset_bottom = 276.0
+color = Color(0.54750013, 0.2711681, 0.12932962, 1)
+
+[node name="Depth_Meter" type="PanelContainer" parent="Submarine/Camera2D/UI" unique_id=478349256]
+layout_mode = 0
+offset_left = 16.000015
+offset_top = 55.0
+offset_right = 528.0
+offset_bottom = 567.0
+scale = Vector2(0.13, 0.13)
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="TextureRect2" type="TextureRect" parent="Submarine/Camera2D/UI/Depth_Meter" unique_id=1187374046]
+material = SubResource("CanvasItemMaterial_505g8")
+layout_mode = 2
+texture = ExtResource("11_dgq0v")
+
+[node name="TextureRect" type="TextureRect" parent="Submarine/Camera2D/UI/Depth_Meter/TextureRect2" unique_id=1359393322]
+z_index = 1
+material = SubResource("ShaderMaterial_yf5fn")
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 512.0
+texture = SubResource("ViewportTexture_g4v7s")
+
+[node name="Boost_Bar" type="TextureRect" parent="Submarine/Camera2D/UI" unique_id=354335274]
+z_index = 1
+material = SubResource("CanvasItemMaterial_t8sgv")
+layout_mode = 0
+offset_left = 6.0000005
+offset_top = 6.000001
+offset_right = 262.0
+offset_bottom = 134.0
+scale = Vector2(0.36610833, 0.36610833)
+texture = ExtResource("12_505g8")
+
+[node name="ProgressBar" type="ProgressBar" parent="Submarine/Camera2D/UI/Boost_Bar" unique_id=934675828]
+z_index = -1
+material = SubResource("CanvasItemMaterial_wbh2o")
+layout_mode = 0
+offset_left = 24.582886
+offset_top = 16.38861
+offset_right = 193.93164
+offset_bottom = 92.86868
+theme_override_styles/background = SubResource("StyleBoxFlat_xupfp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_wbh2o")
+value = 50.0
+show_percentage = false
+script = ExtResource("11_kppc8")
+
+[node name="Death_Scene" type="Control" parent="Submarine/Camera2D" unique_id=1675042145]
+visible = false
+z_index = 100
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_vwiy0")
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Death_UI" type="Control" parent="Submarine/Camera2D/Death_Scene" unique_id=1426233114]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=118980168]
+layout_mode = 0
+offset_left = -511.0
+offset_top = -292.0
+offset_right = 533.0
+offset_bottom = 294.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=2114390832]
+z_index = 1
+material = SubResource("CanvasItemMaterial_k02ev")
+layout_mode = 0
+offset_left = -286.0
+offset_top = -216.0
+offset_right = 317.0
+offset_bottom = -41.0
+pivot_offset = Vector2(-3, -3)
+theme_override_colors/font_color = Color(0.89178187, 0.00018087536, 0.21893308, 1)
+theme_override_font_sizes/font_size = 128
+text = "YOU DIED"
+
+[node name="Main_Menu_Button" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=1652774901 instance=ExtResource("8_hngje")]
+z_index = 1
+material = SubResource("CanvasItemMaterial_238ym")
+layout_mode = 0
+offset_left = -391.0
+offset_top = 151.0
+offset_right = -34.0
+offset_bottom = 247.0
+text = "Main Menu"
+scene_path = "res://Scenes/Menus/main_menu.tscn"
+
+[node name="Try_Again_Button" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=916719728 instance=ExtResource("8_hngje")]
+z_index = 1
+material = SubResource("CanvasItemMaterial_238ym")
+layout_mode = 0
+offset_left = 150.0
+offset_top = 146.0
+offset_right = 475.0
+offset_bottom = 242.0
+text = "Try Again?"
+script = ExtResource("9_k02ev")
+
+[node name="Jumpscare" parent="Submarine/Camera2D/Death_Scene" unique_id=976764376 instance=ExtResource("11_kc4rv")]
+z_index = 2
+layout_mode = 0
+offset_left = -502.0
+offset_top = -285.0
+offset_right = 503.0
+offset_bottom = 285.0
+
+[node name="VideoStreamPlayer" parent="Submarine/Camera2D/Death_Scene/Jumpscare" index="0" unique_id=1507978766]
+z_index = 2
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.53, 0.53)
+
+[node name="Harpoon_Projectile" parent="." unique_id=2121368899 instance=ExtResource("7_72st3")]
+position = Vector2(68, 28)
+
+[node name="Depth_View_Viewport" type="SubViewport" parent="." unique_id=1351343427]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(487, 487)
+render_target_update_mode = 4
+script = ExtResource("18_505g8")
+
+[node name="Depth_Scale" type="Sprite2D" parent="Depth_View_Viewport" unique_id=1589152159]
+light_mask = 2
+visibility_layer = 2
+z_index = 10
+material = SubResource("CanvasItemMaterial_dgq0v")
+position = Vector2(90.256165, -1437)
+scale = Vector2(0.60715944, 0.60715944)
+texture = ExtResource("19_t8sgv")
+offset = Vector2(255.5781, 1500)
+
+[node name="Camera2D" type="Camera2D" parent="Depth_View_Viewport" unique_id=1479652671]
+position = Vector2(241, 185)
+zoom = Vector2(2.215, 2.215)
+
+[node name="Depth_Marker" type="Sprite2D" parent="Depth_View_Viewport" unique_id=1066299290]
+light_mask = 2
+visibility_layer = 2
+z_index = 10
+material = SubResource("CanvasItemMaterial_dgq0v")
+position = Vector2(241, 183)
+scale = Vector2(0.8249449, 0.8249449)
+texture = ExtResource("13_dgq0v")
+
+[editable path="Submarine"]
+[editable path="Submarine/Camera2D/Death_Scene/Jumpscare"]

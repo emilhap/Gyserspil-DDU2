@@ -10,15 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://cmb6qyflavepg" path="res://Assets/lighting/Indicator_Light.png" id="7_238ym"]
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="8_hngje"]
 [ext_resource type="Script" uid="uid://bspkxipfbok3k" path="res://Scenes/Characters/hp_indicator.gd" id="8_qs6ja"]
-[ext_resource type="Script" uid="uid://ck8vha54vl6wv" path="res://Scenes/Characters/Try_Again_Button.gd" id="9_k02ev"]
+[ext_resource type="Script" uid="uid://ck8vha54vl6wv" path="res://Scenes/Characters/UI/Try_Again_Button.gd" id="9_k02ev"]
 [ext_resource type="PackedScene" uid="uid://o01annccn0te" path="res://Scenes/Miscellaneous/mouse_seeking_joint.tscn" id="10_k02ev"]
 [ext_resource type="Texture2D" uid="uid://c4rynyt2dn4ym" path="res://Assets/sprites/UI/Depth_Meter_Mask.png" id="11_dgq0v"]
 [ext_resource type="PackedScene" uid="uid://bn2rrtbui63y6" path="res://Scenes/Enemies/Jumpscares/jumpscare_template.tscn" id="11_kc4rv"]
-[ext_resource type="Script" uid="uid://bhiydjgksyr2j" path="res://Scenes/Characters/progress_bar.gd" id="11_kppc8"]
+[ext_resource type="Script" uid="uid://bhiydjgksyr2j" path="res://Scenes/Characters/UI/progress_bar.gd" id="11_kppc8"]
 [ext_resource type="Texture2D" uid="uid://bf52bn1g0lj7j" path="res://Assets/sprites/UI/Battery.png" id="12_505g8"]
-[ext_resource type="Shader" uid="uid://euk0onkhlxr" path="res://Scenes/Characters/submarine_set.gdshader" id="12_xupfp"]
+[ext_resource type="Shader" uid="uid://euk0onkhlxr" path="res://Scenes/Characters/UI/depth_meter_shader.gdshader" id="12_xupfp"]
 [ext_resource type="Texture2D" uid="uid://opg7ktkecvey" path="res://Assets/sprites/UI/Depth_Marker.png" id="13_dgq0v"]
-[ext_resource type="Script" uid="uid://dup0w26awdeoy" path="res://Scenes/Characters/depth_view_viewport.gd" id="18_505g8"]
+[ext_resource type="Script" uid="uid://dup0w26awdeoy" path="res://Scenes/Characters/UI/depth_view_viewport.gd" id="18_505g8"]
 [ext_resource type="Texture2D" uid="uid://bmq4pk1f5dal2" path="res://Assets/sprites/UI/Depth_Scale.png" id="19_t8sgv"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kppc8"]
@@ -78,23 +78,14 @@ collision_layer = 2
 collision_mask = 2
 weapon = true
 
-[node name="Nozzle" parent="Submarine/Sprite2D/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="1" unique_id=1528635267]
+[node name="Nozzle" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="1" unique_id=1528635267]
 position = Vector2(23.04, 0.23999988)
 
-[node name="Line2D" type="Line2D" parent="Submarine/Sprite2D/Harpoon/Nozzle" index="0" unique_id=1675944772]
-z_index = -1
-position = Vector2(1.6285763, 0.82245255)
-scale = Vector2(2.0408216, 2.0408216)
-points = PackedVector2Array(-0.68, -0.365, 22.202, -0.40299988)
-width = 2.0
-texture = ExtResource("1_ckc8q")
-script = ExtResource("2_0cs6t")
-
-[node name="Light_Joint" parent="Submarine/Sprite2D" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="2" unique_id=905248598 instance=ExtResource("10_k02ev")]
+[node name="Light_Joint" parent="Submarine/Sprite" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="2" unique_id=1613880587 instance=ExtResource("10_k02ev")]
 position = Vector2(716.462, 147.08408)
 scale = Vector2(13.88896, 13.88896)
 
-[node name="Spotlight" type="PointLight2D" parent="Submarine/Sprite2D/Light_Joint" unique_id=1351810808]
+[node name="Spotlight" type="PointLight2D" parent="Submarine/Sprite/Light_Joint" unique_id=1351810808]
 visible = false
 light_mask = 2
 z_index = 100
@@ -109,7 +100,7 @@ shadow_filter_smooth = 2.5
 texture = ExtResource("4_yxvpf")
 texture_scale = 1.9
 
-[node name="Forward Light" type="PointLight2D" parent="Submarine/Sprite2D/Light_Joint" unique_id=1985435798]
+[node name="Forward Light" type="PointLight2D" parent="Submarine/Sprite/Light_Joint" unique_id=1985435798]
 light_mask = 2
 z_index = 100
 z_as_relative = false
@@ -121,7 +112,7 @@ shadow_filter = 2
 shadow_filter_smooth = 2.5
 texture = ExtResource("6_ls85b")
 
-[node name="HP_Indicator" type="PointLight2D" parent="Submarine/Sprite2D" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="3" unique_id=1229998765]
+[node name="HP_Indicator" type="PointLight2D" parent="Submarine/Sprite" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="3" unique_id=1229998765]
 position = Vector2(0, -41.666878)
 color = Color(0.32941177, 0.5294118, 0, 1)
 texture = ExtResource("7_238ym")
@@ -270,6 +261,13 @@ scale = Vector2(0.53, 0.53)
 
 [node name="Harpoon_Projectile" parent="." unique_id=2121368899 instance=ExtResource("7_72st3")]
 position = Vector2(68, 28)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1675944772]
+z_index = -1
+points = PackedVector2Array(-0.68, -0.365, 22.202, -0.40299988)
+width = 2.0
+texture = ExtResource("1_ckc8q")
+script = ExtResource("2_0cs6t")
 
 [node name="Depth_View_Viewport" type="SubViewport" parent="." unique_id=1351343427]
 disable_3d = true

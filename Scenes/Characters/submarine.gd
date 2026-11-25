@@ -1,23 +1,23 @@
 extends CharacterBody2D
 
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var sprite_2d: Sprite2D = $Sprite
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 # Lys
-@onready var light_joint: Node2D = $Sprite2D/Light_Joint
+@onready var light_joint: Node2D = $Sprite/Light_Joint
 @onready var round_light: PointLight2D = $"Round Light"
-@onready var spotlight: PointLight2D = $Sprite2D/Light_Joint/Spotlight
-@onready var forward_light: PointLight2D = $"Sprite2D/Light_Joint/Forward Light"
-@onready var hp_indicator: PointLight2D = $Sprite2D/HP_Indicator
+@onready var spotlight: PointLight2D = $Sprite/Light_Joint/Spotlight
+@onready var forward_light: PointLight2D = $"Sprite/Light_Joint/Forward Light"
+@onready var hp_indicator: PointLight2D = $Sprite/HP_Indicator
 
 # Harpun
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
 
-@onready var harpoon: Node2D = $Sprite2D/Harpoon
-@onready var nozzle: Node2D = $Sprite2D/Harpoon/Nozzle
+@onready var harpoon: Node2D = $Sprite/Harpoon
+@onready var nozzle: Node2D = $Sprite/Harpoon/Nozzle
 
 @onready var camera_2d: Camera2D = $Camera2D
-@onready var gpu_particles_2d: GPUParticles2D = $Sprite2D/GPUParticles2D
+@onready var gpu_particles_2d: GPUParticles2D = $Sprite/GPUParticles2D
 
 @onready var death_scene: Control = $Camera2D/Death_Scene
 @onready var jumpscare: Control = $Camera2D/Death_Scene/Jumpscare
@@ -134,6 +134,8 @@ func _physics_process(delta: float) -> void:
 				harpoon_projectile.global_rotation = harpoon.global_rotation
 				harpoon_projectile.velocity = PROJECTILE_SPEED*harpoon.global_position.direction_to(get_global_mouse_position())
 				harpoon_ammo = false
+			else:
+				harpoon_projectile.seeking = true
 	else:
 		harpoon.visible = false
 	

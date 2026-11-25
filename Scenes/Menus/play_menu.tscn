@@ -17,13 +17,13 @@ offset_bottom = 40.0
 
 [node name="GridContainer" type="GridContainer" parent="Control" unique_id=1554449772]
 layout_mode = 0
-offset_left = 633.0
-offset_top = 140.0
-offset_right = 1379.0
-offset_bottom = 448.0
+offset_left = 453.0
+offset_top = 116.0
+offset_right = 1563.0
+offset_bottom = 424.0
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
-columns = 3
+columns = 4
 
 [node name="Button10" parent="Control/GridContainer" unique_id=1652774901 instance=ExtResource("1_40c3s")]
 layout_mode = 2
@@ -82,10 +82,10 @@ theme = ExtResource("3_4ytoq")
 [node name="Label" type="Label" parent="Control" unique_id=747640247]
 layout_mode = 0
 offset_left = 661.0
-offset_top = 480.0
+offset_top = 392.0
 offset_right = 1384.0
-offset_bottom = 1023.0
-theme_override_font_sizes/font_size = 64
+offset_bottom = 1390.0
+theme_override_font_sizes/font_size = 50
 text = "[E] to interact
 [WASD] to move
 [mouse] to look around
