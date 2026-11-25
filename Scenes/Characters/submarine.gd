@@ -12,6 +12,7 @@ extends CharacterBody2D
 
 # Harpun
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
+@onready var timer: Timer = $Sprite/Harpoon/Timer
 
 @onready var harpoon: Node2D = $Sprite/Harpoon
 @onready var nozzle: Node2D = $Sprite/Harpoon/Nozzle
@@ -50,6 +51,12 @@ const harpoon_range = 500
 # - Harpunens rækkevidde
 var harpoon_ammo = true
 # - Hvorvidt spilleren kan skyde igen
+var shooting = false
+# - hvorvidt spilleren er i gang med at skyde
+var cooldown = false
+# - hvorvidt timeren tillader, at man kan skyde
+var blocked = false
+# - hvorvidt spilleren blokeres fra at skyde (bodies i gruppen 'environment')
 
 @export var maximum_boost = 1200
 var amount_of_boost = maximum_boost
@@ -128,14 +135,22 @@ func _physics_process(delta: float) -> void:
 			harpoon_projectile.seeking = true
 		# Skyd projektilet ud, når der klikkes:
 		if Input.is_action_just_pressed("Shoot"):
-			if harpoon_ammo == true:
-				harpoon_projectile.captured = false
-				harpoon_projectile.global_position = nozzle.global_position
-				harpoon_projectile.global_rotation = harpoon.global_rotation
-				harpoon_projectile.velocity = PROJECTILE_SPEED*harpoon.global_position.direction_to(get_global_mouse_position())
-				harpoon_ammo = false
+			if harpoon_ammo:
+				shooting = true
 			else:
 				harpoon_projectile.seeking = true
+		elif Input.is_action_just_released("Shoot"):
+			shooting = false
+		
+		if harpoon_ammo == true and shooting and !cooldown and !blocked:
+			cooldown = true
+			timer.start()
+			harpoon_projectile.captured = false
+			harpoon_projectile.global_position = nozzle.global_position
+			harpoon_projectile.global_rotation = harpoon.global_rotation
+			harpoon_projectile.velocity = PROJECTILE_SPEED*harpoon.global_position.direction_to(get_global_mouse_position())
+			harpoon_ammo = false
+		
 	else:
 		harpoon.visible = false
 	
@@ -159,7 +174,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Aim"):
 		if !dead:
 			camera_2d.global_position = (global_position+get_global_mouse_position())/2
-			print("Position:", global_position, " Camera:", camera_2d.global_position)
 			spotlight.visible = true
 			forward_light.visible = false
 	if Input.is_action_just_released("Aim"):
@@ -212,3 +226,17 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+
+
+func _on_timer_timeout() -> void:
+	cooldown = false
+
+
+func _on_block_detecter_body_entered(body: Node2D) -> void:
+	if body.is_in_group("environment"):
+		blocked = true
+
+
+func _on_block_detecter_body_exited(body: Node2D) -> void:
+	if body.is_in_group("environment"):
+		blocked = false

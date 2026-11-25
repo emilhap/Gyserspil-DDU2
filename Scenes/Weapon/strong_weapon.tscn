@@ -12,3 +12,8 @@ texture = ExtResource("2_k7wvw")
 
 [node name="Nozzle" type="Node2D" parent="." unique_id=175007221]
 position = Vector2(72, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=100858401]
+wait_time = 0.1
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

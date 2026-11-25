@@ -4,7 +4,6 @@
 [ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="1_w7k5x"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kc4rv"]
-blend_mode = 1
 light_mode = 1
 
 [node name="Jumpscare" type="Control" unique_id=976764376]

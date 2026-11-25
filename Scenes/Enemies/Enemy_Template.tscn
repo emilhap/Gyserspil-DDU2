@@ -91,9 +91,6 @@ position = Vector2(0, 5)
 scale = Vector2(5.180608, 5.180608)
 shape = SubResource("CircleShape2D_3gngh")
 
-[node name="Immunity_Timer" type="Timer" parent="." unique_id=1082827285]
-wait_time = 0.5
-
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=979389189]
 emitting = false
 amount = 30
@@ -105,4 +102,3 @@ process_material = SubResource("ParticleProcessMaterial_yfkpv")
 [connection signal="body_entered" from="AnimatedSprite2D/Hurtbox" to="." method="_on_hurtbox_body_entered"]
 [connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
-[connection signal="timeout" from="Immunity_Timer" to="." method="_on_immunity_timer_timeout"]

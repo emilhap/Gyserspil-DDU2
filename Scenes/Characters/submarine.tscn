@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://36ee05854pht" path="res://Assets/sprites/Particles/Bubble_Particle.png" id="4_hpqeg"]
 [ext_resource type="PackedScene" uid="uid://o01annccn0te" path="res://Scenes/Miscellaneous/mouse_seeking_joint.tscn" id="4_j34yb"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(55, 4.76)
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j34yb"]
 particle_flag_disable_z = true
 direction = Vector3(-1, 0, 0)
@@ -50,6 +53,15 @@ z_index = 1
 position = Vector2(10.242, -0.163)
 scale = Vector2(0.48999876, 0.48999876)
 
+[node name="Timer" type="Timer" parent="Sprite/Harpoon" unique_id=1916447045]
+wait_time = 0.5
+
+[node name="Block_Detecter" type="Area2D" parent="Sprite/Harpoon" unique_id=1879963393]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite/Harpoon/Block_Detecter" unique_id=992594314]
+position = Vector2(27.54, 0.23999977)
+shape = SubResource("RectangleShape2D_g4v7s")
+
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Sprite" unique_id=177610856]
 z_index = -1
 position = Vector2(-888.89343, 0)
@@ -68,3 +80,7 @@ scale = Vector2(1.4399996, 1.4399996)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1591969123]
 shape = SubResource("CircleShape2D_yf5fn")
+
+[connection signal="timeout" from="Sprite/Harpoon/Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Sprite/Harpoon/Block_Detecter" to="." method="_on_block_detecter_body_entered"]
+[connection signal="body_exited" from="Sprite/Harpoon/Block_Detecter" to="." method="_on_block_detecter_body_exited"]

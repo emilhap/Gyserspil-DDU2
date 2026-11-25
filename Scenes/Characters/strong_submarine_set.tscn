@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cp8rbg7iwcmd8" path="res://Scenes/Characters/submarine_set.tscn" id="1_nw2da"]
 [ext_resource type="PackedScene" uid="uid://b8c6kxj1jg4p7" path="res://Scenes/Weapon/strong_weapon.tscn" id="2_s5kg5"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_5556n"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_s5kg5"]
 viewport_path = NodePath("Depth_View_Viewport")
 
 [node name="Submarine_Set" unique_id=268592551 instance=ExtResource("1_nw2da")]
@@ -18,7 +18,7 @@ visible = false
 position = Vector2(249.401, 357.373)
 
 [node name="TextureRect" parent="Submarine/Camera2D/UI/Depth_Meter/TextureRect2" parent_id_path=PackedInt32Array(1187374046) index="0" unique_id=1359393322]
-texture = SubResource("ViewportTexture_5556n")
+texture = SubResource("ViewportTexture_s5kg5")
 
 [node name="Harpoon_Projectile" parent="." index="1" unique_id=2121368899]
 visible = false

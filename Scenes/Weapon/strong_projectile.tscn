@@ -29,4 +29,7 @@ scale = Vector2(2, 1)
 texture = ExtResource("3_078ox")
 texture_scale = 0.01
 
+[node name="Point" type="Node2D" parent="." unique_id=1079955522]
+position = Vector2(16, 0)
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,5 +1,7 @@
 extends Area2D
 
+@onready var point: Node2D = $Point
+
 const SPEED = 10
 var velocity: Vector2
 
@@ -12,4 +14,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("environment"):
+		queue_free()
+	if body.is_in_group("enemy"):
+		body.on_hurt(1,point.global_position)
+		queue_free()
+	if body.is_in_group("boss_segment"):
 		queue_free()

@@ -260,7 +260,7 @@ offset_bottom = 1080.0
 scale = Vector2(0.53, 0.53)
 
 [node name="Harpoon_Projectile" parent="." unique_id=2121368899 instance=ExtResource("7_72st3")]
-position = Vector2(68, 28)
+position = Vector2(42, 28)
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1675944772]
 z_index = -1
