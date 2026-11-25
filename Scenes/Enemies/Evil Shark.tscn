@@ -755,8 +755,10 @@ scale_min = 0.049999997
 scale_max = 0.099999994
 
 [node name="Evil Shark" type="CharacterBody2D" unique_id=1890585363 groups=["enemy"]]
+scale = Vector2(2.1451752, 2.1451752)
 script = ExtResource("1_g1tlc")
 health = 30.0
+damage = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
 position = Vector2(0.99999994, 0)
@@ -777,8 +779,7 @@ position = Vector2(-92.14261, 9.150454)
 shape = SubResource("ConvexPolygonShape2D_uysq0")
 
 [node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
-visible = false
-scale = Vector2(2.5, 2.5)
+scale = Vector2(2.0108113, 2.0108113)
 disable_mode = 2
 collision_layer = 3
 collision_mask = 3
@@ -788,8 +789,7 @@ position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_d0u6y")
 
 [node name="chase_area" type="Area2D" parent="." unique_id=1642619523]
-visible = false
-scale = Vector2(20, 20)
+scale = Vector2(16.08649, 16.08649)
 disable_mode = 2
 collision_layer = 3
 collision_mask = 3

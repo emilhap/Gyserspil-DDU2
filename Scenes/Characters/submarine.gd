@@ -60,6 +60,10 @@ var cooldown = false
 var blocked = false
 # - hvorvidt spilleren blokeres fra at skyde (bodies i gruppen 'environment')
 
+# Lyd og video til et jumpscare:
+@export var video: VideoStreamTheora
+@export var audio: AudioStream
+
 @export var maximum_boost = 1200
 var amount_of_boost = maximum_boost
 var boosting = false
@@ -74,15 +78,19 @@ func _ready() -> void:
 	health = max_health
 
 func die():
-	if jumpscare:
-		jumpscare.play()
-	dead = true
-	death_scene.visible = true
-	round_light.visible = false
-	spotlight.visible = false
-	forward_light.visible = false
-	hp_indicator.visible = false
-	ui.visible = false
+	if !dead:
+		if jumpscare:
+			jumpscare.play()
+		if !jumpscare:
+			pass
+			
+		dead = true
+		death_scene.visible = true
+		round_light.visible = false
+		spotlight.visible = false
+		forward_light.visible = false
+		hp_indicator.visible = false
+		ui.visible = false
 	
 func hurt(damage):
 	health -= damage

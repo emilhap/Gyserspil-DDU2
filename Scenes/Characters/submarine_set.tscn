@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://ccevp6xo8cm3y" path="res://Assets/sprites/Rope.png" id="1_ckc8q"]
 [ext_resource type="Script" uid="uid://by3k7n46ti0k8" path="res://Scenes/Weapon/line_2d.gd" id="2_0cs6t"]
 [ext_resource type="PackedScene" uid="uid://bog4exy7kxcdo" path="res://Scenes/Characters/submarine.tscn" id="3_lp0qx"]
+[ext_resource type="AudioStream" uid="uid://bs3nntu3v1ywg" path="res://Assets/sounds/Jumpscares/Analog horror rawr 3.mp3" id="3_oi5vl"]
 [ext_resource type="Texture2D" uid="uid://c2phx5jr4fnai" path="res://Assets/lighting/Spotlight.png" id="4_yxvpf"]
 [ext_resource type="Texture2D" uid="uid://bbxjdpl87f55e" path="res://Assets/lighting/Light_Round.png" id="5_ovpen"]
 [ext_resource type="Texture2D" uid="uid://ju2skjuoidqf" path="res://Assets/lighting/Light_Round_Forward.png" id="6_ls85b"]
@@ -19,6 +20,7 @@
 [ext_resource type="Shader" uid="uid://euk0onkhlxr" path="res://Scenes/Characters/UI/depth_meter_shader.gdshader" id="12_xupfp"]
 [ext_resource type="Texture2D" uid="uid://opg7ktkecvey" path="res://Assets/sprites/UI/Depth_Marker.png" id="13_dgq0v"]
 [ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="13_t8sgv"]
+[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="16_oi5vl"]
 [ext_resource type="Script" uid="uid://dup0w26awdeoy" path="res://Scenes/Characters/UI/depth_view_viewport.gd" id="18_505g8"]
 [ext_resource type="Texture2D" uid="uid://bmq4pk1f5dal2" path="res://Assets/sprites/UI/Depth_Scale.png" id="19_t8sgv"]
 
@@ -77,7 +79,10 @@ material = SubResource("CanvasItemMaterial_kppc8")
 position = Vector2(1, 2)
 collision_layer = 2
 collision_mask = 2
+max_health = 4.0
 weapon = true
+video = ExtResource("16_oi5vl")
+audio = ExtResource("3_oi5vl")
 
 [node name="Nozzle" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="1" unique_id=1528635267]
 position = Vector2(23.04, 0.23999988)
