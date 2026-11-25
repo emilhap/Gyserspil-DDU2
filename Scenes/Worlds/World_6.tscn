@@ -1361,6 +1361,7 @@ sources/0 = SubResource("TileSetAtlasSource_5sqdt")
 [node name="World_Template" type="Node2D" unique_id=1945608389]
 script = ExtResource("1_1ivrp")
 weapon = true
+strong = true
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=394503654]
 rotation = 0.19373155
