@@ -1,14 +1,18 @@
 [gd_scene format=3 uid="uid://cwpouv20i8x54"]
 
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="1_cuiqh"]
+[ext_resource type="Script" uid="uid://bhcw6jupnn3vn" path="res://Scenes/Menus/basic_menu.gd" id="1_lwfiu"]
+[ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="3_uj7ic"]
 
 [node name="SettingsMenu" type="Node2D" unique_id=1415848584]
+script = ExtResource("1_lwfiu")
 
 [node name="Back_Button" parent="." unique_id=1652774901 instance=ExtResource("1_cuiqh")]
 offset_left = 1745.0
 offset_top = 964.0
 offset_right = 1901.0
 offset_bottom = 1060.0
+theme = ExtResource("3_uj7ic")
 
 [node name="TabContainer" type="TabContainer" parent="." unique_id=718679308]
 offset_right = 1916.0
@@ -32,12 +36,14 @@ text = "
 
 [node name="Volume" type="Button" parent="TabContainer/Gameplay/HSplitContainer" unique_id=699619192]
 layout_mode = 2
+theme = ExtResource("3_uj7ic")
 theme_override_font_sizes/font_size = 64
 text = "Jumpscares"
 metadata/_tab_index = 1
 
 [node name="Volume2" type="Button" parent="TabContainer/Gameplay" unique_id=2106756745]
 layout_mode = 2
+theme = ExtResource("3_uj7ic")
 theme_override_font_sizes/font_size = 64
 text = "Difficulty"
 metadata/_tab_index = 1
@@ -45,6 +51,7 @@ metadata/_tab_index = 1
 [node name="Volume" type="Button" parent="TabContainer" unique_id=1219054233]
 visible = false
 layout_mode = 2
+theme = ExtResource("3_uj7ic")
 theme_override_font_sizes/font_size = 64
 text = "Sound"
 metadata/_tab_index = 1
@@ -52,6 +59,7 @@ metadata/_tab_index = 1
 [node name="Quality" type="Button" parent="TabContainer" unique_id=1387889614]
 visible = false
 layout_mode = 2
+theme = ExtResource("3_uj7ic")
 theme_override_font_sizes/font_size = 64
 text = "Resolution"
 metadata/_tab_index = 2

@@ -17,13 +17,13 @@ offset_right = 454.0
 offset_bottom = 377.0
 script = ExtResource("1_v25ra")
 
-[node name="SubViewport" type="SubViewport" parent="." unique_id=1084023661]
+[node name="Depth_View_Viewport" type="SubViewport" parent="." unique_id=1084023661]
 disable_3d = true
 transparent_bg = true
 handle_input_locally = false
 render_target_update_mode = 4
 
-[node name="Depth_Scale" type="Sprite2D" parent="SubViewport" unique_id=2125813684]
+[node name="Depth_Scale" type="Sprite2D" parent="Depth_View_Viewport" unique_id=2125813684]
 light_mask = 2
 visibility_layer = 2
 z_index = 10
@@ -32,11 +32,11 @@ scale = Vector2(0.60715944, 0.60715944)
 texture = ExtResource("1_r7lg1")
 offset = Vector2(255.5781, 1500)
 
-[node name="Camera2D" type="Camera2D" parent="SubViewport" unique_id=1931141256]
+[node name="Camera2D" type="Camera2D" parent="Depth_View_Viewport" unique_id=1931141256]
 position = Vector2(241, 185)
 zoom = Vector2(2.215, 2.215)
 
-[node name="Depth_Marker" type="Sprite2D" parent="SubViewport" unique_id=1384942049]
+[node name="Depth_Marker" type="Sprite2D" parent="Depth_View_Viewport" unique_id=1384942049]
 light_mask = 2
 visibility_layer = 2
 z_index = 10

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4usjk8xvcbfc" path="res://Scenes/Menus/credits_menu.gd" id="1_34gl1"]
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_8o61d"]
+[ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="3_flhbk"]
 
 [node name="Credits_Menu" type="Node2D" unique_id=370648702]
 script = ExtResource("1_34gl1")
@@ -13,6 +14,7 @@ offset_left = 762.0
 offset_top = 408.0
 offset_right = 918.0
 offset_bottom = 504.0
+theme = ExtResource("3_flhbk")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1685416897]
 offset_left = -414.0

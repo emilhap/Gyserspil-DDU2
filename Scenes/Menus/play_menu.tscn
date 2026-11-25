@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://di4yari7t2el0"]
 
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="1_40c3s"]
+[ext_resource type="Script" uid="uid://bhcw6jupnn3vn" path="res://Scenes/Menus/basic_menu.gd" id="1_l6mi0"]
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_ocnmi"]
+[ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="3_4ytoq"]
 [ext_resource type="Texture2D" uid="uid://c642rputb0s3d" path="res://Assets/sprites/Backgrounds/1292d233-1ea1-4a53-a7b2-a056a671f67c.webp" id="3_c2jew"]
 
 [node name="Play_Menu" type="Node2D" unique_id=1618580303]
+script = ExtResource("1_l6mi0")
 
 [node name="Control" type="Control" parent="." unique_id=1648650032]
 layout_mode = 3
@@ -14,49 +17,56 @@ offset_bottom = 40.0
 
 [node name="GridContainer" type="GridContainer" parent="Control" unique_id=1554449772]
 layout_mode = 0
-offset_left = 633.0
-offset_top = 140.0
-offset_right = 1379.0
-offset_bottom = 448.0
+offset_left = 453.0
+offset_top = 116.0
+offset_right = 1563.0
+offset_bottom = 424.0
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
-columns = 3
+columns = 4
 
 [node name="Button10" parent="Control/GridContainer" unique_id=1652774901 instance=ExtResource("1_40c3s")]
 layout_mode = 2
+theme = ExtResource("3_4ytoq")
 scene_path = "res://Scenes/Worlds/world_1.tscn"
 
 [node name="Button11" parent="Control/GridContainer" unique_id=362939533 instance=ExtResource("1_40c3s")]
 layout_mode = 2
+theme = ExtResource("3_4ytoq")
 text = "Scene 2"
 scene_path = "res://Scenes/Worlds/world_2.tscn"
 
 [node name="Button12" parent="Control/GridContainer" unique_id=985543119 instance=ExtResource("1_40c3s")]
 layout_mode = 2
+theme = ExtResource("3_4ytoq")
 text = "Scene 3
 "
 scene_path = "res://Scenes/Worlds/world_3.tscn"
 
 [node name="Button13" parent="Control/GridContainer" unique_id=750043037 instance=ExtResource("1_40c3s")]
 layout_mode = 2
+theme = ExtResource("3_4ytoq")
 text = "Scene 4
 "
 scene_path = "res://Scenes/Worlds/World_4.tscn"
 
 [node name="Button14" parent="Control/GridContainer" unique_id=122083821 instance=ExtResource("1_40c3s")]
 layout_mode = 2
+theme = ExtResource("3_4ytoq")
 text = "Scene 5
 "
 scene_path = "res://Scenes/Worlds/World_5.tscn"
 
 [node name="Button15" parent="Control/GridContainer" unique_id=997477312 instance=ExtResource("1_40c3s")]
 layout_mode = 2
+theme = ExtResource("3_4ytoq")
 text = "Scene 6
 "
 scene_path = "res://Scenes/Worlds/World_6.tscn"
 
 [node name="Button16" parent="Control/GridContainer" unique_id=1894805076 instance=ExtResource("1_40c3s")]
 layout_mode = 2
+theme = ExtResource("3_4ytoq")
 text = "Scene 7
 "
 scene_path = "res://Scenes/Worlds/World_7.tscn"
@@ -67,14 +77,15 @@ offset_left = 1745.0
 offset_top = 964.0
 offset_right = 1901.0
 offset_bottom = 1060.0
+theme = ExtResource("3_4ytoq")
 
 [node name="Label" type="Label" parent="Control" unique_id=747640247]
 layout_mode = 0
 offset_left = 661.0
-offset_top = 480.0
+offset_top = 392.0
 offset_right = 1384.0
-offset_bottom = 1023.0
-theme_override_font_sizes/font_size = 64
+offset_bottom = 1390.0
+theme_override_font_sizes/font_size = 50
 text = "[E] to interact
 [WASD] to move
 [mouse] to look around
