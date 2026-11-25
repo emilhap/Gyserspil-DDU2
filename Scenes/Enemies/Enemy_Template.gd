@@ -3,7 +3,6 @@ extends CharacterBody2D
 @onready var submarine: CharacterBody2D = $"."
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var immunity_timer: Timer = $Immunity_Timer
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
 @onready var player: CharacterBody2D
 
@@ -26,7 +25,6 @@ func die():
 	queue_free()
 
 func on_hurt(damage, point: Vector2):
-	print(aggravated)
 	aggravated = true
 	target = player
 	gpu_particles_2d.global_position = point

@@ -81,6 +81,8 @@ func die():
 	
 func hurt(damage):
 	health -= damage
+	if health <= 0:
+		die()
 	if health < 2:
 		hp_indicator.color = "b92100"
 	elif health < 3:
@@ -89,11 +91,7 @@ func hurt(damage):
 		hp_indicator.color = "8a7500"
 	elif health == 4:
 		hp_indicator.color = "548700"
-	
-	health -= 1
 	sprite_2d.update_sprite()
-	if health <= 0:
-		die()
 
 
 func _process(delta: float) -> void:
