@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cq8mcoge3y6ts"]
+
+[ext_resource type="PackedScene" uid="uid://da7kxfkk12b8t" path="res://Scenes/Interactables/simple_interactable.tscn" id="1_qxi1m"]
+[ext_resource type="Script" uid="uid://bhbf0bj32br4u" path="res://Scenes/Interactables/exit.gd" id="2_mijxk"]
+[ext_resource type="Texture2D" uid="uid://du3b643x62aff" path="res://Assets/sprites/Interactables/Exit.png" id="3_3hmai"]
+
+[node name="Exit" unique_id=423404460 instance=ExtResource("1_qxi1m")]
+script = ExtResource("2_mijxk")
+scene_path = ""
+
+[node name="Sprite2D" parent="." index="0" unique_id=2134157513]
+scale = Vector2(0.10963469, 0.10963469)
+texture = ExtResource("3_3hmai")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=887223314]
+scale = Vector2(6.1635246, 6.1635246)
+
+[node name="Label" parent="." index="2" unique_id=1144239997]
+offset_top = -94.0
+offset_bottom = -71.0
+metadata/_edit_use_anchors_ = true

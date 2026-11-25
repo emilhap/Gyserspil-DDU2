@@ -31,7 +31,7 @@ var in_water = false
 
 var WATER_SPEED = 170.0
 var DRAG = 0.015
-const SINKINGSPEED = 20
+const SINKINGSPEED = 10
 
 var pre_boost_speed = WATER_SPEED
 var pre_boost_acceleration = DRAG
