@@ -1399,3 +1399,17 @@ scene_path = "res://Scenes/Worlds/world_2.tscn"
 
 [node name="Player_Spawn_Point" type="Node2D" parent="." unique_id=1792379894]
 position = Vector2(-10, 20)
+
+[node name="Instructions" type="Label" parent="." unique_id=277194325]
+offset_left = 308.0
+offset_top = -108.0
+offset_right = 1031.0
+offset_bottom = 890.0
+scale = Vector2(0.3256337, 0.3256337)
+theme_override_font_sizes/font_size = 50
+text = "[E] to interact
+[WASD] to move
+[mouse] to look around
+[Mouse2] to aim
+[Mouse1] to shoot
+[Esc] to open menu"
