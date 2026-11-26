@@ -1,30 +1,48 @@
 [gd_scene format=3 uid="uid://dawpa4efhcjnd"]
 
 [ext_resource type="Script" uid="uid://b8fe3i1s4omyq" path="res://Scenes/Worlds/introduction.gd" id="1_ros5m"]
-[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="2_eclni"]
+[ext_resource type="VideoStream" uid="uid://d1qq2jxccrffo" path="res://Assets/Videos/Cutscene.ogv" id="2_eclni"]
 
-[node name="Introduction" type="Control" unique_id=1314426270]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g4v7s"]
+light_mode = 1
+
+[node name="Introduction" type="Node2D" unique_id=1210303028]
+script = ExtResource("1_ros5m")
+
+[node name="Control" type="Control" parent="." unique_id=47056042]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ros5m")
 
-[node name="Cutscene" type="VideoStreamPlayer" parent="." unique_id=1798466370]
+[node name="Cutscene" type="VideoStreamPlayer" parent="Control" unique_id=1763440821]
+material = SubResource("CanvasItemMaterial_g4v7s")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
 stream = ExtResource("2_eclni")
+expand = true
 
-[node name="Cutscene_Corner" type="VideoStreamPlayer" parent="Cutscene" unique_id=1080784017]
+[node name="Label" type="Label" parent="Control" unique_id=856309608]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-volume_db = -80.0
+offset_left = 654.0
+offset_top = 480.0
+offset_right = 1229.0
+offset_bottom = 568.0
+theme_override_font_sizes/font_size = 64
+text = "Press any button..."
 
-[connection signal="finished" from="Cutscene" to="." method="_on_cutscene_finished"]
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1529752085]
+layout_mode = 0
+offset_left = -31.0
+offset_top = -44.0
+offset_right = 1953.0
+offset_bottom = 1117.0
+color = Color(0, 0, 0, 1)

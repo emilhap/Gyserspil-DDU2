@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dawpa4efhcjnd"]
+
+[ext_resource type="Script" uid="uid://b8fe3i1s4omyq" path="res://Scenes/Worlds/introduction.gd" id="1_ros5m"]
+[ext_resource type="VideoStream" uid="uid://d22goi6cp3wwa" path="res://Assets/Videos/Cutscene.ogv" id="2_eclni"]
+
+[node name="Introduction" type="Node2D" unique_id=1210303028]
+script = ExtResource("1_ros5m")
+
+[node name="Control" type="Control" parent="." unique_id=47056042]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Cutscene" type="VideoStreamPlayer" parent="Control" unique_id=1763440821]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 251.0
+offset_top = 184.0
+offset_right = 1491.0
+offset_bottom = 864.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_eclni")
