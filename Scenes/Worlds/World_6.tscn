@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dgb7ph3mgnqmc" path="res://Scenes/Worlds/World_Template.gd" id="1_1ivrp"]
 [ext_resource type="PackedScene" uid="uid://crnq7qr2ofnu7" path="res://Scenes/Ocean_Border.tscn" id="2_uyr48"]
 [ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="3_vagah"]
+[ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="4_f72g7"]
+[ext_resource type="PackedScene" uid="uid://bel1fhhl1dfbk" path="res://Scenes/Enemies/Evil Shark.tscn" id="5_f72g7"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w60u7"]
 polygon = PackedVector2Array(8, 8, 8, -3.0217996, -3.0165942, -3.0165942, -2.9904852, 8)
@@ -1358,9 +1360,10 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.53333336, 0.078431375, 0.79607844, 1)
 sources/0 = SubResource("TileSetAtlasSource_5sqdt")
 
-[node name="World_Template" type="Node2D" unique_id=1945608389]
+[node name="World_6" type="Node2D" unique_id=1945608389]
 script = ExtResource("1_1ivrp")
 weapon = true
+strong = true
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=394503654]
 rotation = 0.19373155
@@ -1393,3 +1396,15 @@ tile_set = SubResource("TileSet_y1jc7")
 
 [node name="Player_Spawn_Point" type="Node2D" parent="." unique_id=1792379894]
 position = Vector2(39, -590)
+
+[node name="Evil Jellyfish" parent="." unique_id=1890585363 instance=ExtResource("4_f72g7")]
+position = Vector2(1247, 533)
+
+[node name="Evil Jellyfish2" parent="." unique_id=264854851 instance=ExtResource("4_f72g7")]
+position = Vector2(1473, 600)
+
+[node name="Evil Jellyfish3" parent="." unique_id=1534127491 instance=ExtResource("4_f72g7")]
+position = Vector2(933, 598)
+
+[node name="Evil Shark" parent="." unique_id=1685496691 instance=ExtResource("5_f72g7")]
+position = Vector2(498, 84)

@@ -732,9 +732,11 @@ points = PackedVector2Array(40.918262, -68.01378, 48.236027, -97.284836, -6.6472
 radius = 150.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 13.100095
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tum66"]
-radius = 5.3999996
+radius = 4.0816326
+height = 52.65306
 
 [sub_resource type="Gradient" id="Gradient_3gngh"]
 offsets = PackedFloat32Array(1)
@@ -753,7 +755,10 @@ scale_min = 0.049999997
 scale_max = 0.099999994
 
 [node name="Evil Shark" type="CharacterBody2D" unique_id=1890585363 groups=["enemy"]]
+scale = Vector2(2.1451752, 2.1451752)
 script = ExtResource("1_g1tlc")
+health = 30.0
+damage = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
 position = Vector2(0.99999994, 0)
@@ -763,9 +768,9 @@ animation = &"movement"
 frame_progress = 0.5724898
 
 [node name="Hurtbox" parent="AnimatedSprite2D" unique_id=1966696644 instance=ExtResource("3_uh7wf")]
-visible = false
-position = Vector2(0, 5.4389553)
-scale = Vector2(1.3665376, 1.3665376)
+position = Vector2(33.333336, -6.666666)
+rotation = 0.091160335
+scale = Vector2(2.1825533, 2.1825533)
 collision_layer = 3
 collision_mask = 3
 
@@ -774,7 +779,7 @@ position = Vector2(-92.14261, 9.150454)
 shape = SubResource("ConvexPolygonShape2D_uysq0")
 
 [node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
-scale = Vector2(2.5, 2.5)
+scale = Vector2(2.0108113, 2.0108113)
 disable_mode = 2
 collision_layer = 3
 collision_mask = 3
@@ -784,7 +789,7 @@ position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_d0u6y")
 
 [node name="chase_area" type="Area2D" parent="." unique_id=1642619523]
-scale = Vector2(20, 20)
+scale = Vector2(16.08649, 16.08649)
 disable_mode = 2
 collision_layer = 3
 collision_mask = 3
@@ -793,14 +798,10 @@ collision_mask = 3
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="damage_radius" type="CollisionShape2D" parent="." unique_id=1013967793]
-visible = false
 position = Vector2(0, 2)
 rotation = 1.5707964
 scale = Vector2(4.9, 4.9)
 shape = SubResource("CapsuleShape2D_tum66")
-
-[node name="Immunity_Timer" type="Timer" parent="." unique_id=1082827285]
-wait_time = 0.5
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=979389189]
 emitting = false
@@ -815,6 +816,5 @@ process_material = SubResource("ParticleProcessMaterial_yfkpv")
 [connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
 [connection signal="body_entered" from="chase_area" to="." method="_on_chase_area_body_entered"]
 [connection signal="body_exited" from="chase_area" to="." method="_on_chase_area_body_exited"]
-[connection signal="timeout" from="Immunity_Timer" to="." method="_on_immunity_timer_timeout"]
 
 [editable path="AnimatedSprite2D/Hurtbox"]

@@ -23,10 +23,11 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j4bo2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d0u6y"]
-radius = 150.0
+radius = 108.80018
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tum66"]
-radius = 5.3999996
+radius = 2.8571427
+height = 8.163265
 
 [sub_resource type="Gradient" id="Gradient_3gngh"]
 offsets = PackedFloat32Array(1)
@@ -75,14 +76,10 @@ position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_d0u6y")
 
 [node name="damage_radius" type="CollisionShape2D" parent="." unique_id=1013967793]
-visible = false
-position = Vector2(0, 2)
+position = Vector2(-7.1054274e-15, 0)
 rotation = 1.5707964
 scale = Vector2(4.9, 4.9)
 shape = SubResource("CapsuleShape2D_tum66")
-
-[node name="Immunity_Timer" type="Timer" parent="." unique_id=1082827285]
-wait_time = 0.5
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=979389189]
 emitting = false
@@ -95,6 +92,5 @@ process_material = SubResource("ParticleProcessMaterial_yfkpv")
 [connection signal="body_entered" from="AnimatedSprite2D/Hurtbox" to="." method="_on_hurtbox_body_entered"]
 [connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
-[connection signal="timeout" from="Immunity_Timer" to="." method="_on_immunity_timer_timeout"]
 
 [editable path="AnimatedSprite2D/Hurtbox"]

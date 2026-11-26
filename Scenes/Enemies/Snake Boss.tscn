@@ -44,7 +44,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="SnakeBoss" type="Node2D" unique_id=1576140136]
+[node name="SnakeBoss" type="Node2D" unique_id=1576140136 groups=["enemy"]]
 
 [node name="Head" type="CharacterBody2D" parent="." unique_id=83737315]
 collision_layer = 3
@@ -87,7 +87,7 @@ disable_collision = false
 angular_limit_lower = -0.87266463
 angular_limit_upper = 0.87266463
 
-[node name="Tail Segment 1" type="RigidBody2D" parent="Tail" unique_id=418803769]
+[node name="Tail Segment 1" type="RigidBody2D" parent="Tail" unique_id=418803769 groups=["boss_segment"]]
 position = Vector2(2, 0)
 collision_layer = 3
 collision_mask = 3
@@ -112,7 +112,7 @@ disable_collision = false
 angular_limit_lower = -0.87266463
 angular_limit_upper = 0.87266463
 
-[node name="Tail Segment 2" type="RigidBody2D" parent="Tail" unique_id=951827552]
+[node name="Tail Segment 2" type="RigidBody2D" parent="Tail" unique_id=951827552 groups=["boss_segment"]]
 position = Vector2(-26, 0)
 collision_layer = 3
 collision_mask = 3

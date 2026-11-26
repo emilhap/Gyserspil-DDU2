@@ -12,6 +12,7 @@ extends CharacterBody2D
 
 # Harpun
 @onready var harpoon_projectile: Area2D = $"../Harpoon_Projectile"
+@onready var timer: Timer = $Sprite/Harpoon/Timer
 
 @onready var harpoon: Node2D = $Sprite/Harpoon
 @onready var nozzle: Node2D = $Sprite/Harpoon/Nozzle
@@ -36,7 +37,9 @@ const SINKINGSPEED = 10
 var pre_boost_speed = WATER_SPEED
 var pre_boost_acceleration = DRAG
 
-@export var health = 4
+@export var max_health: float
+var health = max_health
+
 var dead = false
 
 # En række variable og konstanter opstilles til harpunen:
@@ -50,6 +53,16 @@ const harpoon_range = 500
 # - Harpunens rækkevidde
 var harpoon_ammo = true
 # - Hvorvidt spilleren kan skyde igen
+var shooting = false
+# - hvorvidt spilleren er i gang med at skyde
+var cooldown = false
+# - hvorvidt timeren tillader, at man kan skyde
+var blocked = false
+# - hvorvidt spilleren blokeres fra at skyde (bodies i gruppen 'environment')
+
+# Lyd og video til et jumpscare:
+@export var video: VideoStreamTheora
+@export var audio: AudioStream
 
 @export var maximum_boost = 1200
 var amount_of_boost = maximum_boost
@@ -61,29 +74,26 @@ var boosting = false
 var rotation_velocity = 0.0
 var max_rotation = 0.2
 
+func _ready() -> void:
+	health = max_health
+
 func die():
-	if jumpscare:
-		jumpscare.play()
-	dead = true
-	death_scene.visible = true
-	round_light.visible = false
-	spotlight.visible = false
-	forward_light.visible = false
-	hp_indicator.visible = false
-	ui.visible = false
+	if !dead:
+		if jumpscare:
+			jumpscare.play()
+		if !jumpscare:
+			pass
+			
+		dead = true
+		death_scene.visible = true
+		round_light.visible = false
+		spotlight.visible = false
+		forward_light.visible = false
+		hp_indicator.visible = false
+		ui.visible = false
 	
 func hurt(damage):
 	health -= damage
-	if health < 2:
-		hp_indicator.color = "b92100"
-	elif health < 3:
-		hp_indicator.color = "bc5200"
-	elif health < 4:
-		hp_indicator.color = "8a7500"
-	elif health == 4:
-		hp_indicator.color = "548700"
-	
-	health -= 1
 	sprite_2d.update_sprite()
 	if health <= 0:
 		die()
@@ -128,14 +138,22 @@ func _physics_process(delta: float) -> void:
 			harpoon_projectile.seeking = true
 		# Skyd projektilet ud, når der klikkes:
 		if Input.is_action_just_pressed("Shoot"):
-			if harpoon_ammo == true:
-				harpoon_projectile.captured = false
-				harpoon_projectile.global_position = nozzle.global_position
-				harpoon_projectile.global_rotation = harpoon.global_rotation
-				harpoon_projectile.velocity = PROJECTILE_SPEED*harpoon.global_position.direction_to(get_global_mouse_position())
-				harpoon_ammo = false
+			if harpoon_ammo:
+				shooting = true
 			else:
 				harpoon_projectile.seeking = true
+		elif Input.is_action_just_released("Shoot"):
+			shooting = false
+		
+		if harpoon_ammo == true and shooting and !cooldown and !blocked:
+			cooldown = true
+			timer.start()
+			harpoon_projectile.captured = false
+			harpoon_projectile.global_position = nozzle.global_position
+			harpoon_projectile.global_rotation = harpoon.global_rotation
+			harpoon_projectile.velocity = PROJECTILE_SPEED*harpoon.global_position.direction_to(get_global_mouse_position())
+			harpoon_ammo = false
+		
 	else:
 		harpoon.visible = false
 	
@@ -159,7 +177,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Aim"):
 		if !dead:
 			camera_2d.global_position = (global_position+get_global_mouse_position())/2
-			print("Position:", global_position, " Camera:", camera_2d.global_position)
 			spotlight.visible = true
 			forward_light.visible = false
 	if Input.is_action_just_released("Aim"):
@@ -212,3 +229,17 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+
+
+func _on_timer_timeout() -> void:
+	cooldown = false
+
+
+func _on_block_detecter_body_entered(body: Node2D) -> void:
+	if body.is_in_group("environment"):
+		blocked = true
+
+
+func _on_block_detecter_body_exited(body: Node2D) -> void:
+	if body.is_in_group("environment"):
+		blocked = false

@@ -1,10 +1,10 @@
 extends CharacterBody2D
- 
-@onready var immunity_timer: Timer = $Immunity_Timer
+
 @onready var tracking_area = $detection_area/enemy_tracking
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player: CharacterBody2D
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
+@onready var damage_radius: CollisionShape2D = $damage_radius
 
 const just_hurt_start_speed = 15
  
@@ -20,44 +20,39 @@ var target: CharacterBody2D = null
 @export var trackable = true
 @export var just_hurt = 0
 @export var just_hurt_speed = just_hurt_start_speed
-var immune = false
+
+var aggravated = false
  
 func _ready() -> void:
 	pass
  
 func on_hurt(damage, point: Vector2):
-	if !immune:
-		gpu_particles_2d.global_position = point
-		gpu_particles_2d.emitting = true
-		sprite.self_modulate = Color(0.512, 0.109, 0.113)
-		health -= damage
-		if health <= 0:
-			die()
-	immunity_timer.start()
-	immune = true
+	aggravated = true
+	target = player
+	sprite.play("movement")
+	gpu_particles_2d.global_position = point
+	gpu_particles_2d.emitting = true
+	health -= damage
+	if health <= 0:
+		die()
 
 func die():
 	queue_free()
- 
-func on_attack(damage):
-	if !immune:
-		health -= damage
-		if health <= 0:
-			die()
-	immunity_timer.start()
-	immune = true
+
  
 func _physics_process(delta: float) -> void:
-	if target != null:
+	if target:
 		var direction := global_position.direction_to(target.global_position)
 		velocity = direction * speed
 	else:
 		velocity = Vector2.ZERO
 		
-	#This is the rotation part
+	
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player") as CharacterBody2D
-	if is_instance_valid(player):
+	
+	#This is the rotation part
+	if target:
 		#Makes a vector towards the player
 		var target_angle := global_position.direction_to(player.global_position).angle()
 		#rotates the shark towards the player
@@ -75,11 +70,11 @@ func _physics_process(delta: float) -> void:
 func _on_detection_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		tracking_area.scale = Vector2(2, 2)
-		target = body
+		target = player
 		sprite.play("movement")
  
 func _on_detection_area_body_exited(body: Node2D) -> void:
-	if body == target:
+	if body == target and !aggravated:
 		tracking_area.scale = Vector2(1, 1)
 		target = null
 
@@ -89,11 +84,9 @@ func _on_chase_area_body_entered(body: Node2D) -> void:
 		sprite.play("chase")
 
 func _on_chase_area_body_exited(body: Node2D) -> void:
-	if body.is_in_group("player"):
+	if body.is_in_group("player") and !aggravated:
 		sprite.play("movement")
- 
-func _on_immunity_timer_timeout() -> void:
-	immune = false
+
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):

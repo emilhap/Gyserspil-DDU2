@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://duq5hjruuo8yq"]
+
+[ext_resource type="Script" uid="uid://bl7lj67ay40c3" path="res://Scenes/Weapon/strong_projectile.gd" id="1_o1vag"]
+[ext_resource type="Texture2D" uid="uid://c5muugilomvsd" path="res://Assets/sprites/Strong_Projectile.png" id="1_s45om"]
+[ext_resource type="Texture2D" uid="uid://bbxjdpl87f55e" path="res://Assets/lighting/Light_Round.png" id="3_078ox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(34, 13)
+
+[node name="Strong_Projectile" type="Area2D" unique_id=599771499]
+z_index = 20
+z_as_relative = false
+script = ExtResource("1_o1vag")
+damage = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1030867747]
+position = Vector2(7.9999995, 0)
+scale = Vector2(0.445, 0.445)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2044274275]
+position = Vector2(8, 0)
+scale = Vector2(0.114, 0.114)
+texture = ExtResource("1_s45om")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=434090517]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(8, 0)
+scale = Vector2(2, 1)
+texture = ExtResource("3_078ox")
+texture_scale = 0.01
+
+[node name="Point" type="Node2D" parent="." unique_id=1079955522]
+position = Vector2(16, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
