@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dgb7ph3mgnqmc" path="res://Scenes/Worlds/World_Template.gd" id="1_ka0dq"]
 [ext_resource type="PackedScene" uid="uid://crnq7qr2ofnu7" path="res://Scenes/Ocean_Border.tscn" id="2_me0c3"]
 [ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="3_5733x"]
+[ext_resource type="PackedScene" uid="uid://bel1fhhl1dfbk" path="res://Scenes/Enemies/Evil Shark.tscn" id="4_btt6g"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w60u7"]
 polygon = PackedVector2Array(8, 8, 8, -3.0217996, -3.0165942, -3.0165942, -2.9904852, 8)
@@ -1394,3 +1395,13 @@ tile_set = SubResource("TileSet_y1jc7")
 
 [node name="Player_Spawn_Point" type="Node2D" parent="." unique_id=1792379894]
 position = Vector2(8, -585)
+
+[node name="Evil Shark" parent="." unique_id=1890585363 instance=ExtResource("4_btt6g")]
+position = Vector2(677, 28.999998)
+rotation = 3.1415927
+
+[node name="AnimatedSprite2D" parent="Evil Shark" index="0" unique_id=2050064090]
+flip_v = true
+
+[editable path="Evil Shark"]
+[editable path="Evil Shark/AnimatedSprite2D/Hurtbox"]
