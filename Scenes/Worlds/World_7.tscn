@@ -1398,5 +1398,5 @@ tile_set = SubResource("TileSet_y1jc7")
 position = Vector2(-1131, 693)
 
 [node name="SnakeBoss" parent="." unique_id=1576140136 instance=ExtResource("4_v5d7v")]
-position = Vector2(-800, 484)
+position = Vector2(-266, 962)
 rotation = -3.1415927

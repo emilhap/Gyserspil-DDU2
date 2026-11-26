@@ -23,8 +23,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
-radius = 12.0
-height = 24.0
+radius = 14.0
+height = 28.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fnaq"]
 size = Vector2(22.75, 10)
@@ -127,3 +127,5 @@ position = Vector2(-53, 0)
 rotation = -1.5707964
 scale = Vector2(0.8, 3.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[connection signal="body_entered" from="Head/Hurtbox" to="Head" method="_on_hurtbox_body_entered"]
