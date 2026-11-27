@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://cfu24cda0qjq5" path="res://Assets/sprites/slime_purple.png" id="1_n10lw"]
 [ext_resource type="Texture2D" uid="uid://d0mge1st2pk5u" path="res://Assets/sprites/slime_green.png" id="2_3fnaq"]
 
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pibar"]
 size = Vector2(15, 14)
 

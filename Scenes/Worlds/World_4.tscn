@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://crnq7qr2ofnu7" path="res://Scenes/Ocean_Border.tscn" id="2_g4d6f"]
 [ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="3_wg2dp"]
 
-
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w60u7"]
 polygon = PackedVector2Array(8, 8, 8, -3.0217996, -3.0165942, -3.0165942, -2.9904852, 8)
 

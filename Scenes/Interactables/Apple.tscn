@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://b6eicabmdppuh" path="res://Scenes/Interactables/apple.gd" id="2_5k620"]
 [ext_resource type="Texture2D" uid="uid://dsi3ay4s1jx2v" path="res://Assets/sprites/fruit.png" id="2_unwa3"]
 
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_3h5xc"]
 radius = 46.010868
 
