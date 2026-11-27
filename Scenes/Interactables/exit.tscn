@@ -9,15 +9,19 @@ script = ExtResource("2_mijxk")
 scene_path = ""
 
 [node name="Sprite2D" parent="." index="0" unique_id=2134157513]
-scale = Vector2(0.10963469, 0.10963469)
+scale = Vector2(0.11992545, 0.11992545)
 texture = ExtResource("3_3hmai")
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=887223314]
-visible = false
-scale = Vector2(6.1635246, 6.1635246)
+scale = Vector2(6.6881504, 6.6881504)
 
 [node name="Label" parent="." index="2" unique_id=1144239997]
-offset_top = -94.0
-offset_bottom = -71.0
+offset_top = -72.0
+offset_right = 48.0
+offset_bottom = -49.0
 text = "[E] Move on"
-metadata/_edit_use_anchors_ = true
+
+[node name="Timer" type="Timer" parent="." index="3" unique_id=1943809990]
+wait_time = 2.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

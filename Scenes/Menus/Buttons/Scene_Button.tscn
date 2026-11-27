@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c14umpqdryqf3"]
 
 [ext_resource type="Script" uid="uid://cyq85vfik4vp7" path="res://Scenes/Menus/Buttons/Scene_Button.gd" id="1_odt3b"]
+[ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="1_rbqs8"]
 
 [node name="Button" type="Button" unique_id=1652774901]
+theme = ExtResource("1_rbqs8")
 theme_override_font_sizes/font_size = 64
 text = "Scene 1
 "
