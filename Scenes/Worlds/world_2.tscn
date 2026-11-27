@@ -10,6 +10,7 @@ tile_map_data = PackedByteArray("AABf/wMAAAABAAEAAABf/wQAAAABAAEAAABf/wUAAAABAAE
 
 [node name="Exit" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="2" unique_id=423404460]
 position = Vector2(776, -373)
+scene_path = "res://Scenes/Worlds/world_3.tscn"
 
 [node name="Player_Spawn_Point" parent="." index="3" unique_id=1792379894]
 position = Vector2(699, -440)
