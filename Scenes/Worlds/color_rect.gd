@@ -11,7 +11,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if fade_out:
-		color.a -= delta/3
-	elif !fade_out: 
+	if !fade_out: 
 		color.a += delta/2
+	elif fade_out:
+		color.a -= delta/3
