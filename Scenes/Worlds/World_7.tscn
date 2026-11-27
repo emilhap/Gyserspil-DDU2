@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://0hdiwy0n4br4" path="res://Assets/sprites/world_tileset.png" id="3_j1oo8"]
 [ext_resource type="PackedScene" uid="uid://rygn068t74a0" path="res://Scenes/Enemies/Snake Boss.tscn" id="4_v5d7v"]
 
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w60u7"]
 polygon = PackedVector2Array(8, 8, 8, -3.0217996, -3.0165942, -3.0165942, -2.9904852, 8)
 
