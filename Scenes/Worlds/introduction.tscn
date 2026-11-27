@@ -31,19 +31,10 @@ grow_vertical = 2
 stream = ExtResource("2_eclni")
 expand = true
 
-[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=1506525800]
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1506525800]
 layout_mode = 0
 offset_right = 1948.0
 offset_bottom = 1116.0
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1529752085]
-z_index = 2
-layout_mode = 0
-offset_left = -31.0
-offset_top = -44.0
-offset_right = 1953.0
-offset_bottom = 1117.0
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="Control" unique_id=856309608]

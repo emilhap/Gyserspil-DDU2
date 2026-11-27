@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var cutscene: VideoStreamPlayer = $Control/Cutscene
-@onready var color_rect: ColorRect = $Control/ColorRect
+@onready var label: Label = $Control/Label
 
 var done = false
 
@@ -10,10 +10,11 @@ func play():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	label.modulate.a = 0
 	play()
 
 func fade(delta):
-	color_rect.color.a -= delta/5
+	label.modulate.a += delta/5
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

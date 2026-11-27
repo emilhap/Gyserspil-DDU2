@@ -10,6 +10,8 @@ light_mode = 1
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 
 [node name="Simple_Interactable" type="Area2D" unique_id=423404460]
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_1kft5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2134157513]
