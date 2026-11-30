@@ -9,6 +9,7 @@ extends Area2D
 @onready var color_rect: ColorRect = $"../../../ColorRect"
 
 
+var exiting = false
 
 var in_proximity = false
 
@@ -18,6 +19,7 @@ func _ready() -> void:
 
 func interact():
 	color_rect.fade_out = false
+	exiting = true
 	timer.start()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -28,6 +30,8 @@ func _process(delta: float) -> void:
 			interact()
 	else:
 		label.visible = false
+	if exiting and color_rect.color.a > 0.99:
+		get_tree().change_scene_to_file(scene_path)
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player"):
@@ -39,4 +43,5 @@ func _on_area_exited(area: Area2D) -> void:
 
 
 func _on_timer_timeout() -> void:
-	get_tree().change_scene_to_file(scene_path)
+	pass
+	#get_tree().change_scene_to_file(scene_path)
