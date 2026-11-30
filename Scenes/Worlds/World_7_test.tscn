@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 [gd_scene format=4 uid="uid://c421j6m68l5pf"]
+=======
+[gd_scene format=4 uid="uid://ctydl351bvsu0"]
+>>>>>>> Stashed changes
 
 [ext_resource type="Script" uid="uid://dgb7ph3mgnqmc" path="res://Scenes/Worlds/World_Template.gd" id="1_2ndra"]
 [ext_resource type="PackedScene" uid="uid://crnq7qr2ofnu7" path="res://Scenes/Ocean_Border.tscn" id="2_qx8ph"]
@@ -1359,7 +1363,11 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.53333336, 0.078431375, 0.79607844, 1)
 sources/0 = SubResource("TileSetAtlasSource_5sqdt")
 
+<<<<<<< Updated upstream
 [node name="World_Template" type="Node2D" unique_id=1945608389]
+=======
+[node name="World_Template2" type="Node2D" unique_id=1945608389]
+>>>>>>> Stashed changes
 script = ExtResource("1_2ndra")
 weapon = true
 strong = true
