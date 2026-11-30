@@ -730,9 +730,9 @@ position = Vector2(-10, 20)
 [node name="ColorRect" type="ColorRect" parent="." unique_id=954208907]
 z_index = 100
 material = SubResource("CanvasItemMaterial_sne1y")
-offset_left = -2913.0
-offset_top = -1267.0
-offset_right = 4144.0
-offset_bottom = 2979.0
+offset_left = -2782.0
+offset_top = -1040.0
+offset_right = 4275.0
+offset_bottom = 3206.0
 color = Color(0, 0, 0, 0)
 script = ExtResource("6_fvkg8")
