@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_rq4xh"]
 [ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="2_5e1ne"]
+[ext_resource type="PackedScene" uid="uid://cymuqdfbcbqn5" path="res://Scenes/Background objects/seaweed.tscn" id="3_y6sxc"]
 
 [node name="TEST_WORLD" unique_id=1945608389 instance=ExtResource("1_rq4xh")]
 
@@ -10,3 +11,6 @@ tile_map_data = PackedByteArray("AADg//3/AQAAAAAAAADf//7/AQACAAMAAADe////AQAAAAI
 
 [node name="Evil Jellyfish" parent="." index="5" unique_id=1890585363 instance=ExtResource("2_5e1ne")]
 position = Vector2(606, 50)
+
+[node name="Seaweed" parent="." index="6" unique_id=326153196 instance=ExtResource("3_y6sxc")]
+position = Vector2(-96, -41)
