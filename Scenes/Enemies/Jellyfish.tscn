@@ -1,18 +1,14 @@
 [gd_scene format=3 uid="uid://8dmhrau7ig2y"]
 
 [ext_resource type="Script" uid="uid://b5dpe5kxqal1m" path="res://Scenes/Enemies/Evil Jellyfish.gd" id="1_rke7u"]
-[ext_resource type="Texture2D" uid="uid://cd6ed72xlxx44" path="res://Assets/sprites/Enemies/Jellyfish_1.PNG" id="3_724dr"]
+[ext_resource type="Texture2D" uid="uid://0unojgxj70m7" path="res://Assets/sprites/Enemies/Jellyfish 1.0 copy.png" id="2_724dr"]
 [ext_resource type="PackedScene" uid="uid://c0owvwyak4b0m" path="res://Scenes/Enemies/hurtbox.tscn" id="3_n6vec"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n6vec"]
-atlas = ExtResource("3_724dr")
-region = Rect2(0, 0, 1600, 3000)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_n6vec")
+"texture": ExtResource("2_724dr")
 }],
 "loop": 1,
 "name": &"Chase",
