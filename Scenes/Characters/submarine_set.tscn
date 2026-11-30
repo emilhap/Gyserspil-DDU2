@@ -211,7 +211,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="ColorRect" type="ColorRect" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=118980168]
+[node name="Death_rect" type="ColorRect" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=118980168]
 layout_mode = 0
 offset_left = -511.0
 offset_top = -292.0

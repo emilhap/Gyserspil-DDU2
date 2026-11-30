@@ -7,22 +7,37 @@ extends CharacterBody2D
 
 const just_hurt_start_speed = 5
  
-@export var start_speed: float = 200
-var speed = 225
-@export var deacceleration: float = 100
+
 
 var target: CharacterBody2D = null
  
 @export var stunnable = true
+
+
+
+
+@export var trackable = true
+
+
+@export_group("Health and damage")
 @export var health:float = 10
+@export var damage = 1
+
+@export_group("Movement")
+@export var start_speed: float = 200
+var speed = 225
+@export var deacceleration: float = 100
 @export var acceleration: float = 4
 @export var rotation_speed = 5
-@export var damage = 1
 @export var push_velocity = 200
-@export var trackable = true
 @export var just_hurt = 0
 @export var just_hurt_speed = just_hurt_start_speed
- 
+
+@export_group("Jumpscare")
+@export var jumpscare_enabled: bool
+@export var video: VideoStreamTheora
+@export var audio: AudioStream
+
 func _ready() -> void:
 	pass
  
@@ -35,11 +50,6 @@ func on_hurt(damage, point: Vector2):
 
 func die():
 	queue_free()
- 
-func on_attack(damage):
-	health -= damage
-	if health <= 0:
-		die()
  
 func _physics_process(delta: float) -> void:
 	if target != null:
@@ -85,6 +95,7 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		body.hurt(damage)
+		body.jumpscare_enabled = jumpscare_enabled
 		#velocity -= global_position.direction_to(body.global_position).normalized()*push_velocity
 		just_hurt = 10
 		just_hurt_speed = just_hurt_start_speed
