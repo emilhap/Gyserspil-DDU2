@@ -88,6 +88,15 @@ offset_bottom = 608.0
 theme_override_font_sizes/font_size = 118
 text = "... or choose a specific chapter"
 
+[node name="Test_World_Button" parent="Control" unique_id=1504445584 instance=ExtResource("1_40c3s")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 951.0
+offset_right = 365.0
+offset_bottom = 1075.0
+text = "Test world"
+scene_path = "res://Scenes/Worlds/test_world.tscn"
+
 [node name="Button" parent="." unique_id=1553793506 instance=ExtResource("1_40c3s")]
 offset_left = 519.0
 offset_top = 190.0
