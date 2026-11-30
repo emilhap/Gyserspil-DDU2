@@ -37,6 +37,8 @@ const SINKINGSPEED = 10
 var pre_boost_speed = WATER_SPEED
 var pre_boost_acceleration = DRAG
 
+@export var world_text = "TEXT"
+
 @export var max_health: float
 var health = max_health
 
