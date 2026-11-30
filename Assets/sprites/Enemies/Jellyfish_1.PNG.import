@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fje600uk2i4d"
-path="res://.godot/imported/IMG_1231.png-2870346fbae9721e33fb764a88fbf961.ctex"
+uid="uid://cd6ed72xlxx44"
+path="res://.godot/imported/Jellyfish_1.PNG-b2e0c998452b91ff9e49189f329ff23b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Friendly creatures/IMG_1231.png"
-dest_files=["res://.godot/imported/IMG_1231.png-2870346fbae9721e33fb764a88fbf961.ctex"]
+source_file="res://Assets/sprites/Enemies/Jellyfish_1.PNG"
+dest_files=["res://.godot/imported/Jellyfish_1.PNG-b2e0c998452b91ff9e49189f329ff23b.ctex"]
 
 [params]
 

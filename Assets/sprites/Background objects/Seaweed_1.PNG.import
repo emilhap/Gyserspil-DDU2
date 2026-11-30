@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd6ed72xlxx44"
-path="res://.godot/imported/IMG_1225.PNG-e472c478bb10a7589454b529dfb1e337.ctex"
+uid="uid://bdnbjehbsws7f"
+path="res://.godot/imported/Seaweed_1.PNG-e69062459f6cbe6ac0485864de8830d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Enemies/IMG_1225.PNG"
-dest_files=["res://.godot/imported/IMG_1225.PNG-e472c478bb10a7589454b529dfb1e337.ctex"]
+source_file="res://Assets/sprites/Background objects/Seaweed_1.PNG"
+dest_files=["res://.godot/imported/Seaweed_1.PNG-e69062459f6cbe6ac0485864de8830d6.ctex"]
 
 [params]
 

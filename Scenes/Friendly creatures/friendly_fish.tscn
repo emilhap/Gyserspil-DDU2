@@ -1,20 +1,37 @@
 [gd_scene format=3 uid="uid://dcvi6tirykbub"]
 
-[ext_resource type="Texture2D" uid="uid://cngdlvnhqghch" path="res://Assets/sprites/Simple_Fish.png" id="1_1wa8m"]
 [ext_resource type="Script" uid="uid://yo0rqeypdeye" path="res://Scenes/Friendly creatures/friendly_fish.gd" id="1_lmd5m"]
+[ext_resource type="Texture2D" uid="uid://dnmvbsuu2qdhd" path="res://Assets/sprites/Friendly creatures/Clown_fish.PNG" id="2_lmd5m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(58.5, 20)
 
 [node name="Friendly fish" type="Node2D" unique_id=1876819680]
 script = ExtResource("1_lmd5m")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1136036394]
-position = Vector2(0, 59)
-scale = Vector2(0.57633865, 0.57633865)
-texture = ExtResource("1_1wa8m")
-
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=2142559073]
-target_position = Vector2(-500, 0)
-
-[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=1400643931]
-target_position = Vector2(500, 0)
+position = Vector2(0, 3.8146973e-06)
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("2_lmd5m")
 
 [node name="Timer" type="Timer" parent="." unique_id=1672317570]
+wait_time = 3.0
+
+[node name="Right_area" type="Area2D" parent="." unique_id=1325990697]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right_area" unique_id=396122854]
+position = Vector2(-28.75, 0)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Left_area" type="Area2D" parent="." unique_id=1986176628]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left_area" unique_id=49175631]
+position = Vector2(30, 0)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Right_area" to="." method="_on_right_area_body_entered"]
+[connection signal="body_entered" from="Left_area" to="." method="_on_left_area_body_entered"]
