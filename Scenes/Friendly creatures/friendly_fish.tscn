@@ -11,7 +11,7 @@ script = ExtResource("1_lmd5m")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1136036394]
 position = Vector2(0, 3.8146973e-06)
-scale = Vector2(0.09, 0.09)
+scale = Vector2(0.05297364, 0.05297364)
 texture = ExtResource("2_lmd5m")
 
 [node name="Timer" type="Timer" parent="." unique_id=1672317570]

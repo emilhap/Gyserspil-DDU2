@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="2_5e1ne"]
 [ext_resource type="PackedScene" uid="uid://cymuqdfbcbqn5" path="res://Scenes/Background objects/seaweed.tscn" id="3_y6sxc"]
 [ext_resource type="PackedScene" uid="uid://bel1fhhl1dfbk" path="res://Scenes/Enemies/Evil Shark.tscn" id="4_ithxq"]
+[ext_resource type="PackedScene" uid="uid://dl8asgxkd7yaf" path="res://Scenes/Background objects/coral_1.tscn" id="5_e00x7"]
 
 [node name="TEST_WORLD" unique_id=1945608389 instance=ExtResource("1_rq4xh")]
 strong = true
@@ -20,3 +21,6 @@ frame_progress = 0.38758707
 
 [node name="Evil Shark" parent="." index="7" unique_id=1837010136 instance=ExtResource("4_ithxq")]
 position = Vector2(784, 611)
+
+[node name="Coral1" parent="." index="8" unique_id=505545683 instance=ExtResource("5_e00x7")]
+position = Vector2(322.00006, 77)

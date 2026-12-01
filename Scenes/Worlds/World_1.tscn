@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://b8bu88jnylnrq"]
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_6q4xg"]
+[ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="2_gdnug"]
+[ext_resource type="PackedScene" uid="uid://dcvi6tirykbub" path="res://Scenes/Friendly creatures/friendly_fish.tscn" id="3_mefe3"]
 
 [node name="World_1" unique_id=1945608389 instance=ExtResource("1_6q4xg")]
 
@@ -44,3 +46,12 @@ offset_top = 116.0
 offset_right = -234.0
 offset_bottom = 139.0
 text = "Right click to aim"
+
+[node name="Evil Jellyfish" parent="." index="9" unique_id=1890585363 instance=ExtResource("2_gdnug")]
+position = Vector2(573, 346)
+
+[node name="Evil Jellyfish2" parent="." index="10" unique_id=1720525802 instance=ExtResource("2_gdnug")]
+position = Vector2(2165, 94)
+
+[node name="Friendly fish" parent="." index="11" unique_id=1876819680 instance=ExtResource("3_mefe3")]
+position = Vector2(-1055, 338)
