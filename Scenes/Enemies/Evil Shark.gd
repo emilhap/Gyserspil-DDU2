@@ -21,6 +21,11 @@ var target: CharacterBody2D = null
 @export var just_hurt = 0
 @export var just_hurt_speed = just_hurt_start_speed
 
+@export_group("Jumpscare")
+@export var enabled: bool
+@export var video: VideoStreamTheora
+@export var audio: AudioStream
+
 var aggravated = false
  
 func _ready() -> void:

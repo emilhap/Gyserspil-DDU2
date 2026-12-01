@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y53jpf3iuk5i"
-path="res://.godot/imported/billede.png-c54834557dd053efe6b3261e1bce1069.ctex"
+uid="uid://b38j2m4ixp5ol"
+path="res://.godot/imported/Evil_Shark_Chase.png-ee12f69d806c286f0bf78f9c7823c9e3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Enemies/billede.png"
-dest_files=["res://.godot/imported/billede.png-c54834557dd053efe6b3261e1bce1069.ctex"]
+source_file="res://Assets/sprites/Enemies/Evil_Shark_Chase.png"
+dest_files=["res://.godot/imported/Evil_Shark_Chase.png-ee12f69d806c286f0bf78f9c7823c9e3.ctex"]
 
 [params]
 

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bel1fhhl1dfbk"]
 
 [ext_resource type="Script" uid="uid://b01h73xeanv3" path="res://Scenes/Enemies/Evil Shark.gd" id="1_g1tlc"]
-[ext_resource type="Texture2D" uid="uid://b38j2m4ixp5ol" path="res://Assets/sprites/Enemies/spritesheet fjende 1 transparent.png" id="2_81sq5"]
+[ext_resource type="Texture2D" uid="uid://b38j2m4ixp5ol" path="res://Assets/sprites/Enemies/Evil_Shark_Chase.png" id="2_81sq5"]
+[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="2_iqvpb"]
 [ext_resource type="Texture2D" uid="uid://bat4b4efmche6" path="res://Assets/sprites/Enemies/Evil_shark.png" id="3_2s0pb"]
+[ext_resource type="AudioStream" uid="uid://bbr3wpuxgo3er" path="res://Assets/sounds/Jumpscares/Analog horror rawr 1.mp3" id="3_or3hi"]
 [ext_resource type="PackedScene" uid="uid://c0owvwyak4b0m" path="res://Scenes/Enemies/hurtbox.tscn" id="3_uh7wf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g1tlc"]
@@ -759,6 +761,9 @@ scale = Vector2(2.1451752, 2.1451752)
 script = ExtResource("1_g1tlc")
 health = 30.0
 damage = 3
+enabled = true
+video = ExtResource("2_iqvpb")
+audio = ExtResource("3_or3hi")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
 position = Vector2(0.99999994, 0)

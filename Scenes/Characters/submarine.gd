@@ -22,6 +22,8 @@ extends CharacterBody2D
 
 @onready var death_scene: Control = $Camera2D/Death_Scene
 @onready var jumpscare: Control = $Camera2D/Death_Scene/Jumpscare
+@onready var video_stream_player: VideoStreamPlayer = $Camera2D/Death_Scene/Jumpscare/VideoStreamPlayer
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $Camera2D/Death_Scene/Jumpscare/AudioStreamPlayer2D
 
 @onready var ui: ColorRect = $Camera2D/UI
 @onready var death_ui: Control = $Camera2D/Death_Scene/Death_UI
@@ -65,6 +67,7 @@ var blocked = false
 # Lyd og video til et jumpscare:
 @export var video: VideoStreamTheora
 @export var audio: AudioStream
+@export var jumpscare_enabled = true
 
 @export var maximum_boost = 1200
 var amount_of_boost = maximum_boost
@@ -78,13 +81,15 @@ var max_rotation = 0.2
 
 func _ready() -> void:
 	health = max_health
+	video_stream_player.stream = video
+	audio_stream_player_2d.stream = audio
 
 func die():
 	if !dead:
-		if jumpscare:
+		if jumpscare_enabled:
 			jumpscare.play()
-		if !jumpscare:
-			pass
+		if !jumpscare_enabled:
+			Engine.time_scale = 0.3
 			
 		dead = true
 		death_scene.visible = true
