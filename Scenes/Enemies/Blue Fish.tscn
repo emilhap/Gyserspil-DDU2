@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://87snp6mhuffn"]
+
+[ext_resource type="Script" uid="uid://b01h73xeanv3" path="res://Scenes/Enemies/Evil Shark.gd" id="1_o5eu2"]
+[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="2_vt88k"]
+[ext_resource type="AudioStream" uid="uid://bbr3wpuxgo3er" path="res://Assets/sounds/Jumpscares/Analog horror rawr 1.mp3" id="3_1jkb7"]
+[ext_resource type="Texture2D" uid="uid://csireb25d0q4w" path="res://Assets/sprites/Enemies/Blå Fisk.PNG" id="4_5oj0r"]
+[ext_resource type="PackedScene" uid="uid://c0owvwyak4b0m" path="res://Scenes/Enemies/hurtbox.tscn" id="6_b5xo0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_5oj0r")
+}],
+"loop": 1,
+"name": &"Chase",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0u6y"]
+radius = 150.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 13.100095
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tum66"]
+radius = 4.0816326
+height = 52.65306
+
+[sub_resource type="Gradient" id="Gradient_3gngh"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.44698203, 0, 0.052582324, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d0u6y"]
+gradient = SubResource("Gradient_3gngh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yfkpv"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.049999997
+scale_max = 0.099999994
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_uysq0"]
+points = PackedVector2Array(2221.9233, -340.18396, 2067.2012, -390.38315, 1955.0186, -444.47098, 1857.3595, -456.99127, 1758.7285, -480.1465, 1639.7998, -490.72244, 1530.5338, -512.9055, 1487.022, -519, 1316.8627, -504.09683, 1308.9672, -825.0896, 1304.1062, -878.26434, 1281.8641, -886.95496, 1251.9037, -862.7685, 1208.2146, -1223.3845, 1186.9447, -1221.4401, 1169.5635, -1176.9559, 1121.1317, -1354.8336, 1066.0126, -1371.2426, 1018.6119, -1420.5286, 977.95746, -1513.3265, 958.5728, -1608.069, 924.7237, -1626.4222, 894.7632, -1602.2358, 898.6519, -1559.696, 888.98914, -1548.0889, 859.0287, -1523.9025, 795.219, -1518.0693, 738.1556, -1555.7483, 686.86615, -1647.5741, 654.9613, -1644.6576, 614.3659, -1619.4989, 618.2546, -1576.9591, 644.3854, -1525.7288, 642.50006, -1429.0421, 626.09106, -1373.923, 575.8328, -1337.1572, 522.6581, -1332.2963, 467.539, -1348.7053, 431.74548, -1388.3286, 408.53122, -1407.654, 376.62637, -1404.7375)
+
+[node name="Evil Shark" type="CharacterBody2D" unique_id=1890585363 groups=["enemy"]]
+scale = Vector2(2.1451752, 2.1451752)
+script = ExtResource("1_o5eu2")
+health = 30.0
+damage = 3
+enabled = true
+video = ExtResource("2_vt88k")
+audio = ExtResource("3_1jkb7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
+position = Vector2(0.99999994, 0)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"Chase"
+
+[node name="detection_area" type="Area2D" parent="." unique_id=1019748487]
+scale = Vector2(2.0108113, 2.0108113)
+disable_mode = 2
+collision_layer = 3
+collision_mask = 3
+
+[node name="enemy_tracking" type="CollisionShape2D" parent="detection_area" unique_id=1526648389]
+visible = false
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_d0u6y")
+
+[node name="chase_area" type="Area2D" parent="." unique_id=1642619523]
+scale = Vector2(16.08649, 16.08649)
+disable_mode = 2
+collision_layer = 3
+collision_mask = 3
+
+[node name="chase_box" type="CollisionShape2D" parent="chase_area" unique_id=1942869122]
+visible = false
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="damage_radius" type="CollisionShape2D" parent="." unique_id=1013967793]
+visible = false
+position = Vector2(0, 2)
+rotation = 1.5707964
+scale = Vector2(4.9, 4.9)
+shape = SubResource("CapsuleShape2D_tum66")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=979389189]
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_d0u6y")
+one_shot = true
+speed_scale = 5.0
+process_material = SubResource("ParticleProcessMaterial_yfkpv")
+
+[node name="Hurtbox" parent="." unique_id=1966696644 instance=ExtResource("6_b5xo0")]
+position = Vector2(1.6666666, -0.13333333)
+rotation = 0.09116034
+scale = Vector2(0.043651067, 0.043651067)
+collision_layer = 3
+collision_mask = 3
+
+[node name="Hurtbox_collision_shape" parent="Hurtbox" index="0" unique_id=1039967377]
+position = Vector2(-92.14261, 9.150454)
+shape = SubResource("ConvexPolygonShape2D_uysq0")
+
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="detection_area" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="chase_area" to="." method="_on_chase_area_body_entered"]
+[connection signal="body_exited" from="chase_area" to="." method="_on_chase_area_body_exited"]
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
+
+[editable path="Hurtbox"]
