@@ -267,6 +267,7 @@ z_index = 2
 offset_right = 1920.0
 offset_bottom = 1080.0
 scale = Vector2(0.53, 0.53)
+volume_db = -80.0
 
 [node name="Label" type="Label" parent="Submarine/Camera2D" unique_id=1094923889]
 material = SubResource("CanvasItemMaterial_oi5vl")

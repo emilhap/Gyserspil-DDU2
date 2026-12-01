@@ -1,10 +1,11 @@
 extends Area2D
 
-const SPEED = 500.0
+
 var velocity: Vector2
 var captured: bool = true
 var seeking = false
-var damage = 5
+@export var SPEED = 500.0
+@export var damage = 5
 
 @onready var point: Node2D = $Point
 

@@ -3,5 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://c2v4pd0bta1pe" path="res://Assets/sprites/Background objects/Coral_1.png" id="1_6rbys"]
 
 [node name="Coral1" type="Sprite2D" unique_id=505545683]
+z_index = -1
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("1_6rbys")
