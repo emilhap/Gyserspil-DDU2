@@ -2,14 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://da7kxfkk12b8t" path="res://Scenes/Interactables/simple_interactable.tscn" id="1_qxi1m"]
 [ext_resource type="Script" uid="uid://bhbf0bj32br4u" path="res://Scenes/Interactables/exit.gd" id="2_mijxk"]
-[ext_resource type="Texture2D" uid="uid://du3b643x62aff" path="res://Assets/sprites/Interactables/Exit.png" id="3_3hmai"]
+[ext_resource type="Texture2D" uid="uid://cy4yqyxuappiv" path="res://Assets/sprites/Interactables/Exit.PNG" id="3_3hmai"]
 
 [node name="Exit" unique_id=423404460 instance=ExtResource("1_qxi1m")]
 script = ExtResource("2_mijxk")
 scene_path = ""
 
 [node name="Sprite2D" parent="." index="0" unique_id=2134157513]
-scale = Vector2(0.11992545, 0.11992545)
+scale = Vector2(0.075852156, 0.075852156)
 texture = ExtResource("3_3hmai")
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=887223314]
