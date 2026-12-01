@@ -22,6 +22,6 @@ offset_bottom = -49.0
 text = "[E] Move on"
 
 [node name="Timer" type="Timer" parent="." index="3" unique_id=1943809990]
-wait_time = 2.0
+wait_time = 4.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
