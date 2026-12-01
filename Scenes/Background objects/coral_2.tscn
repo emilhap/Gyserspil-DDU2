@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d3eqca4586jyk"]
+
+[ext_resource type="PackedScene" uid="uid://dl8asgxkd7yaf" path="res://Scenes/Background objects/coral_1.tscn" id="1_subhx"]
+[ext_resource type="Texture2D" uid="uid://bjog8ywea3feo" path="res://Assets/sprites/Background objects/Coral_2.png" id="2_wkq6x"]
+
+[node name="Coral2" unique_id=505545683 instance=ExtResource("1_subhx")]
+texture = ExtResource("2_wkq6x")

@@ -43,5 +43,4 @@ func _on_area_exited(area: Area2D) -> void:
 
 
 func _on_timer_timeout() -> void:
-	pass
-	#get_tree().change_scene_to_file(scene_path)
+	get_tree().change_scene_to_file(scene_path)
