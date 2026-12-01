@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg8pifwr2nsxm"
-path="res://.godot/imported/Slange hale spritesheet.png-e84fe5748086a6d37ebdd554afadadfa.ctex"
+uid="uid://c1scpqx0dn8ca"
+path="res://.godot/imported/Big Snake Tail.png-06ee30577fba614e6501faa005cfb84e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Big Snake Boss/Slange hale spritesheet.png"
-dest_files=["res://.godot/imported/Slange hale spritesheet.png-e84fe5748086a6d37ebdd554afadadfa.ctex"]
+source_file="res://Assets/sprites/Big Snake Boss/Big Snake Tail.png"
+dest_files=["res://.godot/imported/Big Snake Tail.png-06ee30577fba614e6501faa005cfb84e.ctex"]
 
 [params]
 

@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://34cxsv6iqtv7"]
+[gd_scene format=4 uid="uid://dxah22q6tlveb"]
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_nf6cu"]
 [ext_resource type="PackedScene" uid="uid://bel1fhhl1dfbk" path="res://Scenes/Enemies/Evil Shark.tscn" id="2_lk403"]
