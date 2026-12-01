@@ -1,25 +1,5 @@
-[gd_scene format=4 uid="uid://cob7u8pdf85ek"]
+[gd_scene format=3 uid="uid://ciunmdsnv087v"]
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_xu1ph"]
-[ext_resource type="TileSet" uid="uid://bsuxwh7iyt5yl" path="res://Assets/Tileset/Tile_Set.tres" id="2_18c7b"]
-[ext_resource type="PackedScene" uid="uid://dcvi6tirykbub" path="res://Scenes/Friendly creatures/friendly_fish.tscn" id="2_c6yxa"]
-[ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="3_exww3"]
 
-[node name="World_5" unique_id=1945608389 instance=ExtResource("1_xu1ph")]
-
-[node name="TileMapLayer3" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="1" unique_id=1356920056]
-tile_map_data = PackedByteArray("AAAHAP7/AgAAAAAAAAAHAP//AgAAAAEAAAAHAAAAAgAAAAEAAAAHAAEAAgAAAAEAAAAHAAIAAgAAAAEAAAAHAAMAAgAAAAEAAAAHAAQAAgADAAIAAAAGAAQAAgABAAAAAAAGAAUAAgAAAAEAAAAGAAYAAgADAAIAAAAFAAYAAgABAAAAAAAFAAcAAgAAAAEAAAAFAAgAAgAAAAEAAAAFAAkAAgADAAIAAAAEAAkAAgABAAAAAAAEAAoAAgADAAIAAAADAAoAAgACAAMAAAACAAoAAgACAAMAAAABAAoAAgACAAMAAAAAAAoAAgACAAMAAAD//woAAgABAAIAAAD//wkAAgADAAAAAAD+/wkAAgACAAMAAAD9/wkAAgABAAIAAAD9/wgAAgADAAAAAAD8/wgAAgABAAIAAAD8/wcAAgADAAAAAAD7/wcAAgABAAIAAAD7/wYAAgADAAAAAAD6/wYAAgABAAIAAAD6/wUAAgAAAAEAAAD6/wQAAgADAAAAAAD5/wQAAgABAAIAAAD5/wMAAgAAAAAAAAD4/wIAAgAAAAIAAAD4/wEAAgAAAAEAAAD4/wAAAgAAAAEAAAD4////AgAAAAAAAADu/wMAAgABAAMAAADv/wMAAgACAAMAAADw/wMAAgACAAEAAADx/wMAAgADAAMAAADw/wIAAgAAAAAAAADw/wQAAgAAAAIAAADa//v/AgAAAAAAAADa//z/AgAAAAEAAADa//7/AgAAAAEAAADa//3/AgAAAAEAAADa/wAAAgAAAAEAAADa////AgAAAAEAAADZ/wQAAgAAAAEAAADZ/wMAAgAAAAAAAADa/wIAAgABAAIAAADa/wEAAgAAAAEAAADZ/wcAAgAAAAEAAADZ/wYAAgAAAAEAAADZ/wUAAgAAAAEAAADZ/wgAAgAAAAEAAADZ/wkAAgAAAAEAAADZ/woAAgABAAEAAADZ/wsAAgAAAAIAAADa/woAAgADAAMAAADb/wkAAgABAAMAAADc/wkAAgADAAIAAADd/wcAAgABAAMAAADc/wgAAgAAAAAAAADf/wYAAgABAAMAAADe/wcAAgADAAMAAADh/wUAAgAAAAIAAADg/wYAAgADAAMAAADi/wMAAgAAAAMAAADh/wQAAgAAAAAAAADj/wIAAgAAAAMAAADk/wEAAgAAAAIAAADk/wAAAgAAAAEAAADk////AgAAAAEAAADk//7/AgAAAAEAAADk//3/AgADAAAAAADj//3/AgABAAIAAADj//z/AgADAAAAAADi//z/AgACAAMAAADh//z/AgACAAMAAADg//z/AgABAAMAAADf//3/AgADAAMAAADe//3/AgABAAAAAADe//7/AgAAAAIAAADd////AgAAAAMAAADc/wAAAgAAAAAAAADc/wEAAgAAAAEAAADc/wIAAgADAAIAAADb/wIAAgACAAAAAADb/wMAAgAAAAEAAADb/wQAAgABAAIAAADc/wQAAgACAAMAAADd/wQAAgADAAIAAADd/wMAAgABAAAAAADe/wMAAgADAAIAAADe/wIAAgAAAAAAAADf/wEAAgAAAAIAAADf/wAAAgAAAAAAAAA=")
-tile_set = ExtResource("2_18c7b")
-
-[node name="Exit" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="2" unique_id=423404460]
-position = Vector2(480, 8)
-scene_path = "res://Scenes/Worlds/world_6.tscn"
-
-[node name="Friendly fish" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="3" unique_id=1876819680 instance=ExtResource("2_c6yxa")]
-position = Vector2(53, 33)
-
-[node name="Evil Jellyfish" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="4" unique_id=1890585363 instance=ExtResource("3_exww3")]
-position = Vector2(-4, 141)
-
-[node name="Player_Spawn_Point" parent="." index="3" unique_id=1792379894]
-position = Vector2(-21, -59)
+[node name="World_Template" unique_id=1945608389 instance=ExtResource("1_xu1ph")]
