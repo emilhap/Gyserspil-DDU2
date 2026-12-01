@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="3_5wi6m"]
 [ext_resource type="PackedScene" uid="uid://ckhdkyv5wgjr0" path="res://Scenes/Menus/Buttons/Quit_Button.tscn" id="3_aur2u"]
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="3_penys"]
-[ext_resource type="Texture2D" uid="uid://c642rputb0s3d" path="res://Assets/sprites/Backgrounds/1292d233-1ea1-4a53-a7b2-a056a671f67c.webp" id="4_aur2u"]
+[ext_resource type="Texture2D" uid="uid://c642rputb0s3d" path="res://Assets/sprites/Backgrounds/Background.webp" id="4_aur2u"]
 
 [node name="Main Menu" type="Node2D" unique_id=94709701]
 script = ExtResource("1_pha2q")

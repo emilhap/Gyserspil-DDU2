@@ -20,6 +20,7 @@
 [ext_resource type="Shader" uid="uid://euk0onkhlxr" path="res://Scenes/Characters/UI/depth_meter_shader.gdshader" id="12_xupfp"]
 [ext_resource type="Texture2D" uid="uid://opg7ktkecvey" path="res://Assets/sprites/UI/Depth_Marker.png" id="13_dgq0v"]
 [ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="16_oi5vl"]
+[ext_resource type="Script" uid="uid://dqxr883a8wuf4" path="res://Scenes/Characters/label.gd" id="17_oi5vl"]
 [ext_resource type="Script" uid="uid://dup0w26awdeoy" path="res://Scenes/Characters/UI/depth_view_viewport.gd" id="18_505g8"]
 [ext_resource type="Texture2D" uid="uid://bmq4pk1f5dal2" path="res://Assets/sprites/UI/Depth_Scale.png" id="19_t8sgv"]
 
@@ -64,6 +65,9 @@ light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_238ym"]
 blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oi5vl"]
 light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_dgq0v"]
@@ -264,6 +268,27 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 scale = Vector2(0.53, 0.53)
 
+[node name="Label" type="Label" parent="Submarine/Camera2D" unique_id=1094923889]
+material = SubResource("CanvasItemMaterial_oi5vl")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -447.0
+offset_top = -239.0
+offset_right = -136.0
+offset_bottom = -170.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 50
+text = "WORLD TEXT"
+script = ExtResource("17_oi5vl")
+
+[node name="Initial_Timer" type="Timer" parent="Submarine/Camera2D/Label" unique_id=1694022184]
+wait_time = 3.0
+
+[node name="Timer2" type="Timer" parent="Submarine/Camera2D/Label" unique_id=2064094982]
+wait_time = 2.0
+
 [node name="Harpoon_Projectile" parent="." unique_id=2121368899 instance=ExtResource("7_72st3")]
 position = Vector2(42, 28)
 
@@ -304,6 +329,9 @@ material = SubResource("CanvasItemMaterial_dgq0v")
 position = Vector2(241, 183)
 scale = Vector2(0.8249449, 0.8249449)
 texture = ExtResource("13_dgq0v")
+
+[connection signal="timeout" from="Submarine/Camera2D/Label/Initial_Timer" to="Submarine/Camera2D/Label" method="_on_timer_timeout"]
+[connection signal="timeout" from="Submarine/Camera2D/Label/Timer2" to="Submarine/Camera2D/Label" method="_on_timer_2_timeout"]
 
 [editable path="Submarine"]
 [editable path="Submarine/Camera2D/Death_Scene/Jumpscare"]

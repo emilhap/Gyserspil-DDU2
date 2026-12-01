@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="1_40c3s"]
 [ext_resource type="Script" uid="uid://bhcw6jupnn3vn" path="res://Scenes/Menus/basic_menu.gd" id="1_l6mi0"]
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_ocnmi"]
-[ext_resource type="Texture2D" uid="uid://c642rputb0s3d" path="res://Assets/sprites/Backgrounds/1292d233-1ea1-4a53-a7b2-a056a671f67c.webp" id="3_c2jew"]
+[ext_resource type="Texture2D" uid="uid://c642rputb0s3d" path="res://Assets/sprites/Backgrounds/Background.webp" id="3_c2jew"]
+
 
 [node name="Play_Menu" type="Node2D" unique_id=1618580303]
 script = ExtResource("1_l6mi0")
