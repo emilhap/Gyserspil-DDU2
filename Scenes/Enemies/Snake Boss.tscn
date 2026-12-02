@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://yh5crwd21elv" path="res://Assets/sprites/Big Snake Boss/Big Invis Head.PNG" id="2_kk6g6"]
 [ext_resource type="Texture2D" uid="uid://cscqu7cc5xayg" path="res://Assets/sprites/Big Snake Boss/Big Invis Body.PNG" id="3_pibar"]
 [ext_resource type="Texture2D" uid="uid://bluxnyaj8schk" path="res://Assets/sprites/Big Snake Boss/Big Invis Body 2.PNG" id="4_wfab0"]
+[ext_resource type="Texture2D" uid="uid://c2m5tkpgd812q" path="res://Assets/sprites/Big Snake Boss/Big Invis Tale.PNG" id="5_pibar"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
 animations = [{
@@ -47,9 +48,16 @@ animations = [{
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yf5fn"]
 points = PackedVector2Array(-3.65, -4.5, -7, -5.15, -9.75, -5.65, -8.5, -4.8, -8.5, -4.25, -9, -3.9, -11, -4, -13.5, -5, -15.75, -5.3, -14.25, -4.5, -14.3, -4, -15, -3.5, -17, -3.75, -20, -5, -21.5, -5.25, -20.5, -4.75, -20, -4, -20.5, -3.5, -22, -3.4, -24.5, -4.2, -25, -4.1, -24.5, -4, -24.15, -3.5, -25, -3, -26.35, -3.25, -26.35, 4.25, -24.5, 4.5, -24.25, 4.75, -25.25, 5.25, -24, 5.25, -22, 5, -20, 4.6, -17, 4.75, -17.75, 5.35, -16, 5.25, -14, 4.9, -11, 5, -9, 5.5, -3.65, 5.75)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfab0"]
+atlas = ExtResource("5_pibar")
+region = Rect2(0, 0, 2172, 724)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_d0u6y"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfab0")
+}],
 "loop": 1,
 "name": &"default",
 "speed": 100.0
@@ -79,6 +87,7 @@ sprite_frames = SubResource("SpriteFrames_57qmd")
 flip_h = true
 
 [node name="Hurtbox" type="Area2D" parent="Head" unique_id=2138564356]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=1713326325]
 position = Vector2(-3, 0)
@@ -86,6 +95,7 @@ rotation = -4.712389
 shape = SubResource("ConvexPolygonShape2D_4sk0q")
 
 [node name="Head Shape" type="CollisionShape2D" parent="Head" unique_id=250608896]
+visible = false
 position = Vector2(-3, 0)
 rotation = 1.5707964
 shape = SubResource("ConvexPolygonShape2D_4sk0q")
@@ -93,6 +103,7 @@ shape = SubResource("ConvexPolygonShape2D_4sk0q")
 [node name="Tail" type="Node2D" parent="." unique_id=1727090565]
 
 [node name="PinJoint2D" type="PinJoint2D" parent="Tail" unique_id=2016877068]
+visible = false
 position = Vector2(-11, 0)
 node_a = NodePath("../../Head")
 node_b = NodePath("../Tail Segment 1")
@@ -114,14 +125,17 @@ sprite_frames = SubResource("SpriteFrames_yf5fn")
 flip_h = true
 
 [node name="Hurtbox" type="Area2D" parent="Tail/Tail Segment 1" unique_id=2102452276]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tail/Tail Segment 1/Hurtbox" unique_id=1969078659]
 shape = SubResource("ConvexPolygonShape2D_g4v7s")
 
 [node name="Tale Segment 1 Shape" type="CollisionShape2D" parent="Tail/Tail Segment 1" unique_id=750986727]
+visible = false
 shape = SubResource("ConvexPolygonShape2D_g4v7s")
 
 [node name="PinJoint2D2" type="PinJoint2D" parent="Tail" unique_id=1766851693]
+visible = false
 position = Vector2(-38, 0)
 node_a = NodePath("../Tail Segment 1")
 node_b = NodePath("../Tail Segment 2")
@@ -146,6 +160,7 @@ flip_h = true
 visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tail/Tail Segment 2/Hurtbox" unique_id=1849361930]
+visible = false
 shape = SubResource("ConvexPolygonShape2D_yf5fn")
 
 [node name="Tale Segment 2 Shape" type="CollisionShape2D" parent="Tail/Tail Segment 2" unique_id=1970767425]
@@ -159,6 +174,7 @@ collision_mask = 3
 gravity_scale = 0.0
 
 [node name="Hurtbox" type="Area2D" parent="Tail/Tail Segment Final" unique_id=1879259850]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tail/Tail Segment Final/Hurtbox" unique_id=681605788]
 visible = false
@@ -169,8 +185,8 @@ visible = false
 shape = SubResource("ConvexPolygonShape2D_yf5fn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Tail/Tail Segment Final" unique_id=54506683]
-position = Vector2(-45.5, 0)
-scale = Vector2(0.02, 0.02)
+position = Vector2(-38.85, 1.69)
+scale = Vector2(0.014624477, 0.014624477)
 sprite_frames = SubResource("SpriteFrames_d0u6y")
 frame_progress = 0.6089778
 flip_h = true
