@@ -11,7 +11,7 @@ size = Vector2(34, 13)
 z_index = 20
 z_as_relative = false
 script = ExtResource("1_o1vag")
-damage = 1.0
+damage = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1030867747]
 position = Vector2(7.9999995, 0)

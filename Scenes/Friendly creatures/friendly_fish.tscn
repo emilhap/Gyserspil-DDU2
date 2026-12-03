@@ -15,7 +15,7 @@ scale = Vector2(0.05297364, 0.05297364)
 texture = ExtResource("2_lmd5m")
 
 [node name="Timer" type="Timer" parent="." unique_id=1672317570]
-wait_time = 3.0
+wait_time = 10.0
 
 [node name="Right_area" type="Area2D" parent="." unique_id=1325990697]
 collision_layer = 3
@@ -33,5 +33,6 @@ collision_mask = 3
 position = Vector2(30, 0)
 shape = SubResource("RectangleShape2D_g4v7s")
 
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="Right_area" to="." method="_on_right_area_body_entered"]
 [connection signal="body_entered" from="Left_area" to="." method="_on_left_area_body_entered"]

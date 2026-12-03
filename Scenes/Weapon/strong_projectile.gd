@@ -3,8 +3,8 @@ extends Area2D
 @onready var point: Node2D = $Point
 
 @export var damage: float
+@export var SPEED = 10
 
-const SPEED = 10
 var velocity: Vector2
 
 func _ready() -> void:

@@ -6,6 +6,8 @@
 [node name="Harpoon_Projectile" type="Area2D" unique_id=2121368899 groups=["player_weapon"]]
 scale = Vector2(0.6800014, 0.6800014)
 script = ExtResource("1_uhd0u")
+SPEED = 700.0
+damage = 3
 
 [node name="HarpoonShot" type="Sprite2D" parent="." unique_id=1648900266]
 position = Vector2(23.605, 0.175)

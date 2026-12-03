@@ -101,10 +101,14 @@ func die():
 	
 func hurt(damage):
 	health -= damage
+	health = clamp(health, -1, max_health)
 	sprite_2d.update_sprite()
 	if health <= 0:
 		die()
-
+func heal(healing):
+	health += healing
+	health = clamp(health, -1, max_health)
+	sprite_2d.update_sprite()
 
 func _process(delta: float) -> void:
 	if sprite_2d.flip_h:

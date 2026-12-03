@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8dmhrau7ig2y"]
 
 [ext_resource type="Script" uid="uid://b5dpe5kxqal1m" path="res://Scenes/Enemies/Evil Jellyfish.gd" id="1_rke7u"]
+[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="2_724dr"]
 [ext_resource type="Texture2D" uid="uid://wn1keh8tiqnq" path="res://Assets/sprites/Enemies/Jellyfish spritesheet.png" id="2_rke7u"]
 [ext_resource type="PackedScene" uid="uid://c0owvwyak4b0m" path="res://Scenes/Enemies/hurtbox.tscn" id="3_n6vec"]
 
@@ -396,6 +397,8 @@ scale_max = 0.099999994
 
 [node name="Evil Jellyfish" type="CharacterBody2D" unique_id=1890585363 groups=["enemy"]]
 script = ExtResource("1_rke7u")
+jumpscare_enabled = true
+video = ExtResource("2_724dr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050064090]
 position = Vector2(-75, -11.000001)
