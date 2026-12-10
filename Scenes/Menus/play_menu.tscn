@@ -3,8 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="1_40c3s"]
 [ext_resource type="Script" uid="uid://bhcw6jupnn3vn" path="res://Scenes/Menus/basic_menu.gd" id="1_l6mi0"]
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_ocnmi"]
-[ext_resource type="Texture2D" uid="uid://c642rputb0s3d" path="res://Assets/sprites/Backgrounds/Background.webp" id="3_c2jew"]
-
+[ext_resource type="PackedScene" uid="uid://bjsla3v02bsmi" path="res://Scenes/Menus/background.tscn" id="4_l6mi0"]
 
 [node name="Play_Menu" type="Node2D" unique_id=1618580303]
 script = ExtResource("1_l6mi0")
@@ -15,16 +14,11 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="TextureRect" type="TextureRect" parent="Control" unique_id=356205257]
-modulate = Color(0.6158285, 0.6158285, 0.6158285, 1)
-z_index = -1
-layout_mode = 0
-offset_right = 800.0
-offset_bottom = 450.0
-scale = Vector2(2.429033, 2.429033)
-texture = ExtResource("3_c2jew")
+[node name="Background" parent="Control" unique_id=1833542871 instance=ExtResource("4_l6mi0")]
+layout_mode = 1
 
 [node name="GridContainer" type="GridContainer" parent="Control" unique_id=1554449772]
+modulate = Color(0.49747366, 0.49747366, 0.49747366, 1)
 layout_mode = 0
 offset_left = 446.0
 offset_top = 649.0
@@ -74,6 +68,7 @@ text = "Scene 7
 scene_path = "res://Scenes/Worlds/World_7.tscn"
 
 [node name="Back_Button" parent="Control" unique_id=1691536535 instance=ExtResource("2_ocnmi")]
+modulate = Color(0.49747366, 0.49747366, 0.49747366, 1)
 layout_mode = 0
 offset_left = 1745.0
 offset_top = 964.0
@@ -81,6 +76,7 @@ offset_right = 1901.0
 offset_bottom = 1060.0
 
 [node name="Label" type="Label" parent="Control" unique_id=1758254121]
+modulate = Color(0.5069202, 0.5069202, 0.5069202, 1)
 layout_mode = 0
 offset_left = 89.0
 offset_top = 433.0
@@ -90,6 +86,7 @@ theme_override_font_sizes/font_size = 118
 text = "... or choose a specific chapter"
 
 [node name="Test_World_Button" parent="Control" unique_id=1504445584 instance=ExtResource("1_40c3s")]
+modulate = Color(0.49747366, 0.49747366, 0.49747366, 1)
 layout_mode = 0
 offset_left = 6.0
 offset_top = 951.0
@@ -99,6 +96,7 @@ text = "Test world"
 scene_path = "res://Scenes/Worlds/test_world.tscn"
 
 [node name="Button" parent="." unique_id=1553793506 instance=ExtResource("1_40c3s")]
+modulate = Color(0.49747366, 0.49747366, 0.49747366, 1)
 offset_left = 519.0
 offset_top = 190.0
 offset_right = 1421.0

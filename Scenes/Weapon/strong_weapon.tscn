@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://osqxa7qsmo6w" path="res://Assets/sprites/Weapons/Strong_Weapon.PNG" id="2_k7wvw"]
 
 [node name="Strong_Weapon" type="Node2D" unique_id=905248598]
+z_as_relative = false
 script = ExtResource("1_4nr2c")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=678143139]

@@ -203,7 +203,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 12.0
 }]
 
 [node name="Seaweed" type="AnimatedSprite2D" unique_id=326153196]
@@ -211,4 +211,4 @@ z_index = -1
 scale = Vector2(0.083, 0.083)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
-frame_progress = 0.5838716
+frame_progress = 0.6679644

@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://by3k7n46ti0k8" path="res://Scenes/Weapon/line_2d.gd" id="2_0cs6t"]
 [ext_resource type="PackedScene" uid="uid://bog4exy7kxcdo" path="res://Scenes/Characters/submarine.tscn" id="3_lp0qx"]
 [ext_resource type="AudioStream" uid="uid://bs3nntu3v1ywg" path="res://Assets/sounds/Jumpscares/Analog horror rawr 3.mp3" id="3_oi5vl"]
-[ext_resource type="Texture2D" uid="uid://b1fg28t2kqb4b" path="res://Assets/sprites/Weapons/Harpoon_gun.PNG" id="4_svn7g"]
 [ext_resource type="Texture2D" uid="uid://c2phx5jr4fnai" path="res://Assets/lighting/Spotlight.png" id="4_yxvpf"]
 [ext_resource type="Texture2D" uid="uid://bbxjdpl87f55e" path="res://Assets/lighting/Light_Round.png" id="5_ovpen"]
 [ext_resource type="Texture2D" uid="uid://ju2skjuoidqf" path="res://Assets/lighting/Light_Round_Forward.png" id="6_ls85b"]
@@ -91,10 +90,15 @@ audio = ExtResource("3_oi5vl")
 [node name="HarpoonGunSprite" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="0" unique_id=640965662]
 position = Vector2(3.515, 0.375)
 scale = Vector2(0.02405631, 0.02405631)
-texture = ExtResource("4_svn7g")
 
 [node name="Nozzle" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="1" unique_id=1528635267]
-position = Vector2(13.775, 1.845)
+position = Vector2(-2.53, 1.845)
+
+[node name="CollisionShape2D" parent="Submarine/Sprite/Harpoon/Block_Detecter" parent_id_path=PackedInt32Array(1700998944, 1879963393) index="0" unique_id=992594314]
+position = Vector2(40.04, 1.2399998)
+
+[node name="Point" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="4" unique_id=1280368756]
+position = Vector2(25.05, 1.695)
 
 [node name="Light_Joint" parent="Submarine/Sprite" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="2" unique_id=1613880587 instance=ExtResource("10_k02ev")]
 position = Vector2(716.462, 147.08408)
@@ -275,29 +279,29 @@ offset_bottom = 1080.0
 scale = Vector2(0.53, 0.53)
 volume_db = -80.0
 
-[node name="Label" type="Label" parent="Submarine/Camera2D" unique_id=1094923889]
+[node name="World_Text" type="Label" parent="Submarine/Camera2D" unique_id=1094923889]
 material = SubResource("CanvasItemMaterial_oi5vl")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -447.0
-offset_top = -239.0
-offset_right = -136.0
-offset_bottom = -170.0
+offset_left = -377.0
+offset_top = -244.0
+offset_right = -66.0
+offset_bottom = -175.0
 grow_horizontal = 2
 scale = Vector2(0.5, 0.5)
 theme_override_font_sizes/font_size = 50
 text = "WORLD TEXT"
 script = ExtResource("17_oi5vl")
 
-[node name="Initial_Timer" type="Timer" parent="Submarine/Camera2D/Label" unique_id=1694022184]
+[node name="Initial_Timer" type="Timer" parent="Submarine/Camera2D/World_Text" unique_id=1694022184]
 wait_time = 3.0
 
-[node name="Timer2" type="Timer" parent="Submarine/Camera2D/Label" unique_id=2064094982]
+[node name="Timer2" type="Timer" parent="Submarine/Camera2D/World_Text" unique_id=2064094982]
 wait_time = 2.0
 
 [node name="Harpoon_Projectile" parent="." unique_id=2121368899 instance=ExtResource("7_72st3")]
-position = Vector2(42, 28)
+position = Vector2(6, 29.135)
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1675944772]
 z_index = -1
@@ -337,8 +341,8 @@ position = Vector2(241, 183)
 scale = Vector2(0.8249449, 0.8249449)
 texture = ExtResource("13_dgq0v")
 
-[connection signal="timeout" from="Submarine/Camera2D/Label/Initial_Timer" to="Submarine/Camera2D/Label" method="_on_timer_timeout"]
-[connection signal="timeout" from="Submarine/Camera2D/Label/Timer2" to="Submarine/Camera2D/Label" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Submarine/Camera2D/World_Text/Initial_Timer" to="Submarine/Camera2D/World_Text" method="_on_timer_timeout"]
+[connection signal="timeout" from="Submarine/Camera2D/World_Text/Timer2" to="Submarine/Camera2D/World_Text" method="_on_timer_2_timeout"]
 
 [editable path="Submarine"]
 [editable path="Submarine/Camera2D/Death_Scene/Jumpscare"]

@@ -687,7 +687,7 @@ sources/0 = SubResource("TileSetAtlasSource_dyk4i")
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sne1y"]
 light_mode = 1
 
-[node name="World_Template" type="Node2D" unique_id=1945608389]
+[node name="World" type="Node2D" unique_id=1945608389 groups=["world"]]
 script = ExtResource("1_jxhgq")
 weapon = true
 
@@ -730,9 +730,10 @@ position = Vector2(-10, 20)
 [node name="ColorRect" type="ColorRect" parent="." unique_id=954208907]
 z_index = 100
 material = SubResource("CanvasItemMaterial_sne1y")
-offset_left = -2782.0
-offset_top = -1040.0
-offset_right = 4275.0
-offset_bottom = 3206.0
+offset_left = -1643.0
+offset_top = -943.0
+offset_right = -599.0
+offset_bottom = -330.0
+pivot_offset = Vector2(520, 305)
 color = Color(0, 0, 0, 0)
 script = ExtResource("6_fvkg8")

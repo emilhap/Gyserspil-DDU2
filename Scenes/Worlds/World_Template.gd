@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var player_spawn_point: Node2D = $Player_Spawn_Point
 
+@export var world_text:String
 @export var weapon: bool = false
 @export var strong: bool = false
 const SUBMARINE_SET = preload("res://Scenes/Characters/submarine_set.tscn")
