@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://by3k7n46ti0k8" path="res://Scenes/Weapon/line_2d.gd" id="2_0cs6t"]
 [ext_resource type="PackedScene" uid="uid://bog4exy7kxcdo" path="res://Scenes/Characters/submarine.tscn" id="3_lp0qx"]
 [ext_resource type="AudioStream" uid="uid://bs3nntu3v1ywg" path="res://Assets/sounds/Jumpscares/Analog horror rawr 3.mp3" id="3_oi5vl"]
+[ext_resource type="Texture2D" uid="uid://b1fg28t2kqb4b" path="res://Assets/sprites/Weapons/Harpoon_gun.PNG" id="4_svn7g"]
 [ext_resource type="Texture2D" uid="uid://c2phx5jr4fnai" path="res://Assets/lighting/Spotlight.png" id="4_yxvpf"]
 [ext_resource type="Texture2D" uid="uid://bbxjdpl87f55e" path="res://Assets/lighting/Light_Round.png" id="5_ovpen"]
 [ext_resource type="Texture2D" uid="uid://ju2skjuoidqf" path="res://Assets/lighting/Light_Round_Forward.png" id="6_ls85b"]
@@ -87,8 +88,13 @@ weapon = true
 video = ExtResource("16_oi5vl")
 audio = ExtResource("3_oi5vl")
 
+[node name="HarpoonGunSprite" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="0" unique_id=640965662]
+position = Vector2(3.515, 0.375)
+scale = Vector2(0.02405631, 0.02405631)
+texture = ExtResource("4_svn7g")
+
 [node name="Nozzle" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="1" unique_id=1528635267]
-position = Vector2(23.04, 0.23999988)
+position = Vector2(13.775, 1.845)
 
 [node name="Light_Joint" parent="Submarine/Sprite" parent_id_path=PackedInt32Array(1700998944, 1851557649) index="2" unique_id=1613880587 instance=ExtResource("10_k02ev")]
 position = Vector2(716.462, 147.08408)

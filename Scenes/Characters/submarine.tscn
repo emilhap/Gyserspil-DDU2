@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b8hy6pqigj82t" path="res://Scenes/Characters/submarine.gd" id="1_74qfh"]
 [ext_resource type="Texture2D" uid="uid://b0qucbjox5fyl" path="res://Assets/sprites/Submarine/Submarine_1.png" id="2_3h5xc"]
 [ext_resource type="Script" uid="uid://bxpjw2jwcb0lv" path="res://Scenes/Characters/sprite.gd" id="3_tfclw"]
-[ext_resource type="Texture2D" uid="uid://bcknmnbbsd12e" path="res://Assets/sprites/Harpoon_gun.png" id="3_tq48s"]
+[ext_resource type="Texture2D" uid="uid://b1fg28t2kqb4b" path="res://Assets/sprites/Weapons/Harpoon_gun.png" id="3_tq48s"]
 [ext_resource type="Texture2D" uid="uid://36ee05854pht" path="res://Assets/sprites/Particles/Bubble_Particle.png" id="4_hpqeg"]
 [ext_resource type="PackedScene" uid="uid://o01annccn0te" path="res://Scenes/Miscellaneous/mouse_seeking_joint.tscn" id="4_j34yb"]
 
@@ -44,13 +44,13 @@ scale = Vector2(13.88896, 13.88896)
 
 [node name="HarpoonGunSprite" type="Sprite2D" parent="Sprite/Harpoon" unique_id=640965662]
 z_index = 1
-position = Vector2(10.242, -0.163)
-scale = Vector2(0.21670967, 0.21670967)
+position = Vector2(2.04, 0.23999989)
+scale = Vector2(0.014797081, 0.014797081)
 texture = ExtResource("3_tq48s")
 
 [node name="Nozzle" type="Node2D" parent="Sprite/Harpoon" unique_id=1528635267]
 z_index = 1
-position = Vector2(10.242, -0.163)
+position = Vector2(0.03999996, 1.2399999)
 scale = Vector2(0.48999876, 0.48999876)
 
 [node name="Timer" type="Timer" parent="Sprite/Harpoon" unique_id=1916447045]

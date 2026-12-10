@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c43u7hux07k2n"
-path="res://.godot/imported/Strong_Gun.png-9d1776d4f501572bdaf23d7454ddc1a2.ctex"
+uid="uid://b1fg28t2kqb4b"
+path="res://.godot/imported/Harpoon_gun.PNG-93cbf3a188b0f9d2d2cb92526a1e47b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Strong_Gun.png"
-dest_files=["res://.godot/imported/Strong_Gun.png-9d1776d4f501572bdaf23d7454ddc1a2.ctex"]
+source_file="res://Assets/sprites/Weapons/Harpoon_gun.PNG"
+dest_files=["res://.godot/imported/Harpoon_gun.PNG-93cbf3a188b0f9d2d2cb92526a1e47b1.ctex"]
 
 [params]
 

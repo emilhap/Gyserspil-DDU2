@@ -132,10 +132,7 @@ func _physics_process(delta: float) -> void:
 		# Harpunens rotation ændres, så man kan sigte
 		if harpoon_ammo == true:
 			harpoon_projectile.captured = true
-			# Projektilets position og rotation opdateres til at matche
-			# harpunen og rotationen
-			harpoon_projectile.global_position = nozzle.global_position
-			harpoon_projectile.global_rotation = harpoon.global_rotation
+			
 		if harpoon_projectile.seeking == true:
 			# Projektilet "trækkes" tilbage mod spilleren:
 			harpoon_projectile.velocity = PROJECTILE_SPEED*1.5*harpoon_projectile.global_position.direction_to(nozzle.global_position)

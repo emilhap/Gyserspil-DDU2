@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://b8c6kxj1jg4p7"]
 
 [ext_resource type="Script" uid="uid://buaxyuuolrxwx" path="res://Scenes/Weapon/strong_weapon.gd" id="1_4nr2c"]
-[ext_resource type="Texture2D" uid="uid://c43u7hux07k2n" path="res://Assets/sprites/Strong_Gun.png" id="2_k7wvw"]
+[ext_resource type="Texture2D" uid="uid://osqxa7qsmo6w" path="res://Assets/sprites/Weapons/Strong_Weapon.PNG" id="2_k7wvw"]
 
 [node name="Strong_Weapon" type="Node2D" unique_id=905248598]
 script = ExtResource("1_4nr2c")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=678143139]
-position = Vector2(188, 2)
+position = Vector2(352.00876, 49.008766)
+scale = Vector2(0.36426637, 0.36426637)
 texture = ExtResource("2_k7wvw")
 
 [node name="Nozzle" type="Node2D" parent="." unique_id=175007221]
-position = Vector2(72, 0)
+position = Vector2(596, 27)
 
 [node name="Timer" type="Timer" parent="." unique_id=100858401]
 wait_time = 0.2
