@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ckhdkyv5wgjr0" path="res://Scenes/Menus/Buttons/Quit_Button.tscn" id="3_aur2u"]
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="3_penys"]
 [ext_resource type="PackedScene" uid="uid://bjsla3v02bsmi" path="res://Scenes/Menus/background.tscn" id="5_5wi6m"]
+[ext_resource type="FontFile" uid="uid://rbb6fqqfvmso" path="res://Assets/fonts/Existence-Font/Existence.ttf" id="6_chkef"]
 
 [node name="Main Menu" type="Node2D" unique_id=94709701]
 script = ExtResource("1_pha2q")
@@ -22,10 +23,10 @@ layout_mode = 1
 modulate = Color(0.641934, 0.641934, 0.641934, 1)
 layout_mode = 1
 anchors_preset = -1
-offset_left = 455.0
-offset_top = 297.0
-offset_right = 739.0
-offset_bottom = 699.0
+offset_left = 395.0
+offset_top = 325.0
+offset_right = 683.0
+offset_bottom = 727.0
 theme_override_constants/separation = 15
 
 [node name="Button" parent="Control/VBoxContainer" unique_id=1652774901 instance=ExtResource("3_penys")]
@@ -51,3 +52,13 @@ offset_top = 935.0
 offset_right = 1906.0
 offset_bottom = 1059.0
 theme = ExtResource("3_5wi6m")
+
+[node name="Title" type="Label" parent="." unique_id=1833758464]
+modulate = Color(0.23242396, 0.51270413, 0.56374776, 1)
+offset_left = 193.0
+offset_top = 130.0
+offset_right = 1035.0
+offset_bottom = 251.0
+theme_override_fonts/font = ExtResource("6_chkef")
+theme_override_font_sizes/font_size = 128
+text = "Into The Maelstrom"

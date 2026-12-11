@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var player_spawn_point: Node2D = $Player_Spawn_Point
+@onready var menu_music: AudioStreamPlayer2D = %Menu_Music
 
 @export var world_text:String
 @export var weapon: bool = false
@@ -12,6 +13,8 @@ const STRONG_SUBMARINE_SET = preload("uid://bbv7r7sy1oe00")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	AudioManager.menu_music_stop()
 	if !strong:
 		var player = SUBMARINE_SET.instantiate()
 		add_child(player)

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bhcw6jupnn3vn" path="res://Scenes/Menus/basic_menu.gd" id="1_l6mi0"]
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_ocnmi"]
 [ext_resource type="PackedScene" uid="uid://bjsla3v02bsmi" path="res://Scenes/Menus/background.tscn" id="4_l6mi0"]
+[ext_resource type="FontFile" uid="uid://b5v62d2xvhmmy" path="res://Assets/fonts/mystic-gate-font/MysticGate-0WnMP.ttf" id="5_4ytoq"]
 
 [node name="Play_Menu" type="Node2D" unique_id=1618580303]
 script = ExtResource("1_l6mi0")
@@ -82,6 +83,7 @@ offset_left = 89.0
 offset_top = 433.0
 offset_right = 1945.0
 offset_bottom = 608.0
+theme_override_fonts/font = ExtResource("5_4ytoq")
 theme_override_font_sizes/font_size = 118
 text = "... or choose a specific chapter"
 
