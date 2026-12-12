@@ -20,6 +20,10 @@ boot_splash/image="uid://dfbrstm5kq5kw"
 config/icon="res://icon.svg"
 boot_splash/minimum_display_time=1000
 
+[autoload]
+
+AudioManager="*uid://yiwas08ruqem"
+
 [display]
 
 window/size/viewport_width=1920

@@ -1,5 +1,7 @@
 extends Area2D
 
+@onready var nozzle: Node2D = $"../Submarine/Sprite/Harpoon/Nozzle"
+@onready var harpoon: Node2D = $"../Submarine/Sprite/Harpoon"
 
 var velocity: Vector2
 var captured: bool = true
@@ -18,6 +20,11 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if !captured:
 		position += velocity/60
+	else:
+		# Projektilets position og rotation opdateres til at matche
+		# harpunen og rotationen
+		global_position = nozzle.global_position
+		global_rotation = harpoon.global_rotation
 
 
 func _on_body_entered(body: Node2D) -> void:

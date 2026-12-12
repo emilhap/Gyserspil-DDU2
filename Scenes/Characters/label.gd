@@ -4,6 +4,7 @@ extends Label
 @onready var initial_timer: Timer = $Initial_Timer
 @onready var timer_2: Timer = $Timer2
 
+
 var clear = false
 var appearing = true
 
@@ -11,7 +12,7 @@ var appearing = true
 func _ready() -> void:
 	initial_timer.start()
 	modulate.a = 0
-	text = submarine.world_text
+	text = get_tree().get_first_node_in_group("world").world_text
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

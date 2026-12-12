@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c43u7hux07k2n"
-path="res://.godot/imported/Strong_Gun.png-9d1776d4f501572bdaf23d7454ddc1a2.ctex"
+uid="uid://qixn1cygpksd"
+path="res://.godot/imported/Iris.PNG-916ecbb14c23e725cd944a9c07014d79.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Strong_Gun.png"
-dest_files=["res://.godot/imported/Strong_Gun.png-9d1776d4f501572bdaf23d7454ddc1a2.ctex"]
+source_file="res://Assets/sprites/Backgrounds/Iris.PNG"
+dest_files=["res://.godot/imported/Iris.PNG-916ecbb14c23e725cd944a9c07014d79.ctex"]
 
 [params]
 

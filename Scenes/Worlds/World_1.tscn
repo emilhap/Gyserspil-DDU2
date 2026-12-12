@@ -8,7 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://cymuqdfbcbqn5" path="res://Scenes/Background objects/seaweed.tscn" id="6_j6g2c"]
 [ext_resource type="PackedScene" uid="uid://um7lw6tqa3s8" path="res://Scenes/Interactables/healing_item.tscn" id="7_1w84w"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1w84w"]
+light_mode = 1
+
 [node name="World_1" unique_id=1945608389 instance=ExtResource("1_6q4xg")]
+world_text = "The Twilight Zone"
 
 [node name="DirectionalLight2D" parent="." index="0" unique_id=394503654]
 energy = 1.0
@@ -23,6 +27,7 @@ position = Vector2(-889, 2469)
 position = Vector2(-1706, 11)
 
 [node name="Label" type="Label" parent="." index="5" unique_id=313090863]
+material = SubResource("CanvasItemMaterial_1w84w")
 offset_left = -1461.0
 offset_right = -1421.0
 offset_bottom = 23.0
@@ -31,6 +36,7 @@ text = "Use WASD to move
 [Esc] to return to main menu"
 
 [node name="Label2" type="Label" parent="." index="6" unique_id=1742063374]
+material = SubResource("CanvasItemMaterial_1w84w")
 offset_left = -1353.0
 offset_top = 104.0
 offset_right = -1109.0
@@ -38,6 +44,7 @@ offset_bottom = 127.0
 text = "Move the cursor to look around"
 
 [node name="Label3" type="Label" parent="." index="7" unique_id=575578528]
+material = SubResource("CanvasItemMaterial_1w84w")
 offset_left = -917.0
 offset_top = 116.0
 offset_right = -673.0
@@ -45,6 +52,7 @@ offset_bottom = 139.0
 text = "Left click to shoot or retract your harpoon"
 
 [node name="Label4" type="Label" parent="." index="8" unique_id=1494014056]
+material = SubResource("CanvasItemMaterial_1w84w")
 offset_left = -478.0
 offset_top = 116.0
 offset_right = -234.0

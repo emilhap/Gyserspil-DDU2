@@ -1,5 +1,8 @@
 extends Node2D
 
+@onready var sprite: Sprite2D = $".."
+
+@onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var nozzle: Node2D = $Nozzle
 @onready var timer: Timer = $Timer
 
@@ -19,6 +22,23 @@ func shoot():
 func _process(delta: float) -> void:
 	look_at(get_global_mouse_position())
 	shoot()
+	
+	if sprite.flip_h:
+		z_index = sprite.z_index - 1
+	else:
+		z_index = sprite.z_index + 1
+	
+	if cos(global_rotation) < 0:
+		sprite_2d.flip_v = true
+		sprite_2d.position.y = -abs(sprite_2d.position.y)
+		nozzle.position.y = -abs(nozzle.position.y)
+		
+	else:
+		sprite_2d.flip_v = false
+		sprite_2d.position.y = abs(sprite_2d.position.y)
+		nozzle.position.y = abs(nozzle.position.y)
+	
+	
 	if get_parent() is Node2D:
 		if get_parent().flip_h:
 			position.x = -abs(position.x)
