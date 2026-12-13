@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	if timer_until_swtich_in_attack < 0:
 		attack_needed = true
 	if attack_needed == true:
-		attack_pattern = rng.randi_range(0, 1)
+		attack_pattern = rng.randi_range(2, 2)
 		#Timer
 		timer_until_swtich_in_attack = rng.randf_range(attack_pattern_timer_min, attack_pattern_timer_max)
 		attack_needed = false

@@ -13,14 +13,11 @@ var target: CharacterBody2D = null
  
 @export var stunnable = true
 
-
-
-
 @export var trackable = true
 
 
 @export_group("Health and damage")
-@export var health:float = 10
+@export var health:float = 1
 @export var damage = 1
 
 @export_group("Movement")
