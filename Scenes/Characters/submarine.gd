@@ -65,7 +65,7 @@ var blocked = false
 # - hvorvidt spilleren blokeres fra at skyde (bodies i gruppen 'environment')
 
 # Lyd og video til et jumpscare:
-@export var video: VideoStreamTheora
+var video: VideoStreamTheora
 @export var audio: AudioStream
 @export var jumpscare_enabled = true
 
@@ -81,8 +81,6 @@ var max_rotation = 0.2
 
 func _ready() -> void:
 	health = max_health
-	video_stream_player.stream = video
-	audio_stream_player_2d.stream = audio
 
 func die():
 	if !dead:
@@ -99,12 +97,18 @@ func die():
 		hp_indicator.visible = false
 		ui.visible = false
 	
-func hurt(damage):
+func hurt(damage, jumpscare_video, jumpscare_audio):
 	health -= damage
 	health = clamp(health, -1, max_health)
 	sprite_2d.update_sprite()
+	if !dead:
+		video_stream_player.stream = jumpscare_video
+		if jumpscare_audio:
+			audio_stream_player_2d.stream = jumpscare_audio
+	
 	if health <= 0:
 		die()
+	
 func heal(healing):
 	health += healing
 	health = clamp(health, -1, max_health)

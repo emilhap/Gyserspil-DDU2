@@ -62,7 +62,7 @@ offset_bottom = 139.0
 text = "Right click to aim"
 
 [node name="Evil Jellyfish" parent="." index="9" unique_id=1954742362 instance=ExtResource("2_gdnug")]
-position = Vector2(573, 346)
+position = Vector2(180, 276.99997)
 rotation = -2.2703216
 
 [node name="Evil Jellyfish2" parent="." index="10" unique_id=1720525802 instance=ExtResource("2_gdnug")]

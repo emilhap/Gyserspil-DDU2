@@ -92,6 +92,7 @@ sprite_frames = SubResource("SpriteFrames_57qmd")
 flip_h = true
 
 [node name="Hurtbox" type="Area2D" parent="Head" unique_id=2138564356]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=1713326325]
 position = Vector2(-3, 0)
@@ -99,6 +100,7 @@ rotation = -4.712389
 shape = SubResource("ConvexPolygonShape2D_4sk0q")
 
 [node name="Head Shape" type="CollisionShape2D" parent="Head" unique_id=250608896]
+visible = false
 position = Vector2(-3, 0)
 rotation = 1.5707964
 shape = SubResource("ConvexPolygonShape2D_4sk0q")
@@ -127,11 +129,13 @@ sprite_frames = SubResource("SpriteFrames_yf5fn")
 flip_h = true
 
 [node name="Hurtbox" type="Area2D" parent="Tail/Tail Segment 1" unique_id=2102452276]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tail/Tail Segment 1/Hurtbox" unique_id=1969078659]
 shape = SubResource("ConvexPolygonShape2D_g4v7s")
 
 [node name="Tale Segment 1 Shape" type="CollisionShape2D" parent="Tail/Tail Segment 1" unique_id=750986727]
+visible = false
 shape = SubResource("ConvexPolygonShape2D_g4v7s")
 
 [node name="PinJoint2D2" type="PinJoint2D" parent="Tail" unique_id=1766851693]
@@ -156,11 +160,14 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 flip_h = true
 
 [node name="Hurtbox" type="Area2D" parent="Tail/Tail Segment 2" unique_id=1965714939]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tail/Tail Segment 2/Hurtbox" unique_id=1849361930]
+visible = false
 shape = SubResource("ConvexPolygonShape2D_yf5fn")
 
 [node name="Tale Segment 2 Shape" type="CollisionShape2D" parent="Tail/Tail Segment 2" unique_id=1970767425]
+visible = false
 shape = SubResource("ConvexPolygonShape2D_yf5fn")
 
 [node name="Tail Segment Final" type="RigidBody2D" parent="Tail" unique_id=340459726 groups=["boss_segment"]]
@@ -170,6 +177,7 @@ collision_mask = 3
 gravity_scale = 0.0
 
 [node name="Hurtbox" type="Area2D" parent="Tail/Tail Segment Final" unique_id=1879259850]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tail/Tail Segment Final/Hurtbox" unique_id=681605788]
 position = Vector2(-24, 0)
@@ -183,6 +191,7 @@ frame_progress = 1.0
 flip_h = true
 
 [node name="Tale Segment Final Shape" type="CollisionShape2D" parent="Tail/Tail Segment Final" unique_id=2013944709]
+visible = false
 shape = SubResource("ConvexPolygonShape2D_wj45l")
 
 [connection signal="body_entered" from="Head/Hurtbox" to="Head" method="_on_hurtbox_body_entered"]

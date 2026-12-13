@@ -91,7 +91,7 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		body.hurt(damage)
+		body.hurt(damage, video, audio)
 		body.jumpscare_enabled = jumpscare_enabled
 		#velocity -= global_position.direction_to(body.global_position).normalized()*push_velocity
 		just_hurt = 10
