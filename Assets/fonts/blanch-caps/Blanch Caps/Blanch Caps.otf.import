@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bg0hs6ojvvhy4"
-path="res://.godot/imported/Bayone - PERSONAL USE ONLY.otf-b42fde1c94b9479c5d19204b814ac2bb.fontdata"
+uid="uid://c2uvm8snkadyq"
+path="res://.godot/imported/Blanch Caps.otf-0e946e9a55ebd6eafcc985e0b0c5c03c.fontdata"
 
 [deps]
 
-source_file="res://Assets/fonts/Bayone-Font/Bayone - PERSONAL USE ONLY.otf"
-dest_files=["res://.godot/imported/Bayone - PERSONAL USE ONLY.otf-b42fde1c94b9479c5d19204b814ac2bb.fontdata"]
+source_file="res://Assets/fonts/blanch-caps/Blanch Caps/Blanch Caps.otf"
+dest_files=["res://.godot/imported/Blanch Caps.otf-0e946e9a55ebd6eafcc985e0b0c5c03c.fontdata"]
 
 [params]
 

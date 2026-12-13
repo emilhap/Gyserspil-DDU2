@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dr8oiensw2rx4"]
+
+[ext_resource type="FontFile" uid="uid://d2do1rq74x8g2" path="res://Assets/fonts/orbitron-black.ttf" id="1_5v5mn"]
+
+[node name="Title" type="Label" unique_id=1509924995]
+modulate = Color(0.060480542, 0.25517777, 0.33381686, 1)
+offset_left = 119.0
+offset_top = 123.0
+offset_right = 1782.0
+offset_bottom = 251.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("1_5v5mn")
+theme_override_font_sizes/font_size = 128
+text = "BELOW THE SURFACE"

@@ -6,7 +6,9 @@
 [node name="AudioManager" type="Node" unique_id=665143982]
 script = ExtResource("1_g5l3u")
 
-[node name="Menu_Music" type="AudioStreamPlayer2D" parent="." unique_id=1296064789]
+[node name="Menu_Music" type="AudioStreamPlayer" parent="." unique_id=656141135]
 unique_name_in_owner = true
 stream = ExtResource("1_us7t1")
 autoplay = true
+
+[node name="Background_Music" type="AudioStreamPlayer" parent="." unique_id=776970985]

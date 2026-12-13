@@ -4,15 +4,6 @@
 [ext_resource type="Script" uid="uid://begt7hgak75fb" path="res://Scenes/Menus/background.gd" id="1_n6mfn"]
 [ext_resource type="Texture2D" uid="uid://crwboifwu1jbe" path="res://Assets/sprites/Backgrounds/Eye_Background.PNG" id="2_n6mfn"]
 [ext_resource type="Texture2D" uid="uid://qixn1cygpksd" path="res://Assets/sprites/Backgrounds/Iris.PNG" id="3_a17fv"]
-[ext_resource type="Texture2D" uid="uid://36ee05854pht" path="res://Assets/sprites/Particles/Bubble_Particle.png" id="5_a17fv"]
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g4v7s"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(990, 1, 1)
-gravity = Vector3(0, -200, 0)
-scale_min = 0.049999997
-scale_max = 0.099999994
 
 [node name="Background" type="Control" unique_id=1833542871]
 z_index = -1
@@ -58,11 +49,3 @@ offset_left = 1885.9824
 offset_top = 802.26587
 offset_right = 1925.9824
 offset_bottom = 842.26587
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=751510046]
-modulate = Color(0.40392157, 0.40392157, 0.40392157, 0.47058824)
-position = Vector2(990, 1169)
-amount = 60
-texture = ExtResource("5_a17fv")
-lifetime = 4.0
-process_material = SubResource("ParticleProcessMaterial_g4v7s")
