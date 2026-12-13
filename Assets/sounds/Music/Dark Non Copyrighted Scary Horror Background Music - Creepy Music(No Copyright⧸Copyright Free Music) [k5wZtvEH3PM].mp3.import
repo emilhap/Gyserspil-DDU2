@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://3c4t8q8iueqt"
+path="res://.godot/imported/Dark Non Copyrighted Scary Horror Background Music - Creepy Music(No Copyright⧸Copyright Free Music) [k5wZtvEH3PM].mp3-1f75d5c5da148d71994d104a53e013f4.mp3str"
+
+[deps]
+
+source_file="res://Assets/sounds/Music/Dark Non Copyrighted Scary Horror Background Music - Creepy Music(No Copyright⧸Copyright Free Music) [k5wZtvEH3PM].mp3"
+dest_files=["res://.godot/imported/Dark Non Copyrighted Scary Horror Background Music - Creepy Music(No Copyright⧸Copyright Free Music) [k5wZtvEH3PM].mp3-1f75d5c5da148d71994d104a53e013f4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

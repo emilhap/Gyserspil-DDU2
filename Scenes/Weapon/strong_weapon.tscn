@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://buaxyuuolrxwx" path="res://Scenes/Weapon/strong_weapon.gd" id="1_4nr2c"]
 [ext_resource type="Texture2D" uid="uid://osqxa7qsmo6w" path="res://Assets/sprites/Weapons/Strong_Weapon.PNG" id="2_k7wvw"]
+[ext_resource type="AudioStream" uid="uid://j5kxtvioun1i" path="res://Assets/sounds/Laser Sound Effect.mp3" id="3_uy0sg"]
 
 [node name="Strong_Weapon" type="Node2D" unique_id=905248598]
 z_as_relative = false
@@ -17,5 +18,9 @@ position = Vector2(596, 27)
 
 [node name="Timer" type="Timer" parent="." unique_id=100858401]
 wait_time = 0.2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1054201941]
+stream = ExtResource("3_uy0sg")
+volume_db = -20.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

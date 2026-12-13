@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dysn6mufwexaw"
+path="res://.godot/imported/Free Horror Ambience (Dark Project) [svAspF0nxC0].mp3-6108c5c4c39d62130d517ffe090be758.mp3str"
+
+[deps]
+
+source_file="res://Assets/sounds/Music/Free Horror Ambience (Dark Project) [svAspF0nxC0].mp3"
+dest_files=["res://.godot/imported/Free Horror Ambience (Dark Project) [svAspF0nxC0].mp3-6108c5c4c39d62130d517ffe090be758.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

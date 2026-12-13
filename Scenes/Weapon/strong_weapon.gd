@@ -5,10 +5,12 @@ extends Node2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var nozzle: Node2D = $Nozzle
 @onready var timer: Timer = $Timer
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 const STRONG_PROJECTILE = preload("uid://duq5hjruuo8yq")
 var shot = true
 var shooting = false
+
 
 func shoot():
 	if shot and shooting:
@@ -18,6 +20,7 @@ func shoot():
 		get_tree().root.add_child(projectile)
 		shot = false
 		timer.start()
+		audio_stream_player.play()
 
 func _process(delta: float) -> void:
 	look_at(get_global_mouse_position())

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://smfmenohgp1e"
+path="res://.godot/imported/♬ Liminal Space ♬ Horror Background Music (No Copyright) Tension Music Free to Use [uxPKXsIP0SA].mp3-5270a2da5f7249adf65da7a9f00d7fdc.mp3str"
+
+[deps]
+
+source_file="res://Assets/sounds/Music/♬ Liminal Space ♬ Horror Background Music (No Copyright) Tension Music Free to Use [uxPKXsIP0SA].mp3"
+dest_files=["res://.godot/imported/♬ Liminal Space ♬ Horror Background Music (No Copyright) Tension Music Free to Use [uxPKXsIP0SA].mp3-5270a2da5f7249adf65da7a9f00d7fdc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

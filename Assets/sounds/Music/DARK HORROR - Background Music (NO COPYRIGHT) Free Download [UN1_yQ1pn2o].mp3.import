@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cncgi7r4wr64m"
+path="res://.godot/imported/DARK HORROR - Background Music (NO COPYRIGHT) Free Download [UN1_yQ1pn2o].mp3-09da47058764446563e4a1b7765fbe50.mp3str"
+
+[deps]
+
+source_file="res://Assets/sounds/Music/DARK HORROR - Background Music (NO COPYRIGHT) Free Download [UN1_yQ1pn2o].mp3"
+dest_files=["res://.godot/imported/DARK HORROR - Background Music (NO COPYRIGHT) Free Download [UN1_yQ1pn2o].mp3-09da47058764446563e4a1b7765fbe50.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
