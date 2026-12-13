@@ -44,13 +44,13 @@ theme_override_font_sizes/font_size = 128
 text = "Choose a specific scene"
 scene_path = "res://Scenes/Menus/scenes_menu.tscn"
 
-[node name="Back_Button" parent="Control/VBoxContainer" unique_id=1691536535 instance=ExtResource("2_ocnmi")]
-layout_mode = 2
-theme_override_font_sizes/font_size = 128
-scene_path = "res://Scenes/Menus/Main Menu/main_menu.tscn"
-
 [node name="Test_World_Button" parent="Control/VBoxContainer" unique_id=1504445584 instance=ExtResource("1_40c3s")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 128
 text = "Test world"
 scene_path = "res://Scenes/Worlds/test_world.tscn"
+
+[node name="Back_Button" parent="Control/VBoxContainer" unique_id=1691536535 instance=ExtResource("2_ocnmi")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 128
+scene_path = "res://Scenes/Menus/Main Menu/main_menu.tscn"

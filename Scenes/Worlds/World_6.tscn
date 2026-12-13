@@ -1,8 +1,9 @@
-[gd_scene format=3 uid="uid://ccurytwem45ew"]
+[gd_scene format=3 uid="uid://bk60ufu581mmp"]
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_pf6fa"]
 
 [node name="World_6" unique_id=1945608389 instance=ExtResource("1_pf6fa")]
+world_text = "The Dead Zone"
 
 [node name="Exit" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="2" unique_id=423404460]
 scene_path = "res://Scenes/Worlds/world_7.tscn"

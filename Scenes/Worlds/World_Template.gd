@@ -29,6 +29,7 @@ func _ready() -> void:
 
 func escape():
 	get_tree().change_scene_to_file("res://Scenes/Menus/Main Menu/main_menu.tscn")
+	AudioManager.background_music_stop()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

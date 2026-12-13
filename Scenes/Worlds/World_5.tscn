@@ -3,3 +3,4 @@
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_xu1ph"]
 
 [node name="World_Template" unique_id=1945608389 instance=ExtResource("1_xu1ph")]
+world_text = "The Trenches"

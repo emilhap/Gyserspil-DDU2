@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="2_ru2pl"]
 
 [node name="World_4" unique_id=1945608389 instance=ExtResource("1_ayfys")]
+world_text = "The Abyss"
 
 [node name="CanvasModulate" parent="." index="1" unique_id=1636543883]
 visible = false

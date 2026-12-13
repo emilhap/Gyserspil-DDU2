@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dk6a3s82bmnfq"]
 
 [ext_resource type="Script" uid="uid://dewq0xrrj06oi" path="res://Scenes/Weapon/harpoon_projectile.gd" id="1_uhd0u"]
-[ext_resource type="Texture2D" uid="uid://b3uhdu0c45u83" path="res://Assets/sprites/Weapons/Harpoon_Projectile.png" id="2_yramc"]
+[ext_resource type="Texture2D" uid="uid://ckhhxuytpm0gs" path="res://Assets/sprites/Weapons/Harpoon_Projectile.png" id="2_yramc"]
 
 [node name="Harpoon_Projectile" type="Area2D" unique_id=2121368899 groups=["player_weapon"]]
 scale = Vector2(0.6800014, 0.6800014)
@@ -10,17 +10,18 @@ SPEED = 700.0
 damage = 3
 
 [node name="HarpoonShot" type="Sprite2D" parent="." unique_id=1648900266]
-position = Vector2(20.025356, 0.19215378)
+position = Vector2(32.54503, 0.19215378)
 rotation = 1.5707964
 scale = Vector2(0.057632387, 0.057632387)
 texture = ExtResource("2_yramc")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=229909879]
-position = Vector2(-0.4846382, 0.39615378)
+visible = false
+position = Vector2(12.035035, 0.39615378)
 scale = Vector2(0.82887226, 0.89120215)
-polygon = PackedVector2Array(-46, 1, -46, -2, 82.87719, -3.0552404, 74.221825, -8.421919, 94.41768, -0.371901, 77.10695, 7.6781173, 82.87719, 2.3114383)
+polygon = PackedVector2Array(-13.608905, 1.205598, -13.608905, -2.0946305, 82.87719, -3.0552404, 74.221825, -8.421919, 94.41768, -0.371901, 77.10695, 7.6781173, 82.87719, 2.3114383)
 
 [node name="Point" type="Node2D" parent="." unique_id=952116553]
-position = Vector2(76.470436, 0)
+position = Vector2(88.99011, 0)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

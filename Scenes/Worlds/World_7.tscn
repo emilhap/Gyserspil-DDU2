@@ -1,8 +1,9 @@
-[gd_scene format=3 uid="uid://237q61d6h5pm"]
+[gd_scene format=3 uid="uid://dr4joes20bukr"]
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_8lkq4"]
 
 [node name="World_7" unique_id=1945608389 instance=ExtResource("1_8lkq4")]
+world_text = "???"
 
 [node name="Exit" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="2" unique_id=423404460]
 scene_path = "res://Scenes/Menus/credits_menu.tscn"

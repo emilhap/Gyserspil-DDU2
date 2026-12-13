@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bde5y2pawcxg" path="res://Scenes/Menus/Main Menu/main_menu.gd" id="1_tusap"]
 [ext_resource type="PackedScene" uid="uid://bjsla3v02bsmi" path="res://Scenes/Menus/background.tscn" id="2_lljoj"]
-[ext_resource type="Material" uid="uid://by8e0eddjohfu" path="res://Perspective_Shader.tres" id="3_8d36y"]
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="4_6dr1d"]
 [ext_resource type="PackedScene" uid="uid://ckhdkyv5wgjr0" path="res://Scenes/Menus/Buttons/Quit_Button.tscn" id="5_nm8ig"]
 [ext_resource type="Theme" uid="uid://d2dkuyjfyy1mu" path="res://Assets/sprites/UI/Button_Theme.tres" id="5_tusap"]
 [ext_resource type="FontFile" uid="uid://oxu0pgte7is1" path="res://Assets/fonts/blanch-caps-light-webfont/blanch_caps_light-webfont.woff" id="6_lljoj"]
 [ext_resource type="PackedScene" uid="uid://dr8oiensw2rx4" path="res://Scenes/Menus/Main Menu/title.tscn" id="8_lljoj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tusap"]
 
 [node name="Main Menu" type="Node2D" unique_id=94709701]
 script = ExtResource("1_tusap")
@@ -23,7 +24,7 @@ layout_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=662551476]
 modulate = Color(0.641934, 0.641934, 0.641934, 1)
-material = ExtResource("3_8d36y")
+material = SubResource("ShaderMaterial_tusap")
 layout_mode = 1
 anchors_preset = -1
 offset_left = 356.0
@@ -51,3 +52,4 @@ theme_override_fonts/font = ExtResource("6_lljoj")
 theme_override_font_sizes/font_size = 128
 
 [node name="Title" parent="." unique_id=1509924995 instance=ExtResource("8_lljoj")]
+modulate = Color(0.05882353, 0.25490198, 0.33333334, 1)
