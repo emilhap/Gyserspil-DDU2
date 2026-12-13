@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://ptd0nhp4bkff"]
+
+[ext_resource type="Script" uid="uid://bhcw6jupnn3vn" path="res://Scenes/Menus/basic_menu.gd" id="1_u2uv0"]
+[ext_resource type="PackedScene" uid="uid://bjsla3v02bsmi" path="res://Scenes/Menus/background.tscn" id="2_ek2vv"]
+[ext_resource type="Material" uid="uid://by8e0eddjohfu" path="res://Perspective_Shader.tres" id="3_aod16"]
+[ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="4_ittrr"]
+[ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="5_al2g1"]
+[ext_resource type="PackedScene" uid="uid://dr8oiensw2rx4" path="res://Scenes/Menus/Main Menu/title.tscn" id="6_u2uv0"]
+
+[node name="Play_Menu" type="Node2D" unique_id=1618580303]
+script = ExtResource("1_u2uv0")
+
+[node name="Title" parent="." unique_id=1509924995 instance=ExtResource("6_u2uv0")]
+
+[node name="Control" type="Control" parent="." unique_id=1648650032]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" parent="Control" unique_id=1833542871 instance=ExtResource("2_ek2vv")]
+layout_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1492637910]
+modulate = Color(0.641934, 0.641934, 0.641934, 1)
+material = ExtResource("3_aod16")
+layout_mode = 1
+anchors_preset = -1
+offset_left = 356.0
+offset_top = 362.0
+offset_right = 644.0
+offset_bottom = 819.0
+theme_override_constants/separation = 15
+
+[node name="Button4" parent="Control/VBoxContainer" unique_id=1553793506 instance=ExtResource("4_ittrr")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "Scene 1
+"
+scene_path = "res://Scenes/Worlds/World_1.tscn"
+
+[node name="Button16" parent="Control/VBoxContainer" unique_id=1894805076 instance=ExtResource("4_ittrr")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "Scene 2"
+scene_path = "res://Scenes/Worlds/World_2.tscn"
+
+[node name="Button17" parent="Control/VBoxContainer" unique_id=1652774901 instance=ExtResource("4_ittrr")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "Scene 3"
+scene_path = "res://Scenes/Worlds/World_3.tscn"
+
+[node name="Button18" parent="Control/VBoxContainer" unique_id=1722565832 instance=ExtResource("4_ittrr")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "Scene 4"
+scene_path = "res://Scenes/Worlds/World_4.tscn"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control" unique_id=1118800457]
+modulate = Color(0.641934, 0.641934, 0.641934, 1)
+material = ExtResource("3_aod16")
+layout_mode = 1
+anchors_preset = -1
+offset_left = 660.0
+offset_top = 362.0
+offset_right = 948.0
+offset_bottom = 819.0
+theme_override_constants/separation = 15
+
+[node name="Test_World_Button" parent="Control/VBoxContainer2" unique_id=177121576 instance=ExtResource("4_ittrr")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "Scene 5"
+scene_path = "res://Scenes/Worlds/World_5.tscn"
+
+[node name="Test_World_Button2" parent="Control/VBoxContainer2" unique_id=702752422 instance=ExtResource("4_ittrr")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "Scene 6"
+scene_path = "res://Scenes/Worlds/World_6.tscn"
+
+[node name="Test_World_Button3" parent="Control/VBoxContainer2" unique_id=1335404625 instance=ExtResource("4_ittrr")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "Scene 7
+"
+scene_path = "res://Scenes/Worlds/World_7.tscn"
+
+[node name="Back_Button2" parent="Control/VBoxContainer2" unique_id=2105116260 instance=ExtResource("5_al2g1")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+scene_path = "res://Scenes/Menus/play_menu.tscn"

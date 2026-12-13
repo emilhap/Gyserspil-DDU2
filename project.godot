@@ -23,6 +23,7 @@ boot_splash/minimum_display_time=1000
 [autoload]
 
 AudioManager="*uid://yiwas08ruqem"
+BublleParticles="*uid://dgw8irqacichw"
 
 [display]
 
@@ -34,6 +35,10 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/vsync/vsync_mode=0
 mouse_cursor/custom_image="uid://d0ix40f68vvgh"
+
+[editor_plugins]
+
+enabled=PackedStringArray()
 
 [global_group]
 

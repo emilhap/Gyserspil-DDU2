@@ -92,7 +92,7 @@ position = Vector2(3.515, 0.375)
 scale = Vector2(0.02405631, 0.02405631)
 
 [node name="Nozzle" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="1" unique_id=1528635267]
-position = Vector2(-2.53, 1.845)
+position = Vector2(-12.785, 1.845)
 
 [node name="CollisionShape2D" parent="Submarine/Sprite/Harpoon/Block_Detecter" parent_id_path=PackedInt32Array(1700998944, 1879963393) index="0" unique_id=992594314]
 position = Vector2(40.04, 1.2399998)

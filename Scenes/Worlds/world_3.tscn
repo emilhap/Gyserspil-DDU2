@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://um7lw6tqa3s8" path="res://Scenes/Interactables/healing_item.tscn" id="7_cv5ec"]
 
 [node name="World_Template" unique_id=1945608389 instance=ExtResource("1_yd4ve")]
+world_text = "The Midnight Zone"
 strong = true
 
 [node name="TileMapLayer3" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="1" unique_id=1356920056]

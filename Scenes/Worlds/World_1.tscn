@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_6q4xg"]
 [ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="2_gdnug"]
+[ext_resource type="AudioStream" uid="uid://bs6x6erihl4q7" path="res://Assets/sounds/Music/Horror Ambiance - Ominous Background Music.mp3" id="2_j6g2c"]
 [ext_resource type="PackedScene" uid="uid://dcvi6tirykbub" path="res://Scenes/Friendly creatures/friendly_fish.tscn" id="3_mefe3"]
 [ext_resource type="PackedScene" uid="uid://dl8asgxkd7yaf" path="res://Scenes/Background objects/coral_1.tscn" id="4_vptuw"]
 [ext_resource type="PackedScene" uid="uid://d3eqca4586jyk" path="res://Scenes/Background objects/coral_2.tscn" id="5_1w84w"]
@@ -12,7 +13,8 @@
 light_mode = 1
 
 [node name="World_1" unique_id=1945608389 instance=ExtResource("1_6q4xg")]
-world_text = "The Twilight Zone"
+music = ExtResource("2_j6g2c")
+world_text = "The Sunlight Zone"
 
 [node name="DirectionalLight2D" parent="." index="0" unique_id=394503654]
 energy = 1.0

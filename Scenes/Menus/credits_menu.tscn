@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c4usjk8xvcbfc" path="res://Scenes/Menus/credits_menu.gd" id="1_34gl1"]
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_8o61d"]
 [ext_resource type="FontFile" uid="uid://b5v62d2xvhmmy" path="res://Assets/fonts/mystic-gate-font/MysticGate-0WnMP.ttf" id="3_flhbk"]
-[ext_resource type="FontFile" uid="uid://rbb6fqqfvmso" path="res://Assets/fonts/Existence-Font/Existence.ttf" id="4_xvjav"]
+[ext_resource type="PackedScene" uid="uid://dr8oiensw2rx4" path="res://Scenes/Menus/Main Menu/title.tscn" id="4_xvjav"]
 
 [node name="Credits_Menu" type="Node2D" unique_id=370648702]
 script = ExtResource("1_34gl1")
@@ -23,6 +23,7 @@ offset_left = 762.0
 offset_top = 408.0
 offset_right = 918.0
 offset_bottom = 504.0
+scene_path = "res://Scenes/Menus/Main Menu/main_menu.tscn"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1685416897]
 offset_left = -414.0
@@ -48,12 +49,8 @@ Scripting
 
 Sound design"
 
-[node name="Title" type="Label" parent="." unique_id=587755982]
-modulate = Color(0.23242396, 0.51270413, 0.56374776, 1)
-offset_left = -547.0
-offset_top = -40.0
-offset_right = 652.0
-offset_bottom = 83.0
-theme_override_fonts/font = ExtResource("4_xvjav")
-theme_override_font_sizes/font_size = 128
-text = "Into The Maelstrom"
+[node name="Title" parent="." unique_id=1509924995 instance=ExtResource("4_xvjav")]
+offset_left = -827.0
+offset_top = 14.0
+offset_right = 836.0
+offset_bottom = 142.0
