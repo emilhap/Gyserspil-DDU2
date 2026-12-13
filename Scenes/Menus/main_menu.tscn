@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bde5y2pawcxg" path="res://Scenes/Menus/main_menu.gd" id="1_pha2q"]
 [ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="3_5wi6m"]
 [ext_resource type="PackedScene" uid="uid://ckhdkyv5wgjr0" path="res://Scenes/Menus/Buttons/Quit_Button.tscn" id="3_aur2u"]
+[ext_resource type="Material" uid="uid://by8e0eddjohfu" path="res://Perspective_Shader.tres" id="3_neey8"]
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="3_penys"]
 [ext_resource type="PackedScene" uid="uid://bjsla3v02bsmi" path="res://Scenes/Menus/background.tscn" id="5_5wi6m"]
 [ext_resource type="FontFile" uid="uid://rbb6fqqfvmso" path="res://Assets/fonts/Existence-Font/Existence.ttf" id="6_chkef"]
@@ -21,6 +22,7 @@ layout_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=662551476]
 modulate = Color(0.641934, 0.641934, 0.641934, 1)
+material = ExtResource("3_neey8")
 layout_mode = 1
 anchors_preset = -1
 offset_left = 395.0
@@ -52,6 +54,14 @@ offset_top = 935.0
 offset_right = 1906.0
 offset_bottom = 1059.0
 theme = ExtResource("3_5wi6m")
+
+[node name="Panel" type="Panel" parent="Control" unique_id=498959061]
+material = ExtResource("3_neey8")
+layout_mode = 0
+offset_left = 846.0
+offset_top = 280.0
+offset_right = 1554.0
+offset_bottom = 821.0
 
 [node name="Title" type="Label" parent="." unique_id=1833758464]
 modulate = Color(0.23242396, 0.51270413, 0.56374776, 1)

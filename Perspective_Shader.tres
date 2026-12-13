@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://by8e0eddjohfu"]
+
+[ext_resource type="Shader" uid="uid://lr8oppu7tfh" path="res://Scenes/Menus/main_menu.gdshader" id="1_suh1b"]
+
+[resource]
+shader = ExtResource("1_suh1b")
+shader_parameter/perspective_taper = 0.27200001292

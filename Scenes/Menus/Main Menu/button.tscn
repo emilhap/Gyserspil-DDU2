@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ckk7q0uqtg3wl"]
+
+[ext_resource type="Script" uid="uid://b66olkox5ilu6" path="res://Scenes/Menus/Main Menu/button.gd" id="1_h3amf"]
+[ext_resource type="Theme" uid="uid://vmrepkfl3vqu" path="res://Assets/sprites/UI/theme.tres" id="1_ve62u"]
+
+[node name="Button" type="Button" unique_id=1030517197]
+offset_right = 8.0
+offset_bottom = 8.0
+theme = ExtResource("1_ve62u")
+text = "Play"
+script = ExtResource("1_h3amf")
+button_color = Color(0.011096737, 0.68531924, 0.7745646, 1)
+
+[node name="Shape" type="Polygon2D" parent="." unique_id=103133231]
+texture_scale = Vector2(1.5, 1.5)

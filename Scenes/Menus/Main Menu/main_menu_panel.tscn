@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bfks6x2q62jiu"]
+
+[ext_resource type="PackedScene" uid="uid://b1qawsfkeatqs" path="res://Scenes/Menus/Main Menu/main_menu_buttons.tscn" id="1_64c8q"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_b5wuw"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dctom"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_b5wuw")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ixou4"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_dctom")
+size = Vector3(2, 2, 0)
+
+[node name="Main Menu Panel" type="Node3D" unique_id=1451277046]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1654539682]
+mesh = SubResource("BoxMesh_ixou4")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=194049594]
+transparent_bg = true
+size = Vector2i(3000, 1080)
+
+[node name="Main Menu Buttons" parent="SubViewport" unique_id=1663090664 instance=ExtResource("1_64c8q")]
