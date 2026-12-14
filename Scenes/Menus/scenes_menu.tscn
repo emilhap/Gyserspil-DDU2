@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bhcw6jupnn3vn" path="res://Scenes/Menus/basic_menu.gd" id="1_u2uv0"]
 [ext_resource type="PackedScene" uid="uid://bjsla3v02bsmi" path="res://Scenes/Menus/background.tscn" id="2_ek2vv"]
-[ext_resource type="Material" uid="uid://by8e0eddjohfu" path="res://Perspective_Shader.tres" id="3_aod16"]
 [ext_resource type="PackedScene" uid="uid://c14umpqdryqf3" path="res://Scenes/Menus/Buttons/Scene_Button.tscn" id="4_ittrr"]
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="5_al2g1"]
 [ext_resource type="PackedScene" uid="uid://dr8oiensw2rx4" path="res://Scenes/Menus/Main Menu/title.tscn" id="6_u2uv0"]
@@ -23,7 +22,6 @@ layout_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1492637910]
 modulate = Color(0.641934, 0.641934, 0.641934, 1)
-material = ExtResource("3_aod16")
 layout_mode = 1
 anchors_preset = -1
 offset_left = 356.0
@@ -59,7 +57,6 @@ scene_path = "res://Scenes/Worlds/World_4.tscn"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="Control" unique_id=1118800457]
 modulate = Color(0.641934, 0.641934, 0.641934, 1)
-material = ExtResource("3_aod16")
 layout_mode = 1
 anchors_preset = -1
 offset_left = 660.0
