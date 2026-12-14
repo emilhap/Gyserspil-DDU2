@@ -43,6 +43,9 @@ shader_parameter/mask_texture = ExtResource("11_dgq0v")
 [sub_resource type="ViewportTexture" id="ViewportTexture_g4v7s"]
 viewport_path = NodePath("Depth_View_Viewport")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aej5f"]
+light_mode = 1
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t8sgv"]
 light_mode = 1
 
@@ -50,7 +53,7 @@ light_mode = 1
 light_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xupfp"]
-bg_color = Color(0.18826297, 0.37797034, 0.37792173, 1)
+bg_color = Color(0.1882353, 0.3764706, 0.3764706, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbh2o"]
 bg_color = Color(0.6249356, 0.6277682, 0, 1)
@@ -158,11 +161,11 @@ color = Color(0.54750013, 0.2711681, 0.12932962, 1)
 
 [node name="Depth_Meter" type="PanelContainer" parent="Submarine/Camera2D/UI" unique_id=478349256]
 layout_mode = 0
-offset_left = 16.000015
-offset_top = 55.0
-offset_right = 528.0
-offset_bottom = 567.0
-scale = Vector2(0.13, 0.13)
+offset_left = 10.000015
+offset_top = 9.000005
+offset_right = 1650.0
+offset_bottom = 2369.0
+scale = Vector2(0.04997775, 0.04997775)
 theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
 
 [node name="TextureRect2" type="TextureRect" parent="Submarine/Camera2D/UI/Depth_Meter" unique_id=1187374046]
@@ -174,29 +177,46 @@ texture = ExtResource("11_dgq0v")
 z_index = 1
 material = SubResource("ShaderMaterial_yf5fn")
 layout_mode = 0
-offset_right = 512.0
-offset_bottom = 512.0
+offset_left = 547.936
+offset_top = 1135.047
+offset_right = 1059.9346
+offset_bottom = 1647.047
+scale = Vector2(3.055, 4.325)
+pivot_offset = Vector2(248.70801, 311.71954)
 texture = SubResource("ViewportTexture_g4v7s")
+
+[node name="TextureRect2" type="TextureRect" parent="Submarine/Camera2D/UI/Depth_Meter/TextureRect2" unique_id=368469647]
+z_index = 10
+material = SubResource("CanvasItemMaterial_aej5f")
+layout_mode = 0
+offset_top = -20.008911
+offset_right = 1640.0
+offset_bottom = 2339.9912
+texture = ExtResource("13_dgq0v")
 
 [node name="Boost_Bar" type="TextureRect" parent="Submarine/Camera2D/UI" unique_id=354335274]
 z_index = 1
 material = SubResource("CanvasItemMaterial_t8sgv")
-layout_mode = 0
-offset_left = 6.0000005
-offset_top = 6.000001
-offset_right = 262.0
-offset_bottom = 134.0
-scale = Vector2(0.36610833, 0.36610833)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -5.486
+anchor_top = -4.056
+offset_left = 582.03
+offset_top = 466.94403
+offset_right = 1646.0
+offset_bottom = 2324.0
+scale = Vector2(0.05632388, 0.05632388)
 texture = ExtResource("12_505g8")
 
 [node name="ProgressBar" type="ProgressBar" parent="Submarine/Camera2D/UI/Boost_Bar" unique_id=934675828]
 z_index = -1
 material = SubResource("CanvasItemMaterial_wbh2o")
 layout_mode = 0
-offset_left = 24.582886
-offset_top = 16.38861
-offset_right = 193.93164
-offset_bottom = 92.86868
+offset_left = 461.61578
+offset_top = 923.2319
+offset_right = 630.96454
+offset_bottom = 999.712
+scale = Vector2(4.218, 7.232)
 theme_override_styles/background = SubResource("StyleBoxFlat_xupfp")
 theme_override_styles/fill = SubResource("StyleBoxFlat_wbh2o")
 value = 50.0
@@ -343,23 +363,14 @@ light_mask = 2
 visibility_layer = 2
 z_index = 10
 material = SubResource("CanvasItemMaterial_dgq0v")
-position = Vector2(90.256165, -1437)
-scale = Vector2(0.60715944, 0.60715944)
+position = Vector2(160.541, 950)
+scale = Vector2(0.307, 0.307)
 texture = ExtResource("19_t8sgv")
 offset = Vector2(255.5781, 1500)
 
 [node name="Camera2D" type="Camera2D" parent="Depth_View_Viewport" unique_id=1479652671]
 position = Vector2(241, 185)
 zoom = Vector2(2.215, 2.215)
-
-[node name="Depth_Marker" type="Sprite2D" parent="Depth_View_Viewport" unique_id=1066299290]
-light_mask = 2
-visibility_layer = 2
-z_index = 10
-material = SubResource("CanvasItemMaterial_dgq0v")
-position = Vector2(241, 183)
-scale = Vector2(0.8249449, 0.8249449)
-texture = ExtResource("13_dgq0v")
 
 [connection signal="timeout" from="Submarine/Camera2D/World_Text/Initial_Timer" to="Submarine/Camera2D/World_Text" method="_on_timer_timeout"]
 [connection signal="timeout" from="Submarine/Camera2D/World_Text/Timer2" to="Submarine/Camera2D/World_Text" method="_on_timer_2_timeout"]

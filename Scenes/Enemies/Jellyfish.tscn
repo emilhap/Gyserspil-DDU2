@@ -407,6 +407,7 @@ scale = Vector2(0.11460715, 0.11460715)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"Movement"
 autoplay = "Movement"
+frame_progress = 0.5660434
 flip_v = true
 
 [node name="Hurtbox" parent="AnimatedSprite2D" unique_id=1966696644 instance=ExtResource("3_n6vec")]
