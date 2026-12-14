@@ -19,8 +19,13 @@ var second_attack_pattern_turn = 0
 var first_attack_position = true
 var target_position: Vector2
 var just_hurt = 0
+var center_of_circle: Vector2
+var radius_of_circle: float
+var angle_of_circle: float
 @export var attack_pattern_timer_min = 12
 @export var attack_pattern_timer_max = 24
+@export var speed_in_circle := 200
+@export var turn_ability_in_circle := 4
 
 const just_hurt_start_speed = 10
 @export var just_hurt_speed = just_hurt_start_speed
@@ -40,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	if timer_until_swtich_in_attack < 0:
 		attack_needed = true
 	if attack_needed == true:
-		attack_pattern = rng.randi_range(2, 2)
+		attack_pattern = rng.randi_range(1, 1)
 		#Timer
 		timer_until_swtich_in_attack = rng.randf_range(attack_pattern_timer_min, attack_pattern_timer_max)
 		attack_needed = false
@@ -70,18 +75,24 @@ func _physics_process(delta: float) -> void:
 			
 	#Circle Attack
 	if attack_pattern == 1:
-		if first_attack_position == false:
-			speed_multiplier = 2
+		if not first_attack_position:
 			target = get_tree().get_first_node_in_group("player")
-			target_position = target.global_position
-			#left_or_right = rng.randi_range(0, 0)
+			if not is_instance_valid(target):
+				velocity = Vector2.ZERO
+				return
+				
+			center_of_circle = target.global_position
+			var difference_between_boss_and_player := global_position - center_of_circle
+			radius_of_circle = 350
+			angle_of_circle = difference_between_boss_and_player.angle()
 			first_attack_position = true
-		var target_angle := global_position.direction_to(target_position).angle()
-		#if left_or_right == 0:
-		global_rotation = rotate_toward(global_rotation, target_angle, rotation_speed * rotation_multiplier * delta)
-		rotation_multiplier += 0.0025
-		velocity = Vector2.RIGHT.rotated(global_rotation) * speed * speed_multiplier
-		sprite.flip_v
+			
+		angle_of_circle += speed_in_circle / radius_of_circle * delta
+		var place_the_boss_should_be := Vector2.RIGHT.rotated(angle_of_circle)
+		var circle_stuff := center_of_circle + place_the_boss_should_be * radius_of_circle
+		var other_circle_stuff := Vector2(-place_the_boss_should_be.y, place_the_boss_should_be.x)
+		velocity = other_circle_stuff * speed_in_circle + (circle_stuff - global_position) * turn_ability_in_circle
+		global_rotation = other_circle_stuff.angle()
 	
 	#Wanderer Attack
 	if attack_pattern == 2:
@@ -108,8 +119,6 @@ func _physics_process(delta: float) -> void:
 		else:
 			print("The Boss couldn't find anything")
 		velocity = Vector2.RIGHT.rotated(global_rotation) * speed
-	attack_label.text = str(attack_label)
-	timer_label.text = str(timer_label)
 	
 	#it can get hurt
 	if just_hurt > 0:

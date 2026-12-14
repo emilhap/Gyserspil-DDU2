@@ -48,8 +48,6 @@ animations = [{
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yf5fn"]
 points = PackedVector2Array(-3.65, -4.5, -7, -5.15, -9.75, -5.65, -8.5, -4.8, -8.5, -4.25, -9, -3.9, -11, -4, -13.5, -5, -15.75, -5.3, -14.25, -4.5, -14.3, -4, -15, -3.5, -17, -3.75, -20, -5, -21.5, -5.25, -20.5, -4.75, -20, -4, -20.5, -3.5, -22, -3.4, -24.5, -4.2, -25, -4.1, -24.5, -4, -24.15, -3.5, -25, -3, -26.35, -3.25, -26.35, 4.25, -24.5, 4.5, -24.25, 4.75, -25.25, 5.25, -24, 5.25, -22, 5, -20, 4.6, -17, 4.75, -17.75, 5.35, -16, 5.25, -14, 4.9, -11, 5, -9, 5.5, -3.65, 5.75)
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_6u7i1"]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_wfab0"]
 atlas = ExtResource("5_pibar")
 region = Rect2(0, 0, 2172, 724)
@@ -74,16 +72,6 @@ points = PackedVector2Array(-26.4, -3, -28.5, -3.5, -29.75, -3.5, -29, -3.25, -2
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_3fnaq")
-
-[node name="Label2" type="Label" parent="Head" unique_id=2025223386]
-offset_left = -32.0
-offset_right = 8.0
-offset_bottom = 23.0
-
-[node name="Label" type="Label" parent="Head" unique_id=1751983527]
-offset_left = -16.0
-offset_right = 24.0
-offset_bottom = 23.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Head" unique_id=1193880454]
 position = Vector2(-1.5, 2)
@@ -169,18 +157,17 @@ collision_layer = 3
 collision_mask = 3
 gravity_scale = 0.0
 
-[node name="Hurtbox" type="Area2D" parent="Tail/Tail Segment Final" unique_id=1879259850]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Tail/Tail Segment Final/Hurtbox" unique_id=681605788]
-position = Vector2(-24, 0)
-shape = SubResource("ConvexPolygonShape2D_6u7i1")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Tail/Tail Segment Final" unique_id=54506683]
 position = Vector2(-38.85, 1.69)
 scale = Vector2(0.014624477, 0.014624477)
 sprite_frames = SubResource("SpriteFrames_d0u6y")
 frame_progress = 1.0
 flip_h = true
+
+[node name="Hurtbox" type="Area2D" parent="Tail/Tail Segment Final" unique_id=1879259850]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tail/Tail Segment Final/Hurtbox" unique_id=181308522]
+shape = SubResource("ConvexPolygonShape2D_wj45l")
 
 [node name="Tale Segment Final Shape" type="CollisionShape2D" parent="Tail/Tail Segment Final" unique_id=2013944709]
 shape = SubResource("ConvexPolygonShape2D_wj45l")
