@@ -5,6 +5,9 @@
 [ext_resource type="FontFile" uid="uid://oxu0pgte7is1" path="res://Assets/fonts/blanch-caps-light-webfont/blanch_caps_light-webfont.woff" id="2_yisn0"]
 
 [node name="Button" type="Button" unique_id=1652774901]
+offset_top = -1.0
+offset_right = 113.0
+offset_bottom = 51.0
 theme = ExtResource("1_rbqs8")
 theme_override_fonts/font = ExtResource("2_yisn0")
 theme_override_font_sizes/font_size = 64

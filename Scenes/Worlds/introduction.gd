@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 		get_tree().change_scene_to_file("res://Scenes/Worlds/World_1.tscn")
 	if Input.is_action_just_pressed("Escape"):
 		get_tree().change_scene_to_file("res://Scenes/Menus/main_menu.tscn")
-	if Input.is_action_just_pressed("Move_Right"):
+	if Input.is_action_just_pressed("Move_Up"):
 		cutscene.speed_scale = 10
 	if done:
 		fade(delta)
