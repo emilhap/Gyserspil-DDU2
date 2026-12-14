@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dr4joes20bukr"]
 
 [ext_resource type="PackedScene" uid="uid://dpnpr17pju67v" path="res://Scenes/Worlds/World_Template.tscn" id="1_8lkq4"]
-[ext_resource type="PackedScene" uid="uid://rygn068t74a0" path="res://Scenes/Enemies/Snake Boss.tscn" id="2_45cbw"]
+[ext_resource type="PackedScene" uid="uid://cmuqcsg0xdgjx" path="res://Scenes/Enemies/Snake Boss 2.0.tscn" id="2_45cbw"]
 
 [node name="World_7" unique_id=1945608389 instance=ExtResource("1_8lkq4")]
 world_text = "???"
@@ -15,9 +15,9 @@ tile_map_data = PackedByteArray("AADv/yQAAgAJAAIAAADu/ycAAgAJAAIAAADu/yYAAgAJAAI
 [node name="Exit" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="2" unique_id=423404460]
 scene_path = "res://Scenes/Menus/credits_menu.tscn"
 
-[node name="SnakeBoss" parent="Environment/Environment" parent_id_path=PackedInt32Array(2125619797) index="3" unique_id=1576140136 instance=ExtResource("2_45cbw")]
-position = Vector2(1670, 1036)
-scale = Vector2(10, 10)
-
 [node name="Player_Spawn_Point" parent="." index="3" unique_id=1792379894]
 position = Vector2(478, 912)
+
+[node name="SnakeBoss" parent="." index="5" unique_id=1576140136 instance=ExtResource("2_45cbw")]
+position = Vector2(1578.0001, 1023.0001)
+scale = Vector2(10, 10)

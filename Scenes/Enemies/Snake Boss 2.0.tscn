@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://cmuqcsg0xdgjx"]
+
+[ext_resource type="Script" uid="uid://b77huqgtydsfy" path="res://Scenes/Enemies/Snake Boss.gd" id="1_k3pht"]
+[ext_resource type="Texture2D" uid="uid://yh5crwd21elv" path="res://Assets/sprites/Big Snake Boss/Big Invis Head.PNG" id="2_7q8qh"]
+[ext_resource type="Texture2D" uid="uid://cscqu7cc5xayg" path="res://Assets/sprites/Big Snake Boss/Big Invis Body.PNG" id="3_54mbl"]
+[ext_resource type="Texture2D" uid="uid://bluxnyaj8schk" path="res://Assets/sprites/Big Snake Boss/Big Invis Body 2.PNG" id="4_5mlvp"]
+[ext_resource type="Texture2D" uid="uid://c2m5tkpgd812q" path="res://Assets/sprites/Big Snake Boss/Big Invis Tale.PNG" id="5_v6bjd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7q8qh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_4sk0q"]
+points = PackedVector2Array(1.0732392e-07, -9, -1.2, -8, -3, -3, -3.8, -0.2, -3.9, 1, -4.75, 3, -5.25, 5, -4.75, 4.5, -5, 6, 5, 6, 5.4, 4, 5.25, 2, 5.7, 1, 5.65, -0.9, 6, -1, 6, -2.5, 6.5, -4, 7.25, -4.5, 6.75, -6, 7.25, -7, 5.5, -8.5)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_g4v7s"]
+points = PackedVector2Array(-5, -5, -8, -6.25, -10, -7, -11, -7, -9.5, -6, -9.25, -5.5, -10, -5.1, -11, -4.9, -12, -5, -14.3, -6, -17.1, -6.7, -15.8, -6, -15.35, -5.4, -16, -4.8, -18, -4.6, -23, -6.25, -24.9, -6.5, -22.8, -5.5, -22.5, -5, -25.6, -4.5, -25.6, 5.75, -20, 5.75, -11, 5.5, -5, 5.2)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yf5fn"]
+points = PackedVector2Array(-3.65, -4.5, -7, -5.15, -9.75, -5.65, -8.5, -4.8, -8.5, -4.25, -9, -3.9, -11, -4, -13.5, -5, -15.75, -5.3, -14.25, -4.5, -14.3, -4, -15, -3.5, -17, -3.75, -20, -5, -21.5, -5.25, -20.5, -4.75, -20, -4, -20.5, -3.5, -22, -3.4, -24.5, -4.2, -25, -4.1, -24.5, -4, -24.15, -3.5, -25, -3, -26.35, -3.25, -26.35, 4.25, -24.5, 4.5, -24.25, 4.75, -25.25, 5.25, -24, 5.25, -22, 5, -20, 4.6, -17, 4.75, -17.75, 5.35, -16, 5.25, -14, 4.9, -11, 5, -9, 5.5, -3.65, 5.75)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_wj45l"]
+points = PackedVector2Array(-26.4, -3, -28.5, -3.5, -29.75, -3.5, -29, -3.25, -28.5, -2.75, -29, -2, -31, -2, -34, -3, -34.75, -3.1, -34, -2.75, -33.75, -2.25, -34, -2, -36, -2, -39.5, -2.75, -38.5, -2, -39, -1.75, -41, -1.75, -44, -2.35, -46, -2.5, -49.5, -2.25, -48, -2, -47.5, -1.5, -49, -0.75, -51, 0, -49.25, 0, -49, 0.5, -52, 3, -51, 2.5, -50.5, 3, -51.5, 5, -51, 5, -52, 6.5, -50.5, 5.5, -50.25, 5.5, -50.25, 6.25, -49.75, 5.5, -47.5, 4.75, -47.75, 5.25, -45, 4.25, -43.5, 4.5, -43.75, 5.25, -38, 3, -37.5, 3.25, -38.5, 3.75, -37, 3.5, -35.5, 3, -35.75, 3.5, -34, 3, -33, 3, -33.5, 3.5, -32, 3, -31, 3.5, -32, 4.5, -29, 4, -29.75, 4.5, -26.4, 4)
+
+[node name="SnakeBoss" type="Node2D" unique_id=1576140136 groups=["enemy"]]
+
+[node name="Head" type="CharacterBody2D" parent="." unique_id=83737315 node_paths=PackedStringArray("segments")]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_k3pht")
+segments = [NodePath("../Tail Segment 1"), NodePath("../Tail Segment 2"), NodePath("../Tail Segment 3"), NodePath("../Tail Segment 4"), NodePath("../Tail Segment 5"), NodePath("../Tail Segment 6")]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Head" unique_id=1193880454]
+position = Vector2(-1.5, 2)
+scale = Vector2(0.02, 0.02)
+sprite_frames = SubResource("SpriteFrames_57qmd")
+flip_h = true
+
+[node name="Hurtbox" type="Area2D" parent="Head" unique_id=2138564356]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=1713326325]
+position = Vector2(-3, 0)
+rotation = -4.712389
+shape = SubResource("ConvexPolygonShape2D_4sk0q")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=1969078659]
+position = Vector2(-3.999998, 0)
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=409409174]
+position = Vector2(-24.499996, 0.5)
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=1430059026]
+position = Vector2(-45.109997, 1.04)
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=25347498]
+position = Vector2(-65.72, 1.5799999)
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=1973484603]
+position = Vector2(-87.71, 1.55056)
+shape = SubResource("ConvexPolygonShape2D_yf5fn")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Head/Hurtbox" unique_id=2013944709]
+position = Vector2(-86.65, 1.625)
+scale = Vector2(1.035, 1.035)
+shape = SubResource("ConvexPolygonShape2D_wj45l")
+
+[node name="Head Shape" type="CollisionShape2D" parent="Head" unique_id=250608896]
+position = Vector2(-3, 0)
+rotation = 1.5707964
+shape = SubResource("ConvexPolygonShape2D_4sk0q")
+disabled = true
+
+[node name="Tail Segment 1" type="Sprite2D" parent="." unique_id=2133827740]
+position = Vector2(-19.250002, -0.5)
+scale = Vector2(0.018, 0.018)
+texture = ExtResource("3_54mbl")
+flip_h = true
+
+[node name="Tail Segment 1 Shape" type="CollisionShape2D" parent="Tail Segment 1" unique_id=750986727]
+position = Vector2(847.2225, 27.77778)
+scale = Vector2(55.55556, 55.55556)
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="Tail Segment 2" type="Sprite2D" parent="." unique_id=441756658]
+position = Vector2(-39.75, 0)
+scale = Vector2(0.018, 0.018)
+texture = ExtResource("3_54mbl")
+flip_h = true
+
+[node name="Tail Segment 2 Shape" type="CollisionShape2D" parent="Tail Segment 2" unique_id=1578011560]
+position = Vector2(847.2224, 27.77778)
+scale = Vector2(55.55556, 55.55556)
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="Tail Segment 3" type="Sprite2D" parent="." unique_id=1931321972]
+position = Vector2(-60.36, 0.53999996)
+scale = Vector2(0.018, 0.018)
+texture = ExtResource("3_54mbl")
+flip_h = true
+
+[node name="Tail Segment 3 Shape" type="CollisionShape2D" parent="Tail Segment 3" unique_id=1227933264]
+position = Vector2(847.2224, 27.77778)
+scale = Vector2(55.55556, 55.55556)
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="Tail Segment 4" type="Sprite2D" parent="." unique_id=1357095420]
+position = Vector2(-80.97001, 1.0799999)
+scale = Vector2(0.018, 0.018)
+texture = ExtResource("3_54mbl")
+flip_h = true
+
+[node name="Tail Segment 4 Shape" type="CollisionShape2D" parent="Tail Segment 4" unique_id=157573668]
+position = Vector2(847.2224, 27.77778)
+scale = Vector2(55.55556, 55.55556)
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="Tail Segment 5" type="Sprite2D" parent="." unique_id=1896995918]
+position = Vector2(-102.75, 1.65)
+scale = Vector2(0.016, 0.016)
+texture = ExtResource("4_5mlvp")
+flip_h = true
+
+[node name="Tale Segment 5 Shape" type="CollisionShape2D" parent="Tail Segment 5" unique_id=327026859]
+position = Vector2(940, -6.2149963)
+scale = Vector2(62.499996, 62.499996)
+shape = SubResource("ConvexPolygonShape2D_yf5fn")
+
+[node name="Tail Segment 6" type="Sprite2D" parent="." unique_id=1106102279]
+position = Vector2(-126.9, 3.35)
+scale = Vector2(0.015, 0.015)
+texture = ExtResource("5_v6bjd")
+flip_h = true
+
+[node name="Tale Segment 6 Shape" type="CollisionShape2D" parent="Tail Segment 6" unique_id=582352100]
+position = Vector2(2683.3335, -114.999985)
+scale = Vector2(68.99999, 68.99999)
+shape = SubResource("ConvexPolygonShape2D_wj45l")
+
+[connection signal="body_entered" from="Head/Hurtbox" to="Head" method="_on_hurtbox_body_entered"]

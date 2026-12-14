@@ -22,6 +22,9 @@ var just_hurt = 0
 var center_of_circle: Vector2
 var radius_of_circle: float
 var angle_of_circle: float
+var trail: Array[Vector2] = []
+@export var segments: Array[Node2D]
+@export var segment_spacing := 184
 @export var attack_pattern_timer_min = 12
 @export var attack_pattern_timer_max = 24
 @export var speed_in_circle := 200
@@ -45,7 +48,7 @@ func _physics_process(delta: float) -> void:
 	if timer_until_swtich_in_attack < 0:
 		attack_needed = true
 	if attack_needed == true:
-		attack_pattern = rng.randi_range(1, 1)
+		attack_pattern = rng.randi_range(0, 0)
 		#Timer
 		timer_until_swtich_in_attack = rng.randf_range(attack_pattern_timer_min, attack_pattern_timer_max)
 		attack_needed = false
@@ -115,9 +118,6 @@ func _physics_process(delta: float) -> void:
 			if left_or_right == 1:
 				second_attack_pattern_turn = rng.randf_range(0, -90)
 				global_rotation += second_attack_pattern_turn
-		#If it can't find anything
-		else:
-			print("The Boss couldn't find anything")
 		velocity = Vector2.RIGHT.rotated(global_rotation) * speed
 	
 	#it can get hurt
@@ -127,8 +127,38 @@ func _physics_process(delta: float) -> void:
 			velocity = -direction * start_speed * just_hurt_speed
 		just_hurt_speed = move_toward(just_hurt_speed, 2.0, 100 * delta)
 		just_hurt -= 1
-	
+	var before := global_position
 	move_and_slide()
+	
+	trail.append(global_position)
+	
+	for i in range(segments.size()):
+		var distance_back := (i + 1) * segment_spacing
+		
+		segments[i].global_position = point_behind(distance_back)
+		var ahead := point_behind(maxf(distance_back - 8, 0))
+		var behind := point_behind(distance_back + 8)
+		var travel_direction := behind.direction_to(ahead)
+		if travel_direction.length() > 0:
+			segments[i].global_rotation = travel_direction.angle()
+		#segments[i].global_position = point_behind((i + 1) * segment_spacing)
+		
+	
+func point_behind(distance_back: float) -> Vector2:
+	#Makes sure the function does something
+	if trail.is_empty():
+		return global_position
+	#Makes sure the snake's segments also moves.
+	var remaining := distance_back
+	for i in range(trail.size() -1, 0, -1):
+		var newer := trail[i]
+		var older := trail[i -1]
+		var span := newer.distance_to(older)
+		if span >= remaining and span > 0:
+			return newer.lerp(older, remaining / span)
+		remaining -= span
+	return trail[0]
+		
 	
 func on_hurt(damage, point: Vector2):
 	#sprite.play("movement")
@@ -146,3 +176,4 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 		body.hurt(damage)
 		just_hurt = 10
 		just_hurt_speed = just_hurt_start_speed
+		print("Yoy ded")
