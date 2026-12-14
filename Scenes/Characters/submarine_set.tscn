@@ -19,7 +19,6 @@
 [ext_resource type="Texture2D" uid="uid://bf52bn1g0lj7j" path="res://Assets/sprites/UI/Battery.png" id="12_505g8"]
 [ext_resource type="Shader" uid="uid://euk0onkhlxr" path="res://Scenes/Characters/UI/depth_meter_shader.gdshader" id="12_xupfp"]
 [ext_resource type="Texture2D" uid="uid://opg7ktkecvey" path="res://Assets/sprites/UI/Depth_Marker.png" id="13_dgq0v"]
-[ext_resource type="VideoStream" uid="uid://cjdxpomko6hjy" path="res://Assets/Videos/Jumpscares/Noah Jumpscare.ogv" id="16_oi5vl"]
 [ext_resource type="Script" uid="uid://dqxr883a8wuf4" path="res://Scenes/Characters/label.gd" id="17_oi5vl"]
 [ext_resource type="Script" uid="uid://dup0w26awdeoy" path="res://Scenes/Characters/UI/depth_view_viewport.gd" id="18_505g8"]
 [ext_resource type="Texture2D" uid="uid://bmq4pk1f5dal2" path="res://Assets/sprites/UI/Depth_Scale.png" id="19_t8sgv"]
@@ -84,7 +83,6 @@ collision_layer = 2
 collision_mask = 2
 max_health = 4.0
 weapon = true
-video = ExtResource("16_oi5vl")
 audio = ExtResource("3_oi5vl")
 
 [node name="HarpoonGunSprite" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="0" unique_id=640965662]
@@ -211,9 +209,11 @@ z_index = 100
 z_as_relative = false
 material = SubResource("CanvasItemMaterial_vwiy0")
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Death_UI" type="Control" parent="Submarine/Camera2D/Death_Scene" unique_id=1426233114]
 visible = false
@@ -222,12 +222,15 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Death_rect" type="ColorRect" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=118980168]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.075
 offset_left = -511.0
 offset_top = -292.0
 offset_right = 498.0
 offset_bottom = 277.0
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=2114390832]
 z_index = 1
@@ -250,8 +253,9 @@ offset_left = -459.0
 offset_top = 86.0
 offset_right = -74.0
 offset_bottom = 210.0
+theme_override_font_sizes/font_size = 80
 text = "Main Menu"
-scene_path = "res://Scenes/Menus/main_menu.tscn"
+scene_path = "res://Scenes/Menus/Main Menu/main_menu.tscn"
 
 [node name="Try_Again_Button" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=916719728 instance=ExtResource("8_hngje")]
 z_index = 1
@@ -261,23 +265,39 @@ offset_left = 82.0
 offset_top = 86.0
 offset_right = 435.0
 offset_bottom = 210.0
+theme_override_font_sizes/font_size = 80
 text = "Try Again?"
 script = ExtResource("9_k02ev")
 
 [node name="Jumpscare" parent="Submarine/Camera2D/Death_Scene" unique_id=976764376 instance=ExtResource("11_kc4rv")]
 z_index = 2
-layout_mode = 0
-offset_left = -502.0
-offset_top = -285.0
-offset_right = 503.0
-offset_bottom = 285.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VideoStreamPlayer" parent="Submarine/Camera2D/Death_Scene/Jumpscare" index="0" unique_id=1507978766]
 z_index = 2
-offset_right = 1920.0
-offset_bottom = 1080.0
+custom_maximum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -23.5
+anchor_top = -13.0
+anchor_right = 1.9399993
+anchor_bottom = 1.3099991
+offset_left = -512.0
+offset_top = -293.0
+offset_right = 1408.0
+offset_bottom = 787.0
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(0.53, 0.53)
 volume_db = -80.0
+expand = true
 
 [node name="World_Text" type="Label" parent="Submarine/Camera2D" unique_id=1094923889]
 material = SubResource("CanvasItemMaterial_oi5vl")

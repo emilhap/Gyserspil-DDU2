@@ -20,7 +20,7 @@ script = ExtResource("1_n6mfn")
 layout_mode = 0
 offset_right = 2560.0
 offset_bottom = 1440.0
-scale = Vector2(0.7603464, 0.7603464)
+scale = Vector2(0.75108075, 0.75108075)
 texture = ExtResource("1_3b2to")
 
 [node name="Eye_Background" type="TextureRect" parent="TextureRect" unique_id=789893220]
@@ -36,16 +36,16 @@ texture = ExtResource("2_n6mfn")
 [node name="Iris" type="TextureRect" parent="TextureRect" unique_id=631788527]
 z_index = -1
 layout_mode = 0
-offset_left = 76.28102
-offset_top = -7.8911405
-offset_right = 2636.281
-offset_bottom = 1432.1089
+offset_left = 26.6283
+offset_top = -38.611027
+offset_right = 2586.6284
+offset_bottom = 1401.3889
 pivot_offset = Vector2(1774.1914, 827.2546)
 texture = ExtResource("3_a17fv")
 
 [node name="Point" type="Control" parent="TextureRect" unique_id=283348574]
 anchors_preset = 0
-offset_left = 1885.9824
-offset_top = 802.26587
-offset_right = 1925.9824
-offset_bottom = 842.26587
+offset_left = 1844.0094
+offset_top = 798.8488
+offset_right = 1884.0094
+offset_bottom = 838.8488
