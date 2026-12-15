@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="2_ru2pl"]
 [ext_resource type="PackedScene" uid="uid://uyckqaxlgk1y" path="res://Scenes/Friendly creatures/Hval Fisk.tscn" id="3_ru2pl"]
 [ext_resource type="PackedScene" uid="uid://5opyhp7sggih" path="res://Scenes/Background objects/background_eyes.tscn" id="4_axg7g"]
+[ext_resource type="PackedScene" uid="uid://bel1fhhl1dfbk" path="res://Scenes/Enemies/Evil Shark.tscn" id="5_uwhrg"]
+[ext_resource type="PackedScene" uid="uid://c0mt8x1nche23" path="res://Scenes/Enemies/Pelikanålen.tscn" id="6_7e1b0"]
+[ext_resource type="PackedScene" uid="uid://87snp6mhuffn" path="res://Scenes/Friendly creatures/Blue Fish.tscn" id="7_gqjlk"]
 
 [node name="World_4" unique_id=1945608389 instance=ExtResource("1_ayfys")]
 world_text = "The Abyss"
@@ -74,3 +77,37 @@ position = Vector2(-1888, 433)
 [node name="Background_Eyes4" parent="." index="21" unique_id=571419587 instance=ExtResource("4_axg7g")]
 position = Vector2(-680, 726)
 scale = Vector2(0.026724838, 0.026724838)
+
+[node name="Evil Shark" parent="." index="22" unique_id=1165206292 instance=ExtResource("5_uwhrg")]
+position = Vector2(1620, 1762)
+scale = Vector2(1, 1)
+
+[node name="Pelikanålen" parent="." index="23" unique_id=242629068 instance=ExtResource("6_7e1b0")]
+position = Vector2(1901, 1032)
+
+[node name="Hval Fisk" parent="." index="24" unique_id=2044952243 instance=ExtResource("7_gqjlk")]
+position = Vector2(-1470, 867)
+
+[node name="Hval Fisk2" parent="." index="25" unique_id=1308700973 instance=ExtResource("7_gqjlk")]
+position = Vector2(379, 820)
+scale = Vector2(1, 1)
+
+[node name="Evil Shark2" parent="." index="26" unique_id=320105289 instance=ExtResource("5_uwhrg")]
+position = Vector2(715, 835)
+scale = Vector2(1, 1)
+
+[node name="Evil Jellyfish" parent="." index="27" unique_id=64349927 instance=ExtResource("2_ru2pl")]
+position = Vector2(1729, 867)
+
+[node name="Evil Shark3" parent="." index="28" unique_id=573383728 instance=ExtResource("5_uwhrg")]
+position = Vector2(990, 1836)
+scale = Vector2(1, 1)
+
+[node name="Evil Jellyfish2" parent="." index="29" unique_id=262167502 instance=ExtResource("2_ru2pl")]
+position = Vector2(132, 834)
+
+[node name="Evil Jellyfish3" parent="." index="30" unique_id=1807119877 instance=ExtResource("2_ru2pl")]
+position = Vector2(3, 632)
+
+[node name="Evil Shark4" parent="." index="31" unique_id=997967153 instance=ExtResource("5_uwhrg")]
+position = Vector2(-1682, 495)

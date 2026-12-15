@@ -10,6 +10,7 @@ const just_hurt_start_speed = 15
  
 @export var speed: float = 175
 var target: CharacterBody2D = null
+var target_angle
  
 @export var stunnable = true
 @export var health:float = 10

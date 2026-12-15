@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cymuqdfbcbqn5" path="res://Scenes/Background objects/seaweed.tscn" id="4_o60xy"]
 [ext_resource type="PackedScene" uid="uid://dcvi6tirykbub" path="res://Scenes/Friendly creatures/friendly_fish.tscn" id="5_bqvwt"]
 [ext_resource type="PackedScene" uid="uid://5opyhp7sggih" path="res://Scenes/Background objects/background_eyes.tscn" id="6_o60xy"]
+[ext_resource type="PackedScene" uid="uid://c0mt8x1nche23" path="res://Scenes/Enemies/Pelikanålen.tscn" id="7_mqhu6"]
 
 [node name="World_Template" unique_id=1945608389 instance=ExtResource("1_xu1ph")]
 world_text = "The Trenches"
@@ -240,3 +241,8 @@ scale = Vector2(0.028131109, 0.028131109)
 [node name="Background_Eyes22" parent="." index="44" unique_id=1677132859 instance=ExtResource("6_o60xy")]
 position = Vector2(590, 1349)
 scale = Vector2(0.042619474, 0.042619474)
+
+[node name="Pelikanålen" parent="." index="45" unique_id=1890585363 instance=ExtResource("7_mqhu6")]
+position = Vector2(-766, 67)
+rotation = 1.5707964
+scale = Vector2(4, 4)
