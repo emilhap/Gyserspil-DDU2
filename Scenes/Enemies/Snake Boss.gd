@@ -141,7 +141,6 @@ func _physics_process(delta: float) -> void:
 		var travel_direction := behind.direction_to(ahead)
 		if travel_direction.length() > 0:
 			segments[i].global_rotation = travel_direction.angle()
-		#segments[i].global_position = point_behind((i + 1) * segment_spacing)
 		
 	
 func point_behind(distance_back: float) -> Vector2:
