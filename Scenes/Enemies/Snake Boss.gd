@@ -38,7 +38,7 @@ const just_hurt_start_speed = 10
 @export var deacceleration = 10
 @export var rotation_speed = 1
 @export var rotation_multiplier = 1
-@export var health = 1
+@export var health = 500
 @export var damage = 1
 
 var direction: Vector2
@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 	if timer_until_swtich_in_attack < 0:
 		attack_needed = true
 	if attack_needed == true:
-		attack_pattern = rng.randi_range(0, 0)
+		attack_pattern = rng.randi_range(0, 2)
 		#Timer
 		timer_until_swtich_in_attack = rng.randf_range(attack_pattern_timer_min, attack_pattern_timer_max)
 		attack_needed = false
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		target = get_tree().get_first_node_in_group("player")
 		if target:
 			direction = global_position.direction_to(target.global_position)
-			velocity = direction * speed
+			velocity = direction * speed * speed_multiplier
 			if not is_instance_valid(player):
 				player = get_tree().get_first_node_in_group("player") as CharacterBody2D
 			if is_instance_valid(player):
@@ -94,7 +94,7 @@ func _physics_process(delta: float) -> void:
 		var place_the_boss_should_be := Vector2.RIGHT.rotated(angle_of_circle)
 		var circle_stuff := center_of_circle + place_the_boss_should_be * radius_of_circle
 		var other_circle_stuff := Vector2(-place_the_boss_should_be.y, place_the_boss_should_be.x)
-		velocity = other_circle_stuff * speed_in_circle + (circle_stuff - global_position) * turn_ability_in_circle
+		velocity = other_circle_stuff * speed_in_circle + (circle_stuff - global_position) * turn_ability_in_circle * speed_multiplier
 		global_rotation = other_circle_stuff.angle()
 	
 	#Wanderer Attack
@@ -118,7 +118,7 @@ func _physics_process(delta: float) -> void:
 			if left_or_right == 1:
 				second_attack_pattern_turn = rng.randf_range(0, -90)
 				global_rotation += second_attack_pattern_turn
-		velocity = Vector2.RIGHT.rotated(global_rotation) * speed
+		velocity = Vector2.RIGHT.rotated(global_rotation) * speed * speed_multiplier
 	
 	#it can get hurt
 	if just_hurt > 0:
@@ -128,6 +128,24 @@ func _physics_process(delta: float) -> void:
 		just_hurt_speed = move_toward(just_hurt_speed, 2.0, 100 * delta)
 		just_hurt -= 1
 	var before := global_position
+	
+	if health == 400:
+		attack_pattern_timer_min = 10
+		attack_pattern_timer_max = 20
+		speed_multiplier = 1.25
+	if health == 300:
+		attack_pattern_timer_min = 9
+		attack_pattern_timer_max = 18
+		speed_multiplier = 1.5
+	if health == 200:
+		attack_pattern_timer_min = 8
+		attack_pattern_timer_max = 16
+		speed_multiplier = 1.75
+	if health == 100:
+		attack_pattern_timer_min = 6
+		attack_pattern_timer_max = 12
+		speed_multiplier = 2
+	
 	move_and_slide()
 	
 	trail.append(global_position)
