@@ -97,6 +97,5 @@ func _on_chase_area_body_exited(body: Node2D) -> void:
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		body.hurt(damage)
-		#velocity -= global_position.direction_to(body.global_position).normalized()*push_velocity
 		just_hurt = 10
 		just_hurt_speed = just_hurt_start_speed

@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(player):
 		#Makes a vector towards the player
 		var target_angle := global_position.direction_to(player.global_position).angle()
-		#rotates the shark towards the player
+		#rotates the entity towards the player
 		global_rotation = rotate_toward(global_rotation, target_angle, rotation_speed * delta)
 		sprite.flip_h = cos(global_rotation) < 0
 		
