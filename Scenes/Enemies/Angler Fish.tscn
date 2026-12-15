@@ -480,7 +480,6 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="enemy_tracking" type="CollisionShape2D" parent="detection_area" unique_id=1526648389]
-visible = false
 position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_d0u6y")
 
@@ -491,11 +490,9 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="chase_box" type="CollisionShape2D" parent="chase_area" unique_id=1942869122]
-visible = false
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="damage_radius" type="CollisionShape2D" parent="." unique_id=1013967793]
-visible = false
 position = Vector2(0, 2)
 rotation = 1.5707964
 scale = Vector2(4.9, 4.9)

@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 	else:
 		label.visible = false
 	if exiting and color_rect.color.a > 0.99:
-		get_tree().change_scene_to_file(scene_path)
+		get_tree().change_scene_to_file("res://Scenes/Worlds/world_2.tscn")
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player"):
