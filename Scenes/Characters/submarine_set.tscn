@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://bf52bn1g0lj7j" path="res://Assets/sprites/UI/Battery.png" id="12_505g8"]
 [ext_resource type="Shader" uid="uid://euk0onkhlxr" path="res://Scenes/Characters/UI/depth_meter_shader.gdshader" id="12_xupfp"]
 [ext_resource type="Texture2D" uid="uid://opg7ktkecvey" path="res://Assets/sprites/UI/Depth_Marker.png" id="13_dgq0v"]
+[ext_resource type="FontFile" uid="uid://oxu0pgte7is1" path="res://Assets/fonts/blanch-caps-light-webfont/blanch_caps_light-webfont.woff" id="14_oi5vl"]
 [ext_resource type="Script" uid="uid://dqxr883a8wuf4" path="res://Scenes/Characters/label.gd" id="17_oi5vl"]
 [ext_resource type="Script" uid="uid://dup0w26awdeoy" path="res://Scenes/Characters/UI/depth_view_viewport.gd" id="18_505g8"]
 [ext_resource type="Texture2D" uid="uid://bmq4pk1f5dal2" path="res://Assets/sprites/UI/Depth_Scale.png" id="19_t8sgv"]
@@ -96,6 +97,7 @@ scale = Vector2(0.02405631, 0.02405631)
 position = Vector2(-12.785, 1.845)
 
 [node name="CollisionShape2D" parent="Submarine/Sprite/Harpoon/Block_Detecter" parent_id_path=PackedInt32Array(1700998944, 1879963393) index="0" unique_id=992594314]
+visible = false
 position = Vector2(40.04, 1.2399998)
 
 [node name="Point" parent="Submarine/Sprite/Harpoon" parent_id_path=PackedInt32Array(1700998944, 905248598) index="4" unique_id=1280368756]
@@ -137,6 +139,12 @@ position = Vector2(0, -41.666878)
 color = Color(0.32941177, 0.5294118, 0, 1)
 texture = ExtResource("7_238ym")
 script = ExtResource("8_qs6ja")
+
+[node name="CollisionShape2D" parent="Submarine" index="1" unique_id=1081497765]
+visible = false
+
+[node name="CollisionShape2D" parent="Submarine/Area2D" parent_id_path=PackedInt32Array(1700998944, 1304891081) index="0" unique_id=1591969123]
+visible = false
 
 [node name="Round Light" type="PointLight2D" parent="Submarine" unique_id=614404079]
 light_mask = 2
@@ -256,13 +264,14 @@ metadata/_edit_use_anchors_ = true
 z_index = 1
 material = SubResource("CanvasItemMaterial_k02ev")
 layout_mode = 0
-offset_left = -286.0
-offset_top = -216.0
-offset_right = 317.0
-offset_bottom = -41.0
+offset_left = -201.0
+offset_top = -210.0
+offset_right = 207.0
+offset_bottom = -35.0
 pivot_offset = Vector2(-3, -3)
 theme_override_colors/font_color = Color(0.89178187, 0.00018087536, 0.21893308, 1)
-theme_override_font_sizes/font_size = 128
+theme_override_fonts/font = ExtResource("14_oi5vl")
+theme_override_font_sizes/font_size = 195
 text = "YOU DIED"
 
 [node name="Main_Menu_Button" parent="Submarine/Camera2D/Death_Scene/Death_UI" unique_id=1652774901 instance=ExtResource("8_hngje")]

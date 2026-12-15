@@ -153,5 +153,8 @@ position = Vector2(2885, 434)
 [node name="Healing Item2" parent="." index="32" unique_id=267195074 instance=ExtResource("7_1w84w")]
 position = Vector2(553, 1099)
 
+[node name="Healing Item3" parent="." index="33" unique_id=1998024842 instance=ExtResource("7_1w84w")]
+position = Vector2(-1496, 48)
+
 [editable path="Evil Jellyfish3"]
 [editable path="Evil Jellyfish3/AnimatedSprite2D/Hurtbox"]

@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c4usjk8xvcbfc" path="res://Scenes/Menus/credits_menu.gd" id="1_34gl1"]
 [ext_resource type="PackedScene" uid="uid://ij6hm1j3xvuv" path="res://Scenes/Menus/Buttons/back_button.tscn" id="2_8o61d"]
-[ext_resource type="FontFile" uid="uid://b5v62d2xvhmmy" path="res://Assets/fonts/mystic-gate-font/MysticGate-0WnMP.ttf" id="3_flhbk"]
+[ext_resource type="FontFile" uid="uid://oxu0pgte7is1" path="res://Assets/fonts/blanch-caps-light-webfont/blanch_caps_light-webfont.woff" id="3_gp4wq"]
+[ext_resource type="FontFile" uid="uid://c2uvm8snkadyq" path="res://Assets/fonts/blanch-caps/Blanch Caps/Blanch Caps.otf" id="3_xvjav"]
+[ext_resource type="FontFile" uid="uid://d2do1rq74x8g2" path="res://Assets/fonts/orbitron-black.ttf" id="4_a8i22"]
 [ext_resource type="PackedScene" uid="uid://dr8oiensw2rx4" path="res://Scenes/Menus/Main Menu/title.tscn" id="4_xvjav"]
 
 [node name="Credits_Menu" type="Node2D" unique_id=370648702]
@@ -29,25 +31,92 @@ scene_path = "res://Scenes/Menus/Main Menu/main_menu.tscn"
 offset_left = -414.0
 offset_top = 644.0
 offset_right = 479.0
-offset_bottom = 2060.0
-theme_override_fonts/normal_font = ExtResource("3_flhbk")
+offset_bottom = 5292.0
+theme_override_fonts/normal_font = ExtResource("3_gp4wq")
+theme_override_fonts/bold_font = ExtResource("3_xvjav")
+theme_override_fonts/bold_italics_font = ExtResource("4_a8i22")
+theme_override_fonts/italics_font = ExtResource("4_a8i22")
 theme_override_font_sizes/normal_font_size = 64
 theme_override_font_sizes/bold_font_size = 64
-theme_override_font_sizes/bold_italics_font_size = 64
-theme_override_font_sizes/italics_font_size = 64
+theme_override_font_sizes/bold_italics_font_size = 160
+theme_override_font_sizes/italics_font_size = 90
 theme_override_font_sizes/mono_font_size = 64
-text = "Art Direction
-	Christine
-	Jasmin
+bbcode_enabled = true
+text = "[b][i]Team[/i][/b]
+Christine Kundby Nygaard
+Jasmin Ameri
+Emil Marius Minerth Englund
+Noah Fraemohs
 
-Programming
-	Emil
-	Noah
+[b][i]Art[/i][/b]
+[i]Jumpscares[/i]
+Jasmin Ameri
 
-Scripting
-	The whole team
+[i]Cutscene[/i]
+Christine Kundby Nygaard
 
-Sound design"
+[i]Enemies and boss[/i]
+[b]Shark, jellyfish, whale, pelican eel, seahorse, boss and anglerfish[/b]
+Christine Kundby Nygaard
+[b]Crab and jellyfish[/b]
+Jasmin Ameri
+
+[i]Environment[/i]
+[b]Seaweed, corals, friendly fish, boss eggs and eyes in the shadow[/b]
+Christine Kundby Nygaard
+
+[b]Coral[/b]
+Jasmin Ameri
+
+[b]Sand, stone and background tiles[/b]
+Christine Kundby Nygaard
+
+[i]Other art[/i]
+[b]Weapons and submarine[/b]
+Christine Kundby Nygaard
+
+[b]UI and HUD[/b]
+Christine Kundby Nygaard
+
+[b]Main Menu and buttons[/b]
+Christine Kundby Nygaard
+
+[b]Animations[/b]
+Christine Kundby Nygaard and Jasmin Ameri
+
+[b][i]Programming[/i][/b]
+[b]Worlds and world template[/b]
+Emil Marius Minerth Englund
+
+[b]Submarine movement and weapons[/b]
+Emil Marius Minerth Englund
+
+[b]Boost functionality[/b]
+Noah Fraemohs
+
+[b]Enemy AI[/b]
+Noah Fraemohs
+With help from Emil Marius Minerth Englund
+
+[b]Boss[/b]
+Noah Fraemohs
+
+[b]Menus[/b]
+Emil Marius Minerth Englund
+
+[b]HUD and UI[/b]
+Emil Marius Minerth Englund
+
+[b]Jumpscare and death functionality[/b]
+Emil Marius Minerth Englund
+
+[b][i]General script and story[/i][/b]
+The whole team
+
+[i][b]Sound and music hunt[/b][/i]
+Emil Marius Minerth Englund and Christine Kundby Nygaard"
+scroll_active = false
+horizontal_alignment = 1
 
 [node name="Title" parent="." unique_id=1509924995 instance=ExtResource("4_xvjav")]
 offset_left = -827.0

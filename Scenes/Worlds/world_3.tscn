@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bel1fhhl1dfbk" path="res://Scenes/Enemies/Evil Shark.tscn" id="5_fj44f"]
 [ext_resource type="PackedScene" uid="uid://8dmhrau7ig2y" path="res://Scenes/Enemies/Jellyfish.tscn" id="6_cv5ec"]
 [ext_resource type="PackedScene" uid="uid://um7lw6tqa3s8" path="res://Scenes/Interactables/healing_item.tscn" id="7_cv5ec"]
+[ext_resource type="PackedScene" uid="uid://5opyhp7sggih" path="res://Scenes/Background objects/background_eyes.tscn" id="8_ukabp"]
 
 [node name="World_Template" unique_id=1945608389 instance=ExtResource("1_yd4ve")]
 world_text = "The Midnight Zone"
@@ -76,3 +77,6 @@ position = Vector2(1041, 845)
 
 [node name="Healing Item4" parent="." index="21" unique_id=513776955 instance=ExtResource("7_cv5ec")]
 position = Vector2(1592, 87)
+
+[node name="Background_Eyes" parent="." index="22" unique_id=1007061269 instance=ExtResource("8_ukabp")]
+position = Vector2(-1623, -83)

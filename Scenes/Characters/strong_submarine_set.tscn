@@ -24,8 +24,17 @@ visible = false
 [node name="HarpoonGunSprite" parent="Submarine/Sprite/Harpoon" index="0" unique_id=640965662]
 texture = SubResource("CompressedTexture2D_s5kg5")
 
+[node name="CollisionShape2D" parent="Submarine/Sprite/Harpoon/Block_Detecter" parent_id_path=PackedInt32Array(1700998944, 1879963393) index="0" unique_id=992594314]
+visible = false
+
 [node name="Strong_Weapon" parent="Submarine/Sprite" index="4" unique_id=1010458199 instance=ExtResource("2_s5kg5")]
 position = Vector2(249.401, 357.373)
+
+[node name="CollisionShape2D" parent="Submarine" index="1" unique_id=1081497765]
+visible = false
+
+[node name="CollisionShape2D" parent="Submarine/Area2D" parent_id_path=PackedInt32Array(1700998944, 1304891081) index="0" unique_id=1591969123]
+visible = false
 
 [node name="TextureRect" parent="Submarine/Camera2D/UI/Depth_Meter/TextureRect2" parent_id_path=PackedInt32Array(1187374046) index="0" unique_id=1359393322]
 texture = SubResource("ViewportTexture_s5kg5")

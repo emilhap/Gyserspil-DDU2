@@ -39,6 +39,12 @@ const SINKINGSPEED = 10
 var pre_boost_speed = WATER_SPEED
 var pre_boost_acceleration = DRAG
 
+@export var maximum_boost = 1200
+var amount_of_boost = maximum_boost
+var boosting = false
+@export var boost_effectivity = 2
+@export var boost_regen_rate = 3.5
+
 @export var world_text = "TEXT"
 
 @export var max_health: float
@@ -69,11 +75,7 @@ var video: VideoStreamTheora
 @export var audio: AudioStream
 @export var jumpscare_enabled = true
 
-@export var maximum_boost = 1200
-var amount_of_boost = maximum_boost
-var boosting = false
-@export var boost_effectivity = 2
-@export var boost_regen_rate = 3.5
+
 
 # Disse variable er til ubådens rotation, der ændrer sig, når man bevæger sig
 var rotation_velocity = 0.0
